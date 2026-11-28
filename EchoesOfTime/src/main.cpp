@@ -265,7 +265,7 @@ namespace {
     void Main() {
         g_dll_dir = ModuleDir();
         logging::Init(g_dll_dir + "\\EchoesOfTime.log");
-        LOG("Echoes of Time 1.0.0 loaded from %s", g_dll_dir.c_str());
+        LOG("Echoes of Time 1.0.1 loaded from %s", g_dll_dir.c_str());
         int ok = natives::ResolveAll();
         LOG("%d/%d natives at expected addresses", ok, (int)natives::Count);
         if (!natives::Get(natives::GetActor)) { LOG("GetActor did not resolve (wrong game build?); disabled"); return; }

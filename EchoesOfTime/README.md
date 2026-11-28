@@ -1,4 +1,4 @@
-# Echoes of Time 1.0.0
+# Echoes of Time 1.0.1
 
 Two time-based abilities from *Spider-Man: Edge of Time*, for Marvel's Spider-Man Remastered 4.0630.0.0, chosen by the **ABILITY** row at the top of the mod's tab:
 
