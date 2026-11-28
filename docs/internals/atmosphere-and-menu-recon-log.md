@@ -583,3 +583,22 @@ again for 8 s, (3) the guard is the slot's own state byte (`04` = loaded), with 
 **Part 26 fourth addendum (2026-11-20): the red screen, what two live runs ruled out.** Pure `#FF0000` over the whole 3D scene (the pause-menu backdrop too, only the HUD reticle visible), reproduced on a relaunch with the saved NYC Clear Day (look goes on about 13 s after the world, red from then on). Ruled out live while red: the slot's values (match the mod's file; `tools/slotcompare.py`), the pool (only the look's slot has weight), textures (all four read and served), the load state (`04 01`), forcing `Recompute`, re-pulsing the slot's weight, and an edit pass of the slot's fields (exposure change). Only switching the look off (ATMOSPHERE to DEFAULT) clears it. Not ruled out: the pause menu (the first run was paused, the second unpaused but the maintainer
 was not watching the steps).
 **`Recompute` (`exe+162ff10`) decoded:** for each of **4 layers** it picks the slot with the highest counter in that layer (counter k of each slot, `[mgr+0x120] + slot*0x10 + k*4`) and stores the slot pointer at `mgr+0x1c8 + 8*k`; with no slot above 0 the layer gets the **Default Atmosphere** (`exe+162c750`). The renderer reads those four pointers. In the good state all four point at the active slot (checked live: slot 3 four times). New dev commands for the next red screen: `layers` (the four pointers resolved to slots; one pointing outside the pool is the Default Atmosphere) and `texrec <hex>` (TextureManager records, Part 33: residency of this mod's textures, prefix `e1`).
+
+## Part 28. The red screen: the runtime-asset redirect read through an overlapped handle (2026-11-28, fix built, not yet played)
+
+**Symptom.** The first load of an atmosphere mod's textures in a session (a relaunch with a saved mod look, or the first pick of that look) rendered the whole 3D scene pure `#FF0000`.
+The texture records of the mod's added ids (`texrec e1`, TextureManager records at `q[exe+621b2b0]`) stayed **4x4 placeholders, state `00`, mip nibbles `0`** (the texture header
+was never processed). Switching the look off and on reused the dead records (still red); releasing the slot and loading the look again produced healthy records (state `01`, real
+sizes, streaming) and a correct sky. The workaround of 2026-11-21 (`sky.cpp`: detect dead `E1...` records and reload) relied on that.
+
+**Cause [V disassembly, not yet confirmed in game].** The game opens its archive files **synchronously**: `CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING,
+flags 0, 0)` at `exe+1d19f3c` and `exe+1d1a108`. Its archive readers (`ReadFile` at `exe+1d1b847`, `exe+1d1b9d2`, `exe+1d1be0f`, ...) pass an `OVERLAPPED` only to carry the
+offset (`hEvent` 0) and take the failure path unless `ReadFile` returns TRUE **and** the byte count equals the request (`test eax,eax; je fail; cmp got,size; jne fail`).
+The redirect in `toc.cpp` served the new assets from loose cache files opened with **`FILE_FLAG_OVERLAPPED`**. On an overlapped handle `ReadFile` completes at once (TRUE) only when
+the data is already in the Windows file cache; otherwise it returns FALSE with `ERROR_IO_PENDING`. So a cold read (the first load of a session, or after Windows dropped the
+16 MB files from its cache) looked like a failed read to the game: the texture's asset load was abandoned and its record stayed a placeholder. A second load found the file in
+the cache and worked. (The pending read also completed later into the game's buffer, after the game had given up on it.)
+
+**Fix.** The cache files are opened without `FILE_FLAG_OVERLAPPED`, like the game's own handles, so every served read blocks until done and returns TRUE with the full count.
+The served-read log line now also reports a failed read (`... from our file FAILED (ok, bytes, error)`). The reload workaround is still in `sky.cpp`; once a few relaunches
+show neither a red screen nor its `never started streaming` log line, it can be removed.

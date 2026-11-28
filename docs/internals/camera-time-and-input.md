@@ -9,6 +9,20 @@
   `exe+7c50c78` (fade in), payload `{float seconds, u8 0}`. `hud::FadeOut/FadeIn`. **[verified]**
 - **Camera**: its address was never found directly (`camscan` finds float3 positions by memory scan). Spawn logic uses the hero position plus a
   camera cone of about 78 degrees, taken from the hero heading, to keep spawns out of view. **[?]** for exact FOV.
+- **Swing camera configs** (2026-11-27): the loaded `HeroSwingCameraConfig` objects use the DDL offsets (`recon/ddl_types_4.0630.txt`): follow distance `+0x2c` (negative),
+  `FOVBase/BoostMin/BoostMax/SpeedMin/SpeedMax` `+0x40..+0x50`, roll max `+0x270`; vtable `exe+3acbc80`. Nine objects were in memory (copies of the outdoor, indoor and calmer
+  sets); writing distance and FOV base to all of them changed the camera in free roam, no reload needed. **[verified]** Copies can be freed during play: check the vtable before
+  every write. A follow-distance write in the middle of a swing, fall or web zip moves the camera by the next 32 Hz sample, with no easing (a mod must ease the value
+  itself). **[verified]** Whether the other fields apply mid-swing, and which copy is live, are **[?]**.
+- **Spider-Man's current move** shows in the hero entity's component list: `HeroState<Name>` / `HeroState<Name>Local` components are added and removed on each transition
+  (`Swing`, `SwingJump`, `Fall`, `Jump`, `WebZip`, `WallRunMove`, `Idle`, `Run`, ...). Polling at 32 Hz sees them. **[verified]**
+- **FOV in the view record**: `2*atan(float at view+0x404)` in degrees reads 74.8 standing still (config base 75) and about 130 at swing speed; in a 3-minute stock recording it
+  stayed near that ceiling for most of every swing. The axis and exact meaning of the field are inferred. **[?]**
+- **Camera reference frame** [RE, not run]: `exe+914720` (`HeroCameraManager`) calls `exe+1e1e630(mover, const float3* forward, const float3* up, int flags=3)` on the
+  follow camera mover: world axes normally, the axes of a `CameraOrientationVolume` blended in while the hero is inside one (with `RequireMatchingCharacterOrientation`,
+  only if the hero's up is within a dot of 0.5 of the volume's). The frame is at `mover+0x200` (right, up, forward, 3 x float3; getter `exe+1e1e520`). The setter makes
+  forward perpendicular to up; flag 1 recomputes the view's yaw (`mover+0x2b4`) and flag 2 its pitch (`+0x2b8`) so the view stays put in the world, and with 0 the
+  view turns with the frame. `this+0x28c` in the same function is a hero locator's position (name hash `0x6fa4c3e9`), not an up vector.
 - **Input**: keyboard via `GetAsyncKeyState` (game focused only), Xbox pads via XInput (also PlayStation pads exposed through Steam Input),
   PlayStation pads over HID (`psinput.cpp`: face buttons `0x10` square, `0x20` cross, `0x40` circle, `0x80` triangle on one byte, D-pad hat in the low nibble).
   `input::Glyph/Name` name the button for the last-used device.
@@ -74,4 +88,19 @@ family (**X360, XOne, DualShock, DualSense, SteamDeck, SwitchPro, Generic, Mkb, 
 family is stored was not located. `OSKeyboard` (vtable `exe+3cf8518`) and a Steam `GamepadTextInputDismissed` callback exist: the game can open an on-screen keyboard.
 
 Not examined: the pad backends' axis storage and dead zones, per-user slots in `nx::NxInputImpl` (78 methods), where bindings are saved.
+
+## Input actions, walls and the HUD (2026-11-28)
+
+All for build 4.0630.0.0. `[verified]` = observed in game; `[RE]` = read from disassembly.
+
+| What | Where | Status |
+|---|---|---|
+| Action state lookup: `exe+169a690(controller, ref*)`, the action's name hash (Insomniac CRC-32 of `kName`) at `ref+0x14`. Answering `kRoll` (`5f911068`) with null on walls stops the dodge dismount; answering `kWallRun` (`74465ea1`) with `kRoll`'s state starts a wall run with the dodge button. Held or not is `exe+1697fa0(controller, state)` (above 0.5 for a button), asked with a reference of the mod's own while the game queries the same controller; this follows keyboard, mouse and pad bindings | input | [verified] |
+| Wall-run transform writers: `exe+191c340(transform, float[16])`, `exe+191c1d0(transform, float[9])`; position setter `exe+191c590(transform, float4)`. Basis rows right / up / forward, right = up x forward | transform | [verified] |
+| Stick to wall direction: `exe+b7e920` (8th argument = optional up); the wall run picks its wanted heading in `exe+b6b670`; turnaround check in `exe+b6f690` (skipped while state+0x1a0 >= 0.65) | wall run | [verified] |
+| Crawl-to-run start: state `HeroStateWallCrawlToWallRunLocal`; its "animation over" test is `exe+b5ac90(component)`, used by that state only | wall run | [verified] |
+| Wall jump from a wall state: `HeroTransitionManager` (vtable `exe+38b4350`, kept at state+0x108) function 52 (`exe+974c90`), arguments `(mgr, 0x18, 0, 0, 0, 0.2f)` as the crawl idle passes them; it reads the jump button itself | state machine | [verified] from the run-back-to-crawl state; [RE] elsewhere |
+| Loaded animation clip record, 0xc0 bytes: asset id at +0; +0x10..+0xbf describe the clip (data pointer at +0x12 and +0x48, size at +0x50, frame rate and length near +0x28, section pointers from +0x58). Copying that range from one record to another plays the other clip; all of it must move together | animation | [verified] |
+| Moving wall run (state vtable `exe+38dbd00`): the run's mode byte at state+0x138 (1 = an opening animation chosen from the way in, 2 = the looping run), the requested animation state's name hash at state+0x144; `exe+b6dc30(state)` is the game's own switch to the loop. A run's lean side decides whether the pose is mirrored, and a change of side takes about 0.35 s | wall run | [verified] |
+| HUD parts: `exe+762bf0(u32 parts, u8 fade, int 2)` hides, `exe+762c80(u32 parts, u8 fade, u8 intro, int 2)` shows; hidden mask at the `SyncedHUDVisibilityObject` +0x48; part bits in the flag set at `exe+5e0c8e0` (`kHUDAll` 1 ... `kHUDLocation` 0x8000) | HUD | [verified] |
 

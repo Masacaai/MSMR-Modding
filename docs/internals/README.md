@@ -30,6 +30,7 @@ Raw, regenerable dumps (types, enums, events, messages, component types, script 
 | The 2018 E3 start screen | [start-screen](start-screen.md) |
 | The game's reflection tables (types, enums, events, messages) and the tool that reads them | [reflection-tables](reflection-tables.md) |
 | Crashes and hangs seen so far, with their causes | [crashes](crashes.md) |
+| Hero current state, mission system, time-scale channels, localization, nav queries, nodegraph format, engagement, districts, saves, the wheel's ActionScript (second static pass) | [systems-map](systems-map.md) |
 | What is deliberately not known yet | [unknowns](unknowns.md) |
 
 Pages named `*-recon-log` or `ui-recordings` keep the order the work happened in (parts, recordings); the topic pages are organized by system.
@@ -93,10 +94,12 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 - [Part 25. Offline checks of the static maps, and what was built from them (2026-11-19)](atmosphere-and-menu-recon-log.md#part-25-offline-checks-of-the-static-maps-and-what-was-built-from-them-2026-11-19)
 - [Part 26. Why atmosphere loads were "buggy": the slot's own values were captured too early (2026-11-19, fix built, not yet played)](atmosphere-and-menu-recon-log.md#part-26-why-atmosphere-loads-were-buggy-the-slots-own-values-were-captured-too-early-2026-11-19-fix-built-not-yet-played)
 - [Part 27. Cleanup pass 1 (2026-11-20): what was removed and why](atmosphere-and-menu-recon-log.md#part-27-cleanup-pass-1-2026-11-20-what-was-removed-and-why)
+- [Part 28. The red screen: the runtime-asset redirect read through an overlapped handle (2026-11-28, fix built, not yet played)](atmosphere-and-menu-recon-log.md#part-28-the-red-screen-the-runtime-asset-redirect-read-through-an-overlapped-handle-2026-11-28-fix-built-not-yet-played)
 
 ### [Time, camera and input](camera-time-and-input.md)
 - [Time, camera and input](camera-time-and-input.md#time-camera-and-input)
 - [Input: the game's action layer, for every device (2026-11-15; `[RE]`, read from the exe, not run)](camera-time-and-input.md#input-the-games-action-layer-for-every-device-2026-11-15-re-read-from-the-exe-not-run)
+- [Input actions, walls and the HUD (2026-11-28)](camera-time-and-input.md#input-actions-walls-and-the-hud-2026-11-28)
 
 ### [Combat: enemy AI, health, damage, bosses](combat-and-ai.md)
 - [Enemy AI and aggro](combat-and-ai.md#enemy-ai-and-aggro)
@@ -216,6 +219,22 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 - [7. Next steps (one at a time, nothing run yet)](start-screen.md#7-next-steps-one-at-a-time-nothing-run-yet)
 - [Facts to remember](start-screen.md#facts-to-remember)
 - [8. First in-game test (built 2026-11-20, not yet run)](start-screen.md#8-first-in-game-test-built-2026-11-20-not-yet-run)
+
+### [Systems map: hero state, missions, time scale, localization, navigation, nodegraphs, audio names](systems-map.md)
+- [The hero's current state](systems-map.md#the-heros-current-state)
+- [The mission system](systems-map.md#the-mission-system)
+- [Time scale: the 23 channels](systems-map.md#time-scale-the-23-channels)
+- [Localization: the string table and the tag remap](systems-map.md#localization-the-string-table-and-the-tag-remap)
+- [Navigation queries and the navmesh's traversal flags](systems-map.md#navigation-queries-and-the-navmeshs-traversal-flags)
+- [The built `.nodegraph` format](systems-map.md#the-built-nodegraph-format)
+- [Audio names](systems-map.md#audio-names)
+- [Making enemies engage, and forcing a target](systems-map.md#making-enemies-engage-and-forcing-a-target)
+- [Districts, and forcing the pedestrian set](systems-map.md#districts-and-forcing-the-pedestrian-set)
+- [On-screen text: the prototype message node](systems-map.md#on-screen-text-the-prototype-message-node)
+- [The save file](systems-map.md#the-save-file)
+- [The gadget wheel's ActionScript](systems-map.md#the-gadget-wheels-actionscript)
+- [Entities and type objects, exactly](systems-map.md#entities-and-type-objects-exactly)
+- [The crime director's vtable](systems-map.md#the-crime-directors-vtable)
 
 ### [UI hunt: the game's UI and how to drive it (started 2026-10-13)](ui-recordings.md)
 - [How the UI is built](ui-recordings.md#how-the-ui-is-built)

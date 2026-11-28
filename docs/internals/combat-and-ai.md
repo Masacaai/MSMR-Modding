@@ -5,6 +5,13 @@
 - **Why spawned enemies fight at all**: right after `SpawnRaw` and **before activation**, the mod sets
   `BotData.SpawnEngagedWithHero` (the Bot component, `+0x168` of the Bot component per the first recon; `spawn.cpp` finds the
   `BotData`-shaped struct via `entity::FindBotData`). The game sets the same flag for hideout waves. **[verified 2026-10-12]**
+- Bot vtable slot 7 (exe+2f5aa0) is where the flag is acted on (`cmp byte [bot+0x168]`). A base's wave banner is the script node
+  `HUDBaseWaveMessageAction` (execute exe+7e3db0, show pin `0x029E19B1`; current and max wave are value pins `0xB37DB5A0` and
+  `0x279F3B39`, read with exe+1923780; base type at node `+0x6C`). **[RE]**
+- Hideout waves: wave 1 spawns with the flag clear and shows no wave banner; wave 2 spawns with it set (`ThugBot`), and its banner
+  follows 0.25-0.5 s after those bots activate. Clearing the flag at activation makes the wave arrive searching instead. **[verified 2026-11-27, one hideout]**
+- `ConversationAction` execute exe+1e9b430: pin `0xBFB415EA` requests the conversation (config asset id at node `+0x7C`, handle kept at
+  `+0xA0`), fires `0x82C39CFF` and, when no handle comes back, `0x683AFDF3` (OnStop) at once. exe+1923a90 `(context, pin)` fires a node output. **[RE]**
 - **Heavies are spawned calm on purpose.** Units whose bot class is `SlayerBot` or `SlayerRangedBot` (heavies, miniguns, Tombstone)
   get `calm = true` in the roster (`tools/roster/gen_roster.py`, `CALM_CLASSES`), so they skip the engaged flag and only join the fight when they notice
   the hero. That was a workaround for crashes that, we found later, were really caused by missing dependency assets (see Bosses).

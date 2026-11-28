@@ -13,6 +13,7 @@ Do not hand-edit them. Where a tool is named it regenerates the file; the others
 | `messages_4.0630.txt` | Entity messages: type object and handler addresses | snapshot |
 | `component_types_4.0630.txt` | Component type objects (what `FindComponent` takes) | snapshot; `fx.py cls` / `fx.py x` answer the same questions live |
 | `script_nodes_4.0630.txt` | The 1,032 script-graph node types | snapshot; `tools/sigtools/nodes.py` reads nodes live |
+| `static_systems_4.0630.txt` | 176 global instances of `*System` / `*Manager` / `*Director` classes (vtable in `.data`, or a constructor writing it into a global) | snapshot (2026-11-28); method in `docs/internals/systems-map.md` |
 | `input_actions_4.0630.txt` | Input action name hashes and who reads them | snapshot (see [camera-time-and-input.md](../docs/internals/camera-time-and-input.md)) |
 | `atmospheredef_flat.txt` | The flattened `AtmosphereDef` layout | `fx.py ddlflat AtmosphereDef` |
 | `atm_parser_map.txt` | What the atmosphere parser copies where (slot offsets) | snapshot of a disassembly, see [atmosphere-and-menu-recon-log.md](../docs/internals/atmosphere-and-menu-recon-log.md) |
