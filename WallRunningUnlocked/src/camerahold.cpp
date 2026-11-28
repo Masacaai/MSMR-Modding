@@ -2,6 +2,7 @@
 
 #include "wallrun.h"
 
+#include "actions.h"
 #include "log.h"
 #include "memory.h"
 #include "psinput.h"
@@ -27,8 +28,13 @@ namespace camerahold {
         using Commit = void (*)(void*, void*);
         Commit g_original = nullptr;
 
-        // the right stick of a PlayStation controller (HID, since `since`) or of anything XInput presents
+        // The camera input since `since`: the game's own camera actions (any device, Steam Input and the mouse included), or the right stick of a
+        // PlayStation controller (HID) or of anything XInput presents.
         bool CameraStick(DWORD since) {
+            for (const uint32_t a : { actions::kCameraInputX, actions::kCameraInputY }) {
+                const DWORD t = actions::LastActiveTick(a);
+                if (t && int(t - since) > 0) return true;
+            }
             using GetState = DWORD(WINAPI*)(DWORD, XINPUT_STATE*);
             static const GetState get = [] {
                 HMODULE m = LoadLibraryA("xinput1_4.dll");
@@ -71,6 +77,7 @@ namespace camerahold {
         void* target = reinterpret_cast<void*>(at);
         if (MH_CreateHook(target, reinterpret_cast<void*>(&CommitHook), reinterpret_cast<void**>(&g_original)) != MH_OK || MH_EnableHook(target) != MH_OK) return false;
         psinput::Start();
+        actions::Install();
         return true;
     }
 }

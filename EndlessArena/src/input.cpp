@@ -1,5 +1,6 @@
 #include "input.h"
 
+#include "actions.h"
 #include "log.h"
 #include "psinput.h"
 #include "settings.h"
@@ -49,6 +50,10 @@ namespace input {
         return ok;
     }
 
+    // A controller press the game's action layer saw (any device, Steam Input included), keyboard and mouse excluded: those answer the same
+    // actions (left click is kMelee) and have their own keys below.
+    static bool PadAction(uint32_t hash) { return actions::Down(hash) && !actions::KeyboardOrMouseHeld(); }
+
     void Update() {
         if (!Focused()) return;
         // PlayStation pads also show up through Steam Input as XInput; HID activity wins when it's recent.
@@ -60,6 +65,10 @@ namespace input {
                           abs(s.rx) > 12000 || abs(s.ry) > 12000;
             if (active) { g_last = psinput::Connected() ? Device::PlayStation : Device::Xbox; return; }
         }
+        // Steam Input: the pad is invisible to XInput and HID, only the game's actions show it. Its button icons come from the game's [BTN_*]
+        // tokens, so the family only matters for Name().
+        for (uint32_t a : { actions::kInteract, actions::kMelee, actions::kRoll, actions::kJump })
+            if (PadAction(a)) { g_last = psinput::Connected() ? Device::PlayStation : Device::Xbox; return; }
         static const int keys[] = { 'W', 'A', 'S', 'D', 'F', 'E', 'Q', VK_SPACE, VK_SHIFT, VK_LBUTTON, VK_RBUTTON, '1', '2', '3' };
         for (int k : keys)
             if (GetAsyncKeyState(k) & 0x8000) { g_last = Device::Keyboard; return; }
@@ -73,17 +82,17 @@ namespace input {
         bool x = XPad(s);
         auto xb = [&](WORD m) { return x && (s.buttons & m); };
         switch (a) {
-        case Action::Interact:
-            return (GetAsyncKeyState('F') & 0x8000) || xb(0x8000 /* Y */) || psinput::Down(psinput::kTriangle);
+        case Action::Interact:   // also the game's own Interact action, on any device and on whatever key the player bound it to
+            return (GetAsyncKeyState('F') & 0x8000) || xb(0x8000 /* Y */) || psinput::Down(psinput::kTriangle) || actions::Down(actions::kInteract);
         // Reward picks on the face buttons (user, 2026-10-13): Square / Triangle / Circle / Cross = Xbox X / Y / B / A.
         case Action::Choice1:
-            return (GetAsyncKeyState('1') & 0x8000) || xb(0x4000 /* X */) || psinput::Down(psinput::kSquare);
+            return (GetAsyncKeyState('1') & 0x8000) || xb(0x4000 /* X */) || psinput::Down(psinput::kSquare) || PadAction(actions::kMelee);
         case Action::Choice2:
-            return (GetAsyncKeyState('2') & 0x8000) || xb(0x8000 /* Y */) || psinput::Down(psinput::kTriangle);
+            return (GetAsyncKeyState('2') & 0x8000) || xb(0x8000 /* Y */) || psinput::Down(psinput::kTriangle) || PadAction(actions::kInteract);
         case Action::Choice3:
-            return (GetAsyncKeyState('3') & 0x8000) || xb(0x2000 /* B */) || psinput::Down(psinput::kCircle);
+            return (GetAsyncKeyState('3') & 0x8000) || xb(0x2000 /* B */) || psinput::Down(psinput::kCircle) || PadAction(actions::kRoll);
         case Action::Choice4:
-            return (GetAsyncKeyState('4') & 0x8000) || xb(0x1000 /* A */) || psinput::Down(psinput::kCross);
+            return (GetAsyncKeyState('4') & 0x8000) || xb(0x1000 /* A */) || psinput::Down(psinput::kCross) || PadAction(actions::kJump);
         }
         return false;
     }

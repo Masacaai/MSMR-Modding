@@ -24,6 +24,7 @@
 #include "log.h"
 #include "memory.h"
 #include "natives.h"
+#include "actions.h"
 #include "psinput.h"
 #include "scan.h"
 
@@ -451,9 +452,13 @@ namespace {
         static DWORD last_pad = 0, counting_since = 0;
         const DWORD now = GetTickCount();
         bool input = KeysOrMouseActive();
-        if (PadActive()) input = true;                         // Xbox pads and anything Steam Input presents as one
+        if (PadActive()) input = true;                         // Xbox pads (XInput)
         const DWORD pad = psinput::LastInputTick();            // PlayStation pads, which the game reads directly
         if (pad != last_pad) { input = true; last_pad = pad; }
+        // The game's own actions (sticks, jump, swing, ...) on any device: the only sign of a pad under Steam Input, which hides it from XInput and HID
+        static DWORD last_action = 0;
+        const DWORD action = actions::LastActivityTick();
+        if (action != last_action) { input = true; last_action = action; }
 
         DWORD pid = 0;
         GetWindowThreadProcessId(GetForegroundWindow(), &pid);
@@ -514,6 +519,7 @@ namespace {
                         && Hook(kGestureRva[1], reinterpret_cast<void*>(&GestureHook<1>), reinterpret_cast<void**>(&g_gesture[1]));
         LOG("ready. map button %s", map_ok ? "connected" : "NOT connected (unexpected code at the map-button site)");
         psinput::Start();
+        LOG("input: game actions %s", actions::Install() ? "connected" : "NOT available (unexpected code); a Steam Input pad will not end the idle camera");
         g_input_at = GetTickCount();
         bool effects = false;
         for (;;) {

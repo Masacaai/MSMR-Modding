@@ -98,6 +98,7 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 
 ### [Time, camera and input](camera-time-and-input.md)
 - [Time, camera and input](camera-time-and-input.md#time-camera-and-input)
+- [Steam Input: read the game's actions, never only XInput or HID (2026-11-28)](camera-time-and-input.md#steam-input-read-the-games-actions-never-only-xinput-or-hid-2026-11-28)
 - [Input: the game's action layer, for every device (2026-11-15; `[RE]`, read from the exe, not run)](camera-time-and-input.md#input-the-games-action-layer-for-every-device-2026-11-15-re-read-from-the-exe-not-run)
 - [Input actions, walls and the HUD (2026-11-28)](camera-time-and-input.md#input-actions-walls-and-the-hud-2026-11-28)
 
@@ -235,6 +236,8 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 - [The gadget wheel's ActionScript](systems-map.md#the-gadget-wheels-actionscript)
 - [Entities and type objects, exactly](systems-map.md#entities-and-type-objects-exactly)
 - [The crime director's vtable](systems-map.md#the-crime-directors-vtable)
+- [Cutscenes, loading screens, and where the global systems live](systems-map.md#cutscenes-loading-screens-and-where-the-global-systems-live)
+- [The hero system: spawning, spawn points and swapping the hero's actor](systems-map.md#the-hero-system-spawning-spawn-points-and-swapping-the-heros-actor)
 
 ### [UI hunt: the game's UI and how to drive it (started 2026-10-13)](ui-recordings.md)
 - [How the UI is built](ui-recordings.md#how-the-ui-is-built)

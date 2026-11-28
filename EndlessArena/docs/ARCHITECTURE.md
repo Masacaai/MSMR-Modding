@@ -81,7 +81,7 @@ through `memory.h` so a bad pointer returns false instead of crashing the game.
 | `gfx.*` | Building Scaleform data objects from code, `Invoke`/`Message`, the `SetMember` hook, text capture and retitling |
 | `panels.*` | The hideout-style dock panel (`Records`), live score panel, results panel |
 | `uilog.*` | Records every UI call the game makes (research; `uilog on`) |
-| `input.*`, `psinput.*` (`common/game/`) | One place for controls: action -> button for the device in use, keyboard + XInput + PlayStation HID |
+| `input.*`, `psinput.*`, `actions.*` (`common/game/`) | One place for controls: action -> button for the device in use, keyboard + XInput + PlayStation HID + the game's own actions (`kInteract`, `kMelee`, `kRoll`, `kJump`: the only source that sees a Steam Input pad) |
 | `portal.*` | The player-facing flow: dock circles, travel with fade, starting runs, ini file, abandon prompt, post-run return |
 
 ## What a run looks like

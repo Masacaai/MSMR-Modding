@@ -23,9 +23,39 @@
   only if the hero's up is within a dot of 0.5 of the volume's). The frame is at `mover+0x200` (right, up, forward, 3 x float3; getter `exe+1e1e520`). The setter makes
   forward perpendicular to up; flag 1 recomputes the view's yaw (`mover+0x2b4`) and flag 2 its pitch (`+0x2b8`) so the view stays put in the world, and with 0 the
   view turns with the frame. `this+0x28c` in the same function is a hero locator's position (name hash `0x6fa4c3e9`), not an up vector.
-- **Input**: keyboard via `GetAsyncKeyState` (game focused only), Xbox pads via XInput (also PlayStation pads exposed through Steam Input),
-  PlayStation pads over HID (`psinput.cpp`: face buttons `0x10` square, `0x20` cross, `0x40` circle, `0x80` triangle on one byte, D-pad hat in the low nibble).
-  `input::Glyph/Name` name the button for the last-used device.
+- **Input**: keyboard via `GetAsyncKeyState` (game focused only), Xbox pads via XInput, PlayStation pads over HID (`psinput.cpp`: face buttons `0x10` square,
+  `0x20` cross, `0x40` circle, `0x80` triangle on one byte, D-pad hat in the low nibble), and **every pad, Steam Input included, through the game's own actions**
+  (`common/game/actions.h`, next section). XInput and HID alone are not enough: see "Steam Input" below. `input::Glyph/Name` name the button for the last-used device.
+
+## Steam Input: read the game's actions, never only XInput or HID (2026-11-28)
+
+**The problem [user reports, 2026-11]:** with Steam Input on for the game, every controller control of Endless Arena, Echoes of Time and the other mods did
+nothing (keyboard still worked). The game is a native Steam Input title: the exe carries `SteamInput006`, the `GamePadSteam` backend, `SteamInputHandler` and
+`showSteamInputControllerConfig` [RE]. With Steam Input on, the game gets the pad from Steam's API, and Steam keeps the physical pad away from other readers, so
+`XInputGetState` and our HID reader see nothing. The old comments saying "XInput covers anything Steam Input presents as one" were wrong for this game.
+
+**The fix:** read controls as the game's named actions (`exe+169a690` / `exe+1697fa0`, section below). The action layer sits above every backend (XInput, the
+DualSense layer, Steam Input, the Deck, keyboard and mouse with the player's bindings), so one read works everywhere. `common/game/actions.*` hooks the lookup once
+per DLL (it chains with other scripts' hooks), learns the hero's controller from the game's own `kRoll` question, and while the game asks that controller
+anything, reads a fixed set of actions with references of its own (about 60 readings a second, fresh for 250 ms). Mods keep their XInput/HID reads as well
+and OR the sources before edge detection. The actions answer the keyboard and mouse too (left click is `kMelee`), so a mod that wants "a controller button"
+checks `actions::KeyboardOrMouseHeld()` first. **`[verified]`**: the maintainer confirmed in game on 2026-11-28 that Steam Input pads work with it (the lookup-with-own-reference method was
+already verified by Wall-Running Unlocked's dodge read, table below).
+
+**Default pad bindings** (`[RE]`: `HeroBindingsConfig`'s static table, built at `exe+a4a00..a8700`; each entry stores the action's enum index, its name hash and a
+16-byte binding whose first dword is the logical button, 1-4 D-pad up/down/left/right, 5-8 Cross/Circle/Square/Triangle):
+
+| Button | Action(s) |
+|---|---|
+| Cross / A (5) | `kJump`, `kWebZip`, `kInventorySelect` |
+| Circle / B (6) | `kRoll`, `kExit`, `kSpiderTracer`, `kDropExternal` |
+| Square / X (7) | `kMelee`, `kWebStruggle`, `kWallCrawlCorner` |
+| Triangle / Y (8) | `kInteract`, `kWebStrike`, `kWebYankBot`, `kWebTunnel`, `kWebZipVent`, `kPlaceIntelTower` |
+| D-pad Up / Down / Left / Right | `kEquipGadgetUp`, **`kHeal`**, `kEquipGadgetLeft`, **`kEquipGadgetRight`** (Echoes of Time's D-pad Right) |
+| R2 (12) | `kSwing`, `kSprint`, `kWallRun` |
+
+`kAnyFaceButton` is bound to all four face buttons. Print the whole table with a capstone pass over `exe+a0000..b4000` that pairs each
+`mov dword [rbp-0x38], <hash>` with the `movdqa xmm0, [rip+X]` before it (the logical button is the first dword at X); names from `recon/enums_4.0630.txt`.
 
 ## Input: the game's action layer, for every device (2026-11-15; `[RE]`, read from the exe, not run)
 

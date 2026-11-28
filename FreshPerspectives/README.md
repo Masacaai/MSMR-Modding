@@ -68,8 +68,8 @@ corkscrew, roll, arc and wind rows do not apply to it, and are hidden while it i
 
 ## Idle camera
 
-Input means a held key or mouse button, a moving pointer, or any controller input (XInput, including anything Steam Input presents as one, or a
-PlayStation controller read over HID). The idle camera only starts while the normal follow camera is live and no menu is open. It drifts out over 3.5
+Input means a held key or mouse button, a moving pointer, or any controller input (XInput, a PlayStation controller read over HID, or the game's own
+movement, camera and button actions, which also cover a controller under Steam Input). The idle camera only starts while the normal follow camera is live and no menu is open. It drifts out over 3.5
 seconds; any input brings it back in 0.45 seconds.
 
 The shots circle a point on Spider-Man, measured from the surface underneath: the ground, a perch (a lower look from beneath and a wider view over the

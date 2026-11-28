@@ -2,7 +2,8 @@
 
 // One place for the mod's controls, so prompts can name the button for the device the player is actually using
 // (user, 2026-10-13: never hard-code "F" / "Triangle"). Keyboard via GetAsyncKeyState (game window focused only),
-// Xbox pads (and PlayStation pads exposed through Steam Input) via XInput, PlayStation pads via psinput (HID).
+// Xbox pads via XInput, PlayStation pads via psinput (HID), and every pad, Steam Input included, through the game's own actions
+// (common/game/actions.h: kInteract, kMelee, kRoll, kJump = Triangle, Square, Circle, Cross). Steam Input hides the pad from XInput and HID.
 namespace input {
     enum class Device { Keyboard, Xbox, PlayStation };
     enum class Action {

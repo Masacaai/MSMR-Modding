@@ -64,6 +64,11 @@ command file and read the log yourself; a lot of debugging works that way.
 10. **Mod author name is `Quail0`** (maintainer, 2026-11-20; it was Masacaai). `common/build/pack.ps1` sets `author = 'Quail0'` in the Overstrike `info.json` of every mod (version and name come from the mod's `mod.json`); use it for any new mod's package, README and release notes. The GitHub account/repository slug stays `Masacaai/MSMR-Modding` (URLs unchanged). A port of someone else's mod keeps its credit, e.g. `Quail0 (port of <author>'s <mod>)`.
 11. **Structure and local-only notes**: follow [docs/MAINTAINING_DOCS.md](docs/MAINTAINING_DOCS.md). Session-specific back-and-forth (logs, request lists for other agents, play-test checklists, drafts)
    is kept in `notes/` (git-ignored) and is never committed; only distilled, durable findings enter the repository, on the right page. Do not copy shared code into a mod; put it in `common/`.
+12. **Controller input goes through the game's actions** (`common/game/actions.h`: `actions::Install()` once, then `Down`/`Value`/`LastActiveTick` of an action such as
+   `kInteract` or `kEquipGadgetRight`). XInput and the HID reader (`psinput`) may be added on top, never used alone: the game is a native Steam Input title, and with
+   Steam Input on, Steam hides the pad from both, so every pad control was dead for those players (user reports, 2026-11). The actions also answer keyboard and mouse,
+   so check `actions::KeyboardOrMouseHeld()` when you want a controller press only. Which button feeds which action: [docs/internals/camera-time-and-input.md](docs/internals/camera-time-and-input.md#steam-input-read-the-games-actions-never-only-xinput-or-hid-2026-11-28).
+   A mod that hooks `exe+169a690` itself must use `actions::SetFilter` instead (one MinHook hook per target per DLL).
 
 ## Working on this with an agent: practical notes
 

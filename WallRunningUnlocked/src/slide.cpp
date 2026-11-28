@@ -1,5 +1,6 @@
 #include "slide.h"
 
+#include "actions.h"
 #include "entity.h"
 #include "log.h"
 #include "memory.h"
@@ -21,13 +22,8 @@
 // on a pad or on keyboard and mouse (docs/internals/camera-time-and-input.md).
 namespace slide {
     namespace {
-        constexpr uintptr_t kStateRva = 0x169a690;
-        constexpr unsigned char kStateBytes[] = { 0x48, 0x89, 0x5c, 0x24, 0x10, 0x48, 0x89, 0x74, 0x24, 0x18, 0x57, 0x48 };
-        constexpr uint32_t kRoll = 0x5f911068, kWallRun = 0x74465ea1;
-        constexpr uintptr_t kValueRva = 0x1697fa0;
-        constexpr unsigned char kValueBytes[] = { 0x48, 0x81, 0xec, 0xb8, 0x00, 0x00, 0x00, 0x48, 0x8b, 0x01 };
-        using Value = float (*)(uint64_t, uint64_t);
-        Value g_value = nullptr;
+        // The lookup is hooked once per DLL in common/game/actions.cpp (other scripts' hooks chain on it); this mod answers through its filter.
+        constexpr uint32_t kRoll = actions::kRoll, kWallRun = 0x74465ea1;
         constexpr ULONGLONG kFresh = 250;                           // ms: an older reading counts as released
         using Fn = uint64_t (*)(uint64_t, uint64_t, uint64_t, uint64_t);
         // No start for a slide: the crawl-into-run state asks exe+b5ac90(component) whether its animation is over (it is its only user) and is told yes at once.
@@ -46,7 +42,6 @@ namespace slide {
         constexpr uintptr_t kRunIdleRva = 0xb63e20;                 // the standing wall run's update (the moving one is wallrun.cpp's own hook)
         constexpr unsigned char kRunIdleBytes[] = { 0x48, 0x8b, 0xc4, 0x48, 0x89, 0x58, 0x08, 0x48, 0x89, 0x68, 0x10, 0x48, 0x89, 0x70 };
         Fn g_run_idle = nullptr;
-        Fn g_state = nullptr;
         std::atomic<ULONGLONG> g_jumped_at{ 0 };
         constexpr ULONGLONG kRunsOn = 200;                          // ms
 
@@ -54,24 +49,19 @@ namespace slide {
         std::atomic<uint64_t> g_dodge_state{ 0 }, g_controller{ 0 };
         std::atomic<ULONGLONG> g_read_at{ 0 };
 
-        // the way the game's own code asks for an action: a small reference it keeps, with the name's hash at +0x14
-        struct ActionRef { uint64_t controller, cached; uint32_t generation, hash; };
-
         // On the game's thread, along with the game's own questions to the hero's controller: the dodge action's state and whether it is held.
+        // (A small reference of our own, the way the game's code asks for an action: the name's hash at +0x14.)
         void ReadDodge(uint64_t controller) {
-            static thread_local ActionRef ref{ 0, 0, 0, kRoll };
+            static thread_local actions::Ref ref{ 0, 0, 0, kRoll };
             if (ref.controller != controller) ref = { controller, 0, 0, kRoll };
-            const uint64_t state = g_state(controller, reinterpret_cast<uint64_t>(&ref), 0, 0);
+            const uint64_t state = actions::Lookup(controller, &ref);
             g_dodge_state = state;
-            g_held = state && g_value(controller, state) > 0.5f;
+            g_held = state && actions::StateValue(controller, state) > 0.5f;
             g_read_at = GetTickCount64();
         }
 
-        uint64_t Hook(uint64_t controller, uint64_t ref, uint64_t c, uint64_t d) {
-            const uint64_t result = g_state(controller, ref, c, d);
+        uint64_t Filter(uint64_t controller, uint32_t hash, uint64_t result) {
             if (!g_enabled) return result;
-            uint32_t hash = 0;
-            if (!memory::Read(static_cast<uintptr_t>(ref) + 0x14, hash)) return result;
             if (hash == kRoll && result) g_controller = controller;       // the hero's controller
             if (controller == g_controller) ReadDodge(controller);
             if (hash == kRoll) {
@@ -116,11 +106,7 @@ namespace slide {
     }
 
     bool Install() {
-        unsigned char actual[sizeof(kStateBytes)]{};
-        if (!memory::SafeRead(scan::FromRva(kStateRva), actual, sizeof(actual)) || std::memcmp(actual, kStateBytes, sizeof(kStateBytes)) != 0) return false;
-        unsigned char value[sizeof(kValueBytes)]{};
-        if (!memory::SafeRead(scan::FromRva(kValueRva), value, sizeof(value)) || std::memcmp(value, kValueBytes, sizeof(value)) != 0) return false;
-        g_value = reinterpret_cast<Value>(scan::FromRva(kValueRva));
+        if (!actions::Install()) return false;
         unsigned char start[sizeof(kStartOverBytes)]{};
         void* over = reinterpret_cast<void*>(scan::FromRva(kStartOverRva));
         if (!memory::SafeRead(scan::FromRva(kStartOverRva), start, sizeof(start)) || std::memcmp(start, kStartOverBytes, sizeof(start)) != 0
@@ -137,8 +123,8 @@ namespace slide {
         if (!memory::SafeRead(scan::FromRva(kRunIdleRva), standing, sizeof(standing)) || std::memcmp(standing, kRunIdleBytes, sizeof(standing)) != 0
             || MH_CreateHook(run_idle, reinterpret_cast<void*>(&RunIdleHook), reinterpret_cast<void**>(&g_run_idle)) != MH_OK || MH_EnableHook(run_idle) != MH_OK)
             LOG("slide: jumping off a standing slide is not available");
-        void* at = reinterpret_cast<void*>(scan::FromRva(kStateRva));
-        return MH_CreateHook(at, reinterpret_cast<void*>(&Hook), reinterpret_cast<void**>(&g_state)) == MH_OK && MH_EnableHook(at) == MH_OK;
+        actions::SetFilter(&Filter);
+        return true;
     }
 
     void SetEnabled(bool on) { g_enabled = on; }

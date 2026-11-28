@@ -31,7 +31,7 @@ No prior art: no PC mod found that grants or stacks suit powers at runtime.
 - Healing and heal-on-event: `Health::SetHealth` on HeroHealth.
 - Kill and hit events (lifesteal, streaks) from the stats hooks.
 - Enemy numbers, mix, elites, factions, spawn rules: the director.
-- HUD text, fades, input (F / 1-2-3 keys, controller via XInput and HID).
+- HUD text, fades, input (F / 1-2-3 keys, controller via the game's actions, XInput and HID).
 
 **Needs RE:**
 1. AddPerkLevel and RemoveSuitPower: grant real suit mods and powers. This is the big one.

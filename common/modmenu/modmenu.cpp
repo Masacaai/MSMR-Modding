@@ -302,8 +302,13 @@ namespace {
         Put<uint64_t>(e.tab, 0x30, (uint64_t)e.items.get());
         Put<uint32_t>(e.tab, 0x38, (uint32_t)n);
         Put<uint32_t>(e.tab, 0x3c, (uint32_t)n);
+        const uint64_t built_before = g_tabs_built.load();
         if (!BuildAndPush(e.tab, tabs, &lookup))
             Log("modmenu: building the %s tab FAULTED: code %lx at exe+%llx, touching %llx", mod.name, g_fault_code, (unsigned long long)(g_fault_rip - g_base), (unsigned long long)g_fault_addr);
+        // A player on the Chinese text language never saw a tab (one report, 2026-11; not reproduced, cause unknown). Whether the game's builder
+        // made the tab, for the first openings, so the next such log says which side lost it: here, or Flash after the tab was handed over.
+        else if (g_open_count.load() <= 3)
+            Log("modmenu: %s tab %s (%d rows)", mod.name, g_tabs_built.load() > built_before ? "handed to the screen" : "NOT made by the game's builder", n);
     }
 
     // A setting number -> (mod, row id), or false for the game's (and anyone else's) settings.

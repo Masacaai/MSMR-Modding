@@ -14,6 +14,7 @@
 #include "menu.h"
 #include "memory.h"
 #include "natives.h"
+#include "actions.h"
 #include "psinput.h"
 #include "scan.h"
 #include "settings.h"
@@ -117,10 +118,13 @@ namespace {
         return fn;
     }
 
-    // Is D-pad Right held on any controller? XInput covers Xbox pads and anything Steam Input presents as one (including PlayStation pads
-    // under Steam Input); a DualSense / DualShock 4 is also read directly over HID because the game talks to it natively. A PlayStation pad
-    // can therefore report through both, so the sources are OR-ed *before* the press is detected: one physical press = one toggle.
+    // Is D-pad Right held on any controller? XInput covers Xbox pads; a DualSense / DualShock 4 is read directly over HID because the game talks
+    // to it natively; and the game's own action for D-pad Right (kEquipGadgetRight, common/game/actions.h) covers every pad the game reads,
+    // Steam Input included: with Steam Input on, Steam keeps the pad from XInput and HID (user report, 2026-11). One pad can report through
+    // several, so the sources are OR-ed *before* the press is detected: one physical press = one toggle. The action answers the keyboard too,
+    // so it counts only while no key or mouse button is held (the T key has its own read).
     bool PadRightDown() {
+        if (actions::Down(actions::kEquipGadgetRight) && !actions::KeyboardOrMouseHeld()) return true;
         if (psinput::Connected() && psinput::Down(psinput::kRight)) return true;
         if (auto get = GetXInput()) {
             for (DWORD i = 0; i < 4; i++) {
@@ -266,6 +270,7 @@ namespace {
         LOG("%d/%d natives at expected addresses", ok, (int)natives::Count);
         if (!natives::Get(natives::GetActor)) { LOG("GetActor did not resolve (wrong game build?); disabled"); return; }
         psinput::Start();
+        LOG("input: game actions %s", actions::Install() ? "connected" : "NOT available (unexpected code); Steam Input pads will not work");
         InstallStationHook();
         fnat::Resolve();
         settings::Load();

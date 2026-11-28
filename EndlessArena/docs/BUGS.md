@@ -157,3 +157,11 @@ God mode on (`god on`) first.
 - Windows System log: `nvlddmkm` event 153 ("Error occurred on GPUID: 6400") at 22:50:08 and 22:50:11, 5 to 8 s before the crash (NVIDIA GeForce RTX 5070 Ti Laptop GPU, driver 32.0.16.1742). Those are the only two such events that day.
 - EndlessArena's post-run asset release ("released 42 actors") ran at 22:50:16.055, the same second as the dump. The driver errors started before it and the releases at 22:33 and 22:46 were fine, so it is probably unrelated. If GPU hangs ever repeat right after a release, try delaying the release or releasing on the game thread.
 - Status: GPU/driver fault, one occurrence. No change made.
+
+## Controller does nothing with Steam Input on (fixed 2026-11-28, confirmed in game by the maintainer)
+- Reported 2026-11 by players: with Steam Input on for the game, Interact at the dock circles, the reward picks and the abandon prompt ignored the controller; the keyboard worked.
+- Cause: `input.cpp` read pads only with XInput and over HID, and Steam keeps the pad from both when Steam Input is on (the game reads Steam Input natively).
+  Details: [docs/internals/camera-time-and-input.md](../../docs/internals/camera-time-and-input.md#steam-input-read-the-games-actions-never-only-xinput-or-hid-2026-11-28).
+- Fix: `input.cpp` also reads the game's own actions through `common/game/actions.*`: Interact = `kInteract`, the picks = `kMelee` / `kInteract` / `kRoll` / `kJump`
+  (Square / Triangle / Circle / Cross by default), the picks only while no key or mouse button is held. The log says `input: game actions connected` at start.
+- To check: enable Steam Input for the game, walk into a dock circle and press Triangle / Y; pick a reward with the face buttons.
