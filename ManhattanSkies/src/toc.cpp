@@ -89,7 +89,7 @@ namespace {
                         if (c.offset == off && c.size == n && p.size() >= c.archive_name.size() &&
                             _stricmp(p.c_str() + p.size() - c.archive_name.size(), c.archive_name.c_str()) == 0) {
                             if (c.file == INVALID_HANDLE_VALUE)   // the file may have been unpacked after the asset was added
-                                c.file = CreateFileW(c.path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_OVERLAPPED | FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+                                c.file = CreateFileW(c.path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
                             ours = c.file;
                             break;
                         }
@@ -100,9 +100,19 @@ namespace {
                     if (p.find("\\mods\\") != std::string::npos && missed++ < 12) LOG("carrier: read of %lu bytes at made-up offset 0x%x on '%s' matched no added asset (handle %p)", (unsigned long)n, off, p.c_str(), h);
                 }
                 if (ours != INVALID_HANDLE_VALUE) {
-                    ov->Offset = 0; ov->OffsetHigh = 0;   // our own file holds exactly the asset's bytes
-                    LOG("carrier: read of %lu bytes at made-up offset 0x%x served from our file", (unsigned long)n, off);
-                    return g_read_orig(ours, buf, n, got, ov);
+                    // Our own file holds exactly the asset's bytes. It is opened WITHOUT FILE_FLAG_OVERLAPPED, like the game's own archive handles (CreateFileW at
+                    // exe+1d19f3c / exe+1d1a108, flags 0): the game's readers (exe+1d1b9d2, exe+1d1be0f, ...) pass an OVERLAPPED only for the offset and treat anything but
+                    // TRUE with every byte read as a failed read. An overlapped handle returned ERROR_IO_PENDING whenever the file was not in the Windows file cache (the
+                    // first load of a session): the game dropped the texture and it stayed a 4x4 placeholder, the red screen (RECON Part 28).
+                    ov->Offset = 0; ov->OffsetHigh = 0;
+                    DWORD done = 0;
+                    const BOOL ok = g_read_orig(ours, buf, n, &done, ov);
+                    const DWORD err = ok ? 0 : GetLastError();
+                    if (got) *got = done;
+                    if (ok && done == n) LOG("carrier: read of %lu bytes at made-up offset 0x%x served from our file", (unsigned long)n, off);
+                    else LOG("carrier: read of %lu bytes at made-up offset 0x%x from our file FAILED (ok %d, %lu bytes, error %lu)", (unsigned long)n, off, (int)ok, (unsigned long)done, (unsigned long)err);
+                    if (!ok) SetLastError(err);
+                    return ok;
                 }
             }
         }
@@ -295,7 +305,7 @@ namespace {
         HANDLE f = INVALID_HANDLE_VALUE;
         uint32_t fsize = size;
         if (!size) {   // no size given: the file must exist now
-            f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_OVERLAPPED | FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+            f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
             if (f == INVALID_HANDLE_VALUE) { LOG("toc: cannot open the file (error %lu)", GetLastError()); return false; }
             LARGE_INTEGER sz{};
             GetFileSizeEx(f, &sz);
