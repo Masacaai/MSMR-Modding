@@ -12,7 +12,7 @@
 namespace psinput {
     static std::atomic<bool> g_triangle = false, g_connected = false, g_started = false;
     static std::atomic<uint8_t> g_byte = 0x08;          // face nibble + hat; 0x08 = nothing pressed
-    static std::atomic<unsigned> g_last_activity = 0;
+    static std::atomic<unsigned> g_last_activity = 0, g_last_input = 0, g_last_right = 0;
 
     struct Pad { HANDLE h = INVALID_HANDLE_VALUE; USHORT pid = 0; };
 
@@ -59,6 +59,19 @@ namespace psinput {
         return -1;
     }
 
+    // Is anything being pushed in this report? `off` = the face-button byte. The four stick bytes sit 7 before it in a DualSense full report, 4 before it otherwise;
+    // the byte after it holds the shoulder, stick, create and options buttons.
+    static bool Pushed(const uint8_t* r, int off, DWORD n, USHORT pid) {
+        const bool dualsense_full = (pid == 0x0CE6 || pid == 0x0DF2) && ((r[0] == 0x01 && n >= 64) || r[0] == 0x31);
+        const int sticks = off - (dualsense_full ? 7 : 4);
+        if (sticks < 1 || off + 1 >= (int)n) return false;
+        for (int i = 2; i < 4; i++)
+            if (r[sticks + i] < 128 - 36 || r[sticks + i] > 128 + 36) g_last_right = GetTickCount();
+        for (int i = 0; i < 4; i++)
+            if (r[sticks + i] < 128 - 36 || r[sticks + i] > 128 + 36) return true;
+        return r[off] != 0x08 || r[off + 1] != 0;
+    }
+
     static void Loop() {
         for (;;) {
             Pad pad = Find();
@@ -77,6 +90,7 @@ namespace psinput {
                         if (b != 0x08) g_last_activity = GetTickCount();
                     }
                     g_triangle = (b & 0x80) != 0;
+                    if (Pushed(report, off, n, pad.pid)) g_last_input = GetTickCount();
                 }
             }
             CloseHandle(pad.h);
@@ -111,5 +125,7 @@ namespace psinput {
     }
 
     unsigned LastActivityTick() { return g_last_activity; }
+    unsigned LastInputTick() { return g_last_input; }
+    unsigned LastRightStickTick() { return g_last_right; }
     bool Connected() { return g_connected; }
 }

@@ -71,6 +71,12 @@ namespace natives {
         TargetSys,          // .data exe+7a42f80
         AssetRelease,       // exe+1626940 bool (manager*, asset*): drops one reference ([asset+4], u16) that
                             // LoadAssetByHash added; frees the asset at 0 (2026-10-14)
+        BotActivate,        // Bot vtable slot 7 (exe+2f5aa0) (bot component*): acts on BotData.SpawnEngagedWithHero (byte +0x168)
+        HudBaseWave,        // HUDBaseWaveMessageAction execute (exe+7e3db0) (node*, u32 pin): a base's wave banner
+        NodeValueFloat,     // exe+1923780 bool (node context [node+0x58], float* out, u32 pin hash): a script node's value pin
+        ConversationExec,   // ConversationAction execute (exe+1e9b430) (node*, u32 pin)
+        PlayDialogExec,     // PlayDialogAction execute (exe+bdbcd0) (node*, u32 pin)
+        NodeFireOutput,     // exe+1923a90 (node context [node+0x58], u32 pin hash): fires a script node's output pin
         Count
     };
 

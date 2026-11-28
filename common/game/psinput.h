@@ -15,4 +15,6 @@ namespace psinput {
     enum Button { kSquare, kCross, kCircle, kTriangle, kUp, kRight, kDown, kLeft };
     bool Down(Button b);
     unsigned LastActivityTick();   // GetTickCount() of the last button or D-pad change (0 = never)
+    unsigned LastRightStickTick(); // GetTickCount() of the last report with the right stick off centre (0 = never)
+    unsigned LastInputTick();      // GetTickCount() of the last report with a stick off centre or any button held, shoulders and sticks included (0 = never)
 }

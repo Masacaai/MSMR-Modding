@@ -119,6 +119,20 @@ namespace natives {
         { TargetLookup, "TargetLookup", "45 33 C0 48 8D 54 24 30 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B 44 24 30 44 8B 4C 24 38", 16, 0x1910fd0, 0, 0, 0, true },
         { TargetSys, "TargetSys", "45 33 C0 48 8D 54 24 30 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B 44 24 30 44 8B 4C 24 38", 11, 0x7a42f80, 0, 0, 0, true },
         { AssetRelease, "AssetRelease", "48 89 5C 24 08 57 48 83 EC 20 8B 05 ?? ?? ?? ?? 48 8B DA 48 83 79 40 00 48 8B F9 74 ?? 48 85 D2 74 ?? 48 3B 91 88 00 00 00", kDirect, 0x1626940, 0, 0, 0, true },
+        { BotActivate, "BotActivate",
+          "48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 56 41 57 48 8D 68 88 48 81 EC 60 01 00 00 0F 29 70 D8 48 8B D9 E8 ?? ?? ?? ?? 48 8D 8B 08 01 00 00",
+          kDirect, 0x2f5aa0, 0, 0, 0, true },
+        { HudBaseWave, "HudBaseWave", "81 FA B1 19 9E 02 0F 85 8E 00 00 00 53 48 83 EC 20 48 8B D9 33 C9 E8 ?? ?? ?? ?? 48 85 C0 74 67",
+          kDirect, 0x7e3db0, 0, 0, 0, true },
+        { NodeValueFloat, "NodeValueFloat", "45 33 C9 44 89 0A 44 0F B6 51 1A 48 8B 41 08 45 85 D2 74 11 44 39 00 74 0F 41 FF C1 48 83 C0 08 45 3B CA 7C EF 32 C0 C3 48 8D 48 04 E9",
+          kDirect, 0x1923780, 0, 0, 0, true },
+        { ConversationExec, "ConversationExec",
+          "48 89 5C 24 18 55 48 8B EC 48 83 EC 70 48 8B D9 81 FA C7 9E B9 5E 0F 84 ?? ?? ?? ?? 81 FA D5 D9 02 79 0F 84 ?? ?? ?? ?? 81 FA 06 D6 C6 89",
+          kDirect, 0x1e9b430, 0, 0, 0, true },
+        { PlayDialogExec, "PlayDialogExec", "40 53 56 57 48 83 EC 50 8B FA 48 8B D9 48 8B 49 58 48 8D 54 24 40 33 F6 41 B8 9B 61 17 78",
+          kDirect, 0xbdbcd0, 0, 0, 0, true },
+        { NodeFireOutput, "NodeFireOutput", "40 55 56 41 57 48 83 EC 30 48 8B F1 8B EA 48 83 C1 24 E8 ?? ?? ?? ?? F6 40 1D 01 75 0B 32 C0 48 83 C4 30",
+          kDirect, 0x1923a90, 0, 0, 0, true },
     };
 
     int ResolveAll() {
