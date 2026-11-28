@@ -14,12 +14,14 @@ mods for [Overstrike](https://www.nexusmods.com/marvelsspidermanremastered/mods/
 | [**Manhattan Skies**](ManhattanSkies/README.md) | Time of day, sky, sun, fog and image controls from the pause menu: 124 skies, presets, Early Morning | Alpha released |
 | [**Echoes of Time**](EchoesOfTime/README.md) | Two time-based abilities from Spider-Man: Edge of Time: Hyper-Sense (slow motion with a trail of after-images) and Accelerated Decoy (one decoy that enemies prioritize), all in the Settings screen | 1.0.0 |
 | [**Disable Webs**](DisableWebs/README.md) | F7 turns off swinging, zipping, point launch, the web shooter and the web-assisted wall-run moves | 1.0.0 |
+| [**Fresh Perspectives**](FreshPerspectives/README.md) | A camera flight into the map, a cinematic idle camera and walls as the camera's floor | 1.0.0 |
+| [**Wall-Running Unlocked**](WallRunningUnlocked/README.md) | Wall running in every direction and a wall slide | 1.0.0 |
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `EndlessArena/`, `ManhattanSkies/`, `EchoesOfTime/`, `DisableWebs/` | One folder per mod, holding only what is specific to it: `src/`, `docs/` (design, bugs, release notes), `mod.json`, `build.cmd` |
+| `EndlessArena/`, `ManhattanSkies/`, `EchoesOfTime/`, `DisableWebs/`, `FreshPerspectives/`, `WallRunningUnlocked/` | One folder per mod, holding only what is specific to it: `src/`, `docs/` (design, bugs, release notes), `mod.json`, `build.cmd` |
 | [`common/`](common/README.md) | Code every mod compiles in: engine layer, `game/` (natives, spawning), `modmenu/` (the Settings tabs), `build/` (toolchain, packing) |
 | [`docs/internals/`](docs/internals/README.md) | **How the game works inside**: the reverse-engineering reference, organized by system (also on the Wiki) |
 | [`docs/`](docs/README.md) | Guides: [getting started](docs/GETTING_STARTED.md), [reverse-engineering method](docs/REVERSE_ENGINEERING.md), [releasing](docs/RELEASING.md), [roadmap](docs/ROADMAP.md), [maintaining the docs](docs/MAINTAINING_DOCS.md) |

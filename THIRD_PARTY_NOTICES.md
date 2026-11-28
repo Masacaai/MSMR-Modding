@@ -110,3 +110,15 @@ addresses, structure layouts and hook prologues for Spider-Man.exe 4.0630.0.0 co
 
 Echoes of Time's Hyper-Sense slow motion (T / D-pad Right) writes the same three fields of the hero's time-scale component as **nanodanc's "QuantumBreak"** Script Hook mod.
 That mod was read for which fields to write and how often; no code from it is copied. Thank you for the idea.
+
+Fresh Perspectives moves the gameplay camera by the method SpidyVR documents and uses (`src/game_bridge.cpp`): the follow camera mover's commit, the
+camera transform layout and the position setter, with their addresses for Spider-Man.exe 4.0630.0.0. The code in `FreshPerspectives/src` is written for
+this mod, and its Settings tab uses `common/modmenu` (see above). The MinHook notice at the top of this file covers `FreshPerspectives.dll` too.
+
+Wall-Running Unlocked (`WallRunningUnlocked/`) uses the same follow camera commit to hold the view as a downward wall run starts, and `common/modmenu`
+for its Settings tab. The MinHook notice covers `WallRunningUnlocked.dll` too.
+
+## ButtersTM's Actor Relative Camera (idea)
+Fresh Perspectives' surface camera follows the idea of **ButtersTM's Actor Relative Camera** for Marvel's Spider-Man 2, whose file was looked at for an
+early lead on where the game keeps the camera's reference. No code from it is copied. Thank you for the idea.
+

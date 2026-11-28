@@ -2,6 +2,8 @@
 EndlessArena/build/
 DisableWebs/build/
 EchoesOfTime/build/
+FreshPerspectives/build/
+WallRunningUnlocked/build/
 tools/toctool/vcpkg_installed/
 *.obj
 *.exp
@@ -79,3 +81,8 @@ vcpkg_installed/
 
 # Unreleased mods are NOT listed here (that would publish their names): each lives in a local-only folder listed in .git/info/exclude.
 # See docs/MAINTAINING_DOCS.md ("Adding a mod").
+
+# Third-party tool download (JPEXS FFDec), not part of the repo
+tools/ffdec/
+tools/ffdec-dl/
+tools/jre/
