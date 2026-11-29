@@ -7,8 +7,8 @@ New-Item -ItemType Directory $stage | Out-Null
 
 $info = [ordered]@{
     name         = 'EndlessArena'
-    author       = 'Masacaai'
-    version      = '0.2.0'
+    author       = 'Quail0'
+    version      = '0.2.1'
     game         = 'MSMR'
     type         = 'script'
     dependencies = @()

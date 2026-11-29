@@ -1,5 +1,6 @@
 #include "portal.h"
 
+#include "actions.h"
 #include "arena.h"
 #include "hud.h"
 #include "log.h"
@@ -757,6 +758,8 @@ namespace portal {
             g_portal_run = false;
         });
         psinput::Start();
+        // Controls on every device, Steam Input included (input.cpp reads the game's actions as well as XInput and HID)
+        LOG("input: game actions %s", actions::Install() ? "connected" : "NOT available (unexpected code); Steam Input pads will not work");
         g_running = true;
         g_thread = std::thread(Loop);
         LogConfig();
