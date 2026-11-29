@@ -137,5 +137,6 @@ All for build 4.0630.0.0. `[verified]` = observed in game; `[RE]` = read from di
 | Wall jump `exe+974c90`: goes on only with the buffered jump press or **bit 0 of its third argument**, which makes the jump with no press (used from the perch) | state machine | [verified] |
 | The ground's charged jump: tracker `exe+8629f0` sends `HeroJumpChargeStart` (`23a215dc`) and `HeroJumpChargeEnd` (`1ba4fc2e`) to the hero; no code handlers. Sending them from elsewhere was not confirmed to do anything | events | [RE] |
 | The web pull-up (`HeroStateWallRunLeapLocal`): from a normal climb Spider-Man rises at 7 to 15 m/s for about 0.4 s while the web goes out, then at about 30 m/s | wall run | [verified] |
+| Sharing hooks with other scripts: Web Throw 1.0 (LasVo) hooks the stick function `exe+b7e920`, the action lookup `exe+169a690` and the pressed test `exe+1698d10` at start-up, and installs nothing if any of the bytes it checks has changed. A script that hooks one of these later, accepting the jump already there, runs alongside it | compatibility | [verified] for the stick function |
 | HUD parts: `exe+762bf0(u32 parts, u8 fade, int 2)` hides, `exe+762c80(u32 parts, u8 fade, u8 intro, int 2)` shows; hidden mask at the `SyncedHUDVisibilityObject` +0x48; part bits in the flag set at `exe+5e0c8e0` (`kHUDAll` 1 ... `kHUDLocation` 0x8000) | HUD | [verified] |
 

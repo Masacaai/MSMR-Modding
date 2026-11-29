@@ -38,7 +38,7 @@ namespace {
 
     void Main() {
         logging::Init(ModuleDir() + "\\WallRunningUnlocked.log");
-        LOG("Wall-Running Unlocked 1.0.0 loaded");
+        LOG("Wall-Running Unlocked 1.0.1 loaded");
         settings::Load();
         const MH_STATUS init = MH_Initialize();
         if (init != MH_OK && init != MH_ERROR_ALREADY_INITIALIZED) { LOG("MinHook would not start; disabled"); return; }
@@ -63,6 +63,7 @@ namespace {
             // hooked once Spider-Man is in the world: by then every other script has put its own hooks in, and two never go in at once
             if (!in_world && HeroThere()) {
                 in_world = true;
+                LOG("steering %s", wallrun::InstallStick() ? "ready" : "NOT available (unexpected code); wall running will not follow the stick");
                 if (sliding) {
                     LOG("input %s", slide::Connect() ? "connected" : "NOT available (unexpected code); no wall slide");
                     connected_at = GetTickCount64();

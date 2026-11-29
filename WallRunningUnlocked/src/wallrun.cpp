@@ -777,12 +777,27 @@ namespace wallrun {
 
     float Pushed() { return g_shoved; }
 
+    // The stick function is hooked apart from the rest, once Spider-Man is in the world, and on top of another script's hook if there is one. Web Throw
+    // (LasVo's script, "WebUpSelection") hooks it at start-up and installs nothing if it finds the function changed; hooked here at start-up, one of the
+    // two mods always lost (user report, 2026-11-29). Its hook looks only at the arguments, which are all passed through.
+    bool InstallStick() {
+        const unsigned char stick[] = { 0x48, 0x89, 0x5c, 0x24, 0x10, 0x48, 0x89, 0x74, 0x24, 0x18, 0x48, 0x89, 0x7c, 0x24, 0x20, 0x55 };
+        const uintptr_t address = scan::FromRva(kStickRva);
+        unsigned char actual[sizeof(stick)]{};
+        if (!memory::SafeRead(address, actual, sizeof(actual))) return false;
+        const bool chained = actual[0] == 0xe9;                     // a jump another script's hook put there
+        if (!chained && std::memcmp(actual, stick, sizeof(stick)) != 0) return false;
+        void* at = reinterpret_cast<void*>(address);
+        if (MH_CreateHook(at, reinterpret_cast<void*>(&StickHook), reinterpret_cast<void**>(&g_stick)) != MH_OK || MH_EnableHook(at) != MH_OK) return false;
+        if (chained) LOG("wall run: the stick function carries another script's hook; chained on top");
+        return true;
+    }
+
     bool Install() {
         const unsigned char update[] = { 0x48, 0x8b, 0xc4, 0x55, 0x53, 0x56, 0x57, 0x41, 0x55 };
         const unsigned char solve[] = { 0x48, 0x8b, 0xc4, 0xf3, 0x0f, 0x11, 0x48, 0x10, 0x55, 0x53, 0x56, 0x48, 0x8d, 0xa8 };
         const unsigned char writer[] = { 0x48, 0x8b, 0xc4, 0x53, 0x48, 0x81, 0xec, 0x20, 0x01, 0x00, 0x00 };
         const unsigned char rotate[] = { 0x40, 0x53, 0x48, 0x81, 0xec, 0x80, 0x00, 0x00, 0x00, 0xf3, 0x0f };
-        const unsigned char stick[] = { 0x48, 0x89, 0x5c, 0x24, 0x10, 0x48, 0x89, 0x74, 0x24, 0x18, 0x48, 0x89, 0x7c, 0x24, 0x20, 0x55 };
         const unsigned char steering[] = { 0x48, 0x8b, 0xc4, 0x48, 0x89, 0x58, 0x08, 0x48, 0x89, 0x70, 0x10, 0x48, 0x89, 0x78, 0x18, 0x4c };
         const unsigned char wanted[] = { 0x48, 0x8b, 0xc4, 0x48, 0x89, 0x58, 0x08, 0x48, 0x89, 0x70, 0x10, 0x48, 0x89, 0x78, 0x18, 0x4c };
         const unsigned char room[] = { 0xf3, 0x0f, 0x10, 0x81, 0x70, 0x03, 0x00, 0x00, 0xc3 };
@@ -794,7 +809,6 @@ namespace wallrun {
             { kRotateRva, rotate, sizeof(rotate), reinterpret_cast<void*>(&RotateHook), reinterpret_cast<void**>(&g_rotate) },
             { kUpdateRva, update, sizeof(update), reinterpret_cast<void*>(&UpdateHook), reinterpret_cast<void**>(&g_update) },
             { kSolveRva, solve, sizeof(solve), reinterpret_cast<void*>(&SolveHook), reinterpret_cast<void**>(&g_solve) },
-            { kStickRva, stick, sizeof(stick), reinterpret_cast<void*>(&StickHook), reinterpret_cast<void**>(&g_stick) },
             { kSteeringRva, steering, sizeof(steering), reinterpret_cast<void*>(&SteeringHook), reinterpret_cast<void**>(&g_steering) },
             { kWantedRva, wanted, sizeof(wanted), reinterpret_cast<void*>(&WantedHook), reinterpret_cast<void**>(&g_choose) },
             { kRoomRva, room, sizeof(room), reinterpret_cast<void*>(&RoomHook), reinterpret_cast<void**>(&g_room) },

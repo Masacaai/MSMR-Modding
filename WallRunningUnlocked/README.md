@@ -67,7 +67,12 @@ The camera keeps Spider-Man in view through a charged jump and then eases back t
 ## Compatibility
 
 Mods that replace the same wall-run animations are overridden while FREE WALL RUN or a wall slide is on. The mod is meant to run alongside Fresh
-Perspectives. Another script mod that hooks the same game functions may leave one of the features switched off; the log says which.
+Perspectives.
+
+**Web Throw** (LasVo) works alongside from version 1.0.1; checked with Web Throw 1.0. With 1.0.0, whichever of the two started second lost its features.
+Both mods use the game's movement-stick function: Wall-Running Unlocked now hooks it once Spider-Man is in the world, on top of Web Throw's hook.
+
+Another script mod that hooks the same game functions may still leave one of the features switched off; the log says which.
 
 ## How it works
 
