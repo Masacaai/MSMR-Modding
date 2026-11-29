@@ -66,7 +66,9 @@ namespace slide {
             if (controller == g_controller) ReadDodge(controller);
             if (hash == kRoll) {
                 if (g_on_wall) return 0;
-            } else if (hash == kWallRun && g_asked && g_armed) {
+            } else if (hash == kWallRun && g_asked && g_armed && g_held) {
+                // g_held was read just now: from the question on which dodge is let go, the game gets the real wall-run button again. Waiting for the
+                // worker to end the slide showed the game a released button first, and a held wall run dropped to the crawl before restarting.
                 if (const uint64_t dodge = g_dodge_state) return dodge;
             }
             return result;
@@ -106,7 +108,6 @@ namespace slide {
     }
 
     bool Install() {
-        if (!actions::Install()) return false;
         unsigned char start[sizeof(kStartOverBytes)]{};
         void* over = reinterpret_cast<void*>(scan::FromRva(kStartOverRva));
         if (!memory::SafeRead(scan::FromRva(kStartOverRva), start, sizeof(start)) || std::memcmp(start, kStartOverBytes, sizeof(start)) != 0
@@ -123,8 +124,12 @@ namespace slide {
         if (!memory::SafeRead(scan::FromRva(kRunIdleRva), standing, sizeof(standing)) || std::memcmp(standing, kRunIdleBytes, sizeof(standing)) != 0
             || MH_CreateHook(run_idle, reinterpret_cast<void*>(&RunIdleHook), reinterpret_cast<void**>(&g_run_idle)) != MH_OK || MH_EnableHook(run_idle) != MH_OK)
             LOG("slide: jumping off a standing slide is not available");
-        actions::SetFilter(&Filter);
         return true;
+    }
+
+    bool Connect() {
+        actions::SetFilter(&Filter);
+        return actions::Install();
     }
 
     void SetEnabled(bool on) { g_enabled = on; }

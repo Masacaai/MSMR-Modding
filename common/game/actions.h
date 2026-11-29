@@ -23,8 +23,11 @@ namespace actions {
     constexpr uint32_t kSwing = 0x0cd07a28, kWebZip = 0x8eed688b;
 
     // Hooks the lookup (idempotent; any thread). false if the code is not this game's. Needs MinHook (MH_Initialize is done here if needed).
+    // Scripts take turns through a named mutex. Builds from before 2026-11-28 do not, so a script that can wait calls this once Spider-Man is in
+    // the world, after the others' start-up hooks.
     bool Install();
     bool Installed();
+    unsigned Questions();                        // how many of the game's questions have come through this hook (0 for long in play: cut out of the chain)
 
     // Latest value of one of the actions above as the game sees it, 0 when unknown or older than 250 ms (a menu, a load, no hero).
     float Value(uint32_t hash);

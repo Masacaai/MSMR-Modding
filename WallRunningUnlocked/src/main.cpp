@@ -6,6 +6,8 @@
 #include "slide.h"
 #include "wallrun.h"
 
+#include "actions.h"
+
 #include "entity.h"
 #include "log.h"
 #include "memory.h"
@@ -43,18 +45,30 @@ namespace {
         const bool actors = natives::Get(natives::ActorTable) && natives::Get(natives::ActorCount);
         const bool running = actors && wallrun::Install();
         LOG("wall run %s", running ? "ready" : "NOT available (unexpected code)");
-        LOG("wall slide %s", running && slide::Install() ? "ready" : "NOT available (unexpected code)");
+        const bool sliding = running && slide::Install();
+        LOG("wall slide %s", sliding ? "ready" : "NOT available (unexpected code)");
         const uint32_t code = menu::Install();
         if (code) LOG("menu: not added (error %u); the ini file still works", code);
-        bool camera = !running;          // nothing to hold the camera for without the wall run
+        bool in_world = !running;        // nothing more to hook without the wall run
+        ULONGLONG connected_at = 0;
         for (;;) {
             const settings::S s = settings::Get();
             wallrun::SetFree(s.wall_run);
             slide::SetEnabled(s.wall_slide);
             // hooked once Spider-Man is in the world: by then every other script has put its own hooks in, and two never go in at once
-            if (!camera && HeroThere()) {
-                camera = true;
+            if (!in_world && HeroThere()) {
+                in_world = true;
+                if (sliding) {
+                    LOG("input %s", slide::Connect() ? "connected" : "NOT available (unexpected code); no wall slide");
+                    connected_at = GetTickCount64();
+                }
                 LOG("camera hold %s", camerahold::Install() ? "ready" : "NOT available (unexpected code)");
+            }
+            // the game asks about its actions every frame: say whether those questions reach this mod
+            if (connected_at && GetTickCount64() - connected_at > 5000) {
+                connected_at = 0;
+                if (actions::Questions()) LOG("input: the game's questions are arriving");
+                else LOG("input: nothing arrives (another script's hook took this one's place); no wall slide this session");
             }
             Sleep(30);
         }

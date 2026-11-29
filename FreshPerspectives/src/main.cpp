@@ -519,9 +519,8 @@ namespace {
                         && Hook(kGestureRva[1], reinterpret_cast<void*>(&GestureHook<1>), reinterpret_cast<void**>(&g_gesture[1]));
         LOG("ready. map button %s", map_ok ? "connected" : "NOT connected (unexpected code at the map-button site)");
         psinput::Start();
-        LOG("input: game actions %s", actions::Install() ? "connected" : "NOT available (unexpected code); a Steam Input pad will not end the idle camera");
         g_input_at = GetTickCount();
-        bool effects = false;
+        bool effects = false, input = false;
         for (;;) {
             // The picture effect is hooked only once a flight that uses it can happen, and only after the follow camera has run for a while: its setup makes a throwaway
             // swap chain, and doing that while the game was still starting its graphics crashed the Steam overlay (stack overflow, 2026-11-27).
@@ -530,6 +529,11 @@ namespace {
             if (!effects && g_commits.load() > 300 && (switching || (now.enabled && now.map_fade) || (now.idle && now.bars_aspect > 0))) {
                 effects = true;
                 screenfx::Install(GameHdr(), [](const char* line) { LOG("%s", line); });
+            }
+            // hooked once the follow camera has run for a while: by then the other scripts' own start-up hooks are in
+            if (!input && g_commits.load() > 100) {
+                input = true;
+                LOG("input: game actions %s", actions::Install() ? "connected" : "NOT available (unexpected code); a Steam Input pad will not end the idle camera");
             }
             WatchIdle();
             Features();

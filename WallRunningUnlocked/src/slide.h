@@ -6,6 +6,7 @@
 // dismounts from a wall.
 namespace slide {
     bool Install();                 // false: the input function is not as expected
+    bool Connect();                 // hooks the game's input; called once Spider-Man is in the world. false: the code is not as expected
     void SetEnabled(bool on);
     // From the wall-run worker thread, every few milliseconds: reads the button and Spider-Man's states. Returns true while a slide is asked for (button held).
     bool Update();

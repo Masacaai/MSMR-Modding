@@ -38,6 +38,10 @@ namespace wallrun {
         // leaning to, so that the game has nothing to change (pictures of 2026-11-28: sliding out of a run that leaned the other way showed the pose flipped for
         // about 0.35 s, five times of five; runs leaning under 0.014 did not).
         constexpr float kRunLeans = 0.03f;                        // a run leaning less than this keeps the side it had
+        // The game takes a while to change the pose over after the lean has changed sides (the flipped pose above lasted about 0.35 s). A slide that starts
+        // before that takes the old side: given the new one at once, it showed the old side's pose first (play test and recording, 2026-11-28: left slide,
+        // run, right slide, each about 0.3 s after the lean crossed).
+        constexpr ULONGLONG kSideTakes = 380;                     // ms
         std::atomic<float> g_run_side{ 1 };
         float SlideSide() { return slide::FromRun() ? g_run_side.load() : 1.0f; }
         constexpr float kSlideLean = 0.06f, kSlideSteer = 4;      // the fixed lean; metres a second across at full stick
@@ -552,14 +556,29 @@ namespace wallrun {
         }
 
         void WatchSide(uintptr_t state) {
+            static ULONGLONG seen = 0, since = 0;
+            static float coming = 0;                              // the other side, while the lean has not been there long enough
+            const ULONGLONG now = GetTickCount64();
+            const bool fresh = now - seen > 250;                  // a new run: its pose starts on its own side, nothing to change over
+            seen = now;
+            if (slide::Running()) {                               // the pose is the slide's side (from the crawl: always the same one)
+                if (!slide::FromRun()) g_run_side = 1.0f;
+                coming = 0;
+                return;
+            }
             float n[3]{}, d[3]{};
-            if (slide::Running() || !memory::SafeRead(state + kWallNormal, n, sizeof(n)) || !memory::SafeRead(state + kDirection, d, sizeof(d))) return;
+            if (!memory::SafeRead(state + kWallNormal, n, sizeof(n)) || !memory::SafeRead(state + kDirection, d, sizeof(d))) return;
             float level[3] = { n[0], 0, n[2] }, across[3];
             const float sky[3] = { 0, 1, 0 };
             if (!Normalize(level)) return;
             Cross3(sky, level, across);
             const float lean = Dot3(d, across);
-            if (std::fabs(lean) > kRunLeans && std::fabs(lean) <= 1.01f) g_run_side = lean > 0 ? 1.0f : -1.0f;
+            if (!(std::fabs(lean) > kRunLeans && std::fabs(lean) <= 1.01f)) { coming = 0; return; }
+            const float side = lean > 0 ? 1.0f : -1.0f;
+            if (side == g_run_side) { coming = 0; return; }
+            if (fresh) { g_run_side = side; coming = 0; return; }
+            if (coming != side) { coming = side; since = now; return; }
+            if (now - since >= kSideTakes) { g_run_side = side; coming = 0; }
         }
 
         uintptr_t UpdateHook(void* state, void* b, void* c, void* d) {

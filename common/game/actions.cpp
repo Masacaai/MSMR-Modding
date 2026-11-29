@@ -24,6 +24,7 @@ namespace actions {
         ValueFn g_value = nullptr;
         std::atomic<Filter> g_filter{ nullptr };
         std::atomic<bool> g_installed{ false };
+        std::atomic<unsigned> g_questions{ 0 };
         std::atomic<uint64_t> g_hero{ 0 };           // the controller the game asks for kRoll (the hero's)
         ULONGLONG g_sampled_at = 0;                  // game thread only
 
@@ -79,6 +80,7 @@ namespace actions {
 
         uint64_t Hook(uint64_t controller, uint64_t ref, uint64_t c, uint64_t d) {
             const uint64_t result = g_lookup(controller, ref, c, d);
+            ++g_questions;
             uint32_t hash = 0;
             if (!memory::Read(static_cast<uintptr_t>(ref) + 0x14, hash)) return result;
             if (hash == kRoll && result) g_hero = controller;
@@ -98,6 +100,12 @@ namespace actions {
             while (state.load() == 3) Sleep(1);
             return state.load() == 1;
         }
+        // One script at a time. Every script has its own MinHook: two hooking this function at once both build on the same bytes, and the later one's jump
+        // cuts the earlier one out of the chain without any error.
+        wchar_t name[64];
+        wsprintfW(name, L"Local\\MSMR_ActionsHook_%lu", GetCurrentProcessId());
+        const HANDLE turn = CreateMutexW(nullptr, FALSE, name);
+        if (turn) WaitForSingleObject(turn, 10000);
         const uintptr_t at = scan::FromRva(kLookupRva);
         unsigned char actual[sizeof(kLookupBytes)]{}, value[sizeof(kValueBytes)]{};
         // the game's bytes, or a jump another script's hook put there (we chain on top)
@@ -110,12 +118,15 @@ namespace actions {
               && MH_CreateHook(reinterpret_cast<void*>(at), reinterpret_cast<void*>(&Hook), reinterpret_cast<void**>(&g_lookup)) == MH_OK
               && MH_EnableHook(reinterpret_cast<void*>(at)) == MH_OK;
         }
+        if (turn) { ReleaseMutex(turn); CloseHandle(turn); }
         g_installed = ok;
         state = ok ? 1 : 2;
         return ok;
     }
 
     bool Installed() { return g_installed.load(); }
+
+    unsigned Questions() { return g_questions.load(); }
 
     float Value(uint32_t hash) {
         const int i = SlotOf(hash);

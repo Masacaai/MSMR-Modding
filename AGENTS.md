@@ -68,7 +68,9 @@ command file and read the log yourself; a lot of debugging works that way.
    `kInteract` or `kEquipGadgetRight`). XInput and the HID reader (`psinput`) may be added on top, never used alone: the game is a native Steam Input title, and with
    Steam Input on, Steam hides the pad from both, so every pad control was dead for those players (user reports, 2026-11). The actions also answer keyboard and mouse,
    so check `actions::KeyboardOrMouseHeld()` when you want a controller press only. Which button feeds which action: [docs/internals/camera-time-and-input.md](docs/internals/camera-time-and-input.md#steam-input-read-the-games-actions-never-only-xinput-or-hid-2026-11-28).
-   A mod that hooks `exe+169a690` itself must use `actions::SetFilter` instead (one MinHook hook per target per DLL).
+   A mod that hooks `exe+169a690` itself must use `actions::SetFilter` instead (one MinHook hook per target per DLL). Call `actions::Install()` once Spider-Man is in the
+   world where the mod can wait: two scripts hooking a function at the same moment can silently cut one out (builds since 2026-11-28 take turns through a
+   named mutex; older released ones do not).
 
 ## Working on this with an agent: practical notes
 
