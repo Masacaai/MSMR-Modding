@@ -3,7 +3,7 @@
 #pragma once
 
 namespace settings {
-    enum Row { kWallRun, kWallSlide, kRowCount };
+    enum Row { kWallRun, kWallSlide, kSlideSpeed, kCharge, kChargePower, kChargeTime, kRowCount };
 
     struct RowDef {
         const char* key;               // ini key
@@ -18,6 +18,9 @@ namespace settings {
     void SetChoice(int row, int choice);   // saves the ini
     void Load();
 
-    struct S { bool wall_run = true, wall_slide = true; };
+    struct S {
+        bool wall_run = true, wall_slide = true, charge = true;
+        float charge_power = 1, charge_seconds = 0.7f, slide_rate = 1;
+    };
     S Get();                           // thread safe copy
 }

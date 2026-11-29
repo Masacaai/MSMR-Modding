@@ -15,7 +15,7 @@ mods for [Overstrike](https://www.nexusmods.com/marvelsspidermanremastered/mods/
 | [**Echoes of Time**](EchoesOfTime/README.md) | Two time-based abilities from Spider-Man: Edge of Time: Hyper-Sense (slow motion with a trail of after-images) and Accelerated Decoy (one decoy that enemies prioritize), all in the Settings screen | 1.0.1 |
 | [**Disable Webs**](DisableWebs/README.md) | F7 turns off swinging, zipping, point launch, the web shooter and the web-assisted wall-run moves | 1.0.0 |
 | [**Fresh Perspectives**](FreshPerspectives/README.md) | A camera flight into the map, a cinematic idle camera and walls as the camera's floor | 1.0.0 |
-| [**Wall-Running Unlocked**](WallRunningUnlocked/README.md) | Wall running in every direction and a wall slide | 1.0.0 |
+| [**Wall-Running Unlocked**](WallRunningUnlocked/README.md) | Wall running in every direction, a wall slide and a charged wall jump | 1.0.0 |
 
 ## Layout
 

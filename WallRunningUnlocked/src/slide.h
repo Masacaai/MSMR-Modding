@@ -13,7 +13,9 @@ namespace slide {
     unsigned long long JumpedAt();  // when Spider-Man last jumped off out of a slide (GetTickCount64; 0 = never)
     // From a wall-run state's update, before the game's own: while a slide is on, the clinging crawl's wall jump (it reads the button itself). True = Spider-Man jumped off.
     bool JumpMidSlide(uintptr_t state);
+    bool ForcedWallJump(uintptr_t state);  // the game's wall jump from a wall state, made without asking about the button. True = Spider-Man jumped off.
     bool Running();                 // a wall run is still playing out a slide (its animation must stay)
+    bool StickSupplied();           // the move input being read now is the mod's own (the player's stick or keys are at rest)
     bool FromRun();                 // the slide began half way into a wall run (not from the crawl)
     bool Posing();                  // the slide itself is on screen: starting, or under way (not the way back to the crawl)
     void Armed(bool ready);         // the slide's animation is in place: the run may start

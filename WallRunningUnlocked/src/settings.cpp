@@ -11,13 +11,23 @@
 namespace settings {
     namespace {
         const char* const kOffOn[] = { "OFF", "ON" };
+        const char* const kSlideSpeeds[] = { "SLOW", "NORMAL", "FAST", "VERY FAST" };
+        const float kSlideSpeedV[] = { 0.45f, 1.0f, 1.5f, 2.0f };
+        const char* const kPowers[] = { "LIGHT", "MEDIUM", "STRONG", "EXTREME" };
+        const float kPowerV[] = { 1.8f, 3.0f, 4.2f, 5.5f };
+        const char* const kTimes[] = { "0.4 SECONDS", "0.7 SECONDS", "1 SECOND", "1.5 SECONDS" };
+        const float kTimeV[] = { 0.4f, 0.7f, 1.0f, 1.5f };
 
         const RowDef kRows[kRowCount] = {
             { "wall_run", "FREE WALL RUN", "Wall-run in any direction, downward too: the stick steers relative to the camera. OFF gives the game's own wall running, sideways animations and all.", kOffOn, 2, 1 },
             { "wall_slide", "WALL SLIDE", "Hold DODGE while clinging or running on a wall to slide down it; move to steer. JUMP leaps off at any moment of it. Dodge then no longer jumps off walls (JUMP still does).", kOffOn, 2, 1 },
+            { "slide_speed", "SLIDE SPEED", "How fast the wall slide goes down the wall.", kSlideSpeeds, 4, 1 },
+            { "charge_jump", "CHARGED WALL JUMP", "On a wall, hold JUMP to charge and let go to jump: the longer the hold, the stronger the jump off the wall or the web pull-up. A tap is the game's own jump.", kOffOn, 2, 1 },
+            { "charge_power", "CHARGE STRENGTH", "How much a full charge adds.", kPowers, 4, 1 },
+            { "charge_time", "CHARGE TIME", "How long JUMP is held for a full charge.", kTimes, 4, 1 },
         };
 
-        int g_choice[kRowCount] = { 1, 1 };
+        int g_choice[kRowCount] = { 1, 1, 1, 1, 1, 1 };
         std::mutex g_lock;
 
         std::string IniPath() {
@@ -62,6 +72,10 @@ namespace settings {
         S s;
         s.wall_run = g_choice[kWallRun] != 0;
         s.wall_slide = g_choice[kWallSlide] != 0;
+        s.slide_rate = kSlideSpeedV[g_choice[kSlideSpeed]];
+        s.charge = g_choice[kCharge] != 0;
+        s.charge_power = kPowerV[g_choice[kChargePower]];
+        s.charge_seconds = kTimeV[g_choice[kChargeTime]];
         return s;
     }
 }

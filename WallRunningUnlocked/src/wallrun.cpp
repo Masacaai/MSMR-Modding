@@ -74,6 +74,43 @@ namespace wallrun {
             p[2] += n[2] * out;
             return true;
         }
+        // The charged jump's push (charge.cpp): like the boost above, with its own direction and strength.
+        struct Shove { ULONGLONG at = 0; float n[3]{}, out = 0, up = 0, seconds = 0.7f; };
+        Shove g_shove;                                            // game thread
+        std::atomic<float> g_shoved{ 0 };
+
+        bool Shoved(float* p) {
+            const ULONGLONG at = g_shove.at;
+            const ULONGLONG tick = GetTickCount64();
+            if (!at || tick < at) return false;
+            const float since = float(tick - at) / 1000;
+            if (since >= g_shove.seconds) return false;
+            static LARGE_INTEGER last{};
+            static ULONGLONG push = 0;
+            LARGE_INTEGER now, frequency;
+            QueryPerformanceCounter(&now);
+            QueryPerformanceFrequency(&frequency);
+            const float dt = push == at ? std::fmin(float(now.QuadPart - last.QuadPart) / float(frequency.QuadPart), 0.05f) : 0.008f;
+            last = now;
+            push = at;
+            const float fade = 1 - since / g_shove.seconds, out = g_shove.out * fade * dt, up = g_shove.up * fade * dt;
+            p[0] += g_shove.n[0] * out;
+            p[1] += up;
+            p[2] += g_shove.n[2] * out;
+            g_shoved = g_shoved + std::sqrt(out * out + up * up);
+            return true;
+        }
+        // The slide's speed down the wall: each downward step of a position on its way into Spider-Man's transform is scaled.
+        std::atomic<float> g_slide_rate{ 1 };
+        bool Paced(uintptr_t transform, float& height) {
+            const float rate = g_slide_rate;
+            float now = 0;
+            if (!g_slide || !slide::Posing() || rate == 1 || !memory::SafeRead(transform + 0x34, &now, sizeof(now))) return false;
+            const float step = height - now;
+            if (!(step < 0 && step > -3)) return false;           // upward, or not a step at all
+            height = now + step * rate;
+            return true;
+        }
         std::atomic<float> g_slide_stick{ 0 };
         std::atomic<ULONGLONG> g_slide_stick_at{ 0 };
         std::atomic<bool> g_free{ false };              // in force: asked for, and the climbing animation is swapped in. Everything below does nothing without it.
@@ -291,7 +328,9 @@ namespace wallrun {
         void PositionHook(void* transform, const float* position) {
             if (reinterpret_cast<uintptr_t>(transform) == g_hero_transform) {
                 alignas(16) float p[4];
-                if (memory::SafeRead(reinterpret_cast<uintptr_t>(position), p, sizeof(p)) && Boost(p)) {
+                const bool read = memory::SafeRead(reinterpret_cast<uintptr_t>(position), p, sizeof(p));
+                const bool boosted = read && Boost(p), shoved = read && Shoved(p);
+                if (boosted || shoved) {
                     g_position(transform, p);
                     return;
                 }
@@ -309,11 +348,14 @@ namespace wallrun {
                 float n[3] = { g_slide_normal[0], g_slide_normal[1], g_slide_normal[2] }, across[3];
                 const float sky[3] = { 0, 1, 0 };
                 Cross3(sky, n, across);
-                if (GetTickCount64() - g_slide_stick_at < 200 && Normalize(across) && memory::SafeRead(reinterpret_cast<uintptr_t>(position), p, sizeof(p))) {
-                    last = now;
-                    for (int i = 0; i < 3; ++i) p[i] += across[i] * stick * kSlideSteer * dt;
-                    g_position(transform, p);
-                    return;
+                if (memory::SafeRead(reinterpret_cast<uintptr_t>(position), p, sizeof(p))) {
+                    bool changed = Paced(reinterpret_cast<uintptr_t>(transform), p[1]);
+                    if (GetTickCount64() - g_slide_stick_at < 200 && Normalize(across)) {
+                        last = now;
+                        for (int i = 0; i < 3; ++i) p[i] += across[i] * stick * kSlideSteer * dt;
+                        changed = true;
+                    }
+                    if (changed) { g_position(transform, p); return; }
                 }
             }
             const ULONGLONG down_at = g_down_at;
@@ -332,6 +374,7 @@ namespace wallrun {
             if (reinterpret_cast<uintptr_t>(transform) == g_hero_transform) {
                 alignas(16) float m[16];
                 if (memory::SafeRead(reinterpret_cast<uintptr_t>(matrix), m, sizeof(m)) && Basis(m)) {
+                    Paced(reinterpret_cast<uintptr_t>(transform), m[13]);
                     g_writer(transform, m);
                     return;
                 }
@@ -388,7 +431,8 @@ namespace wallrun {
                 float across[3];
                 Cross3(world, level, across);
                 if (!Normalize(across)) return result;
-                g_slide_stick = std::fmax(-1.0f, std::fmin(1.0f, Dot3(d, across)));
+                // the mod's own pull downward (no input from the player) is read against the camera too: it must not steer
+                g_slide_stick = slide::StickSupplied() ? 0.0f : std::fmax(-1.0f, std::fmin(1.0f, Dot3(d, across)));
                 g_slide_stick_at = GetTickCount64();
                 std::memcpy(g_slide_normal, n, sizeof(n));
                 g_hero_transform = HeroTransform();
@@ -642,6 +686,20 @@ namespace wallrun {
                 // and Spider-Man shot sideways (about 17 m/s for 0.15 s, recording of 2026-11-28).
                 g_slide = (asked || slide::Posing()) && swapped;
                 slide::Armed(asked && swapped);
+                {   // how fast each slide really went, for the speed setting
+                    static ULONGLONG began = 0;
+                    static float from = 0;
+                    float height = 0;
+                    const uintptr_t transform = HeroTransform();
+                    if (transform && memory::SafeRead(transform + 0x34, &height, sizeof(height))) {
+                        if (g_slide && !began) { began = GetTickCount64(); from = height; }
+                        else if (!g_slide && began) {
+                            const float seconds = float(GetTickCount64() - began) / 1000;
+                            if (seconds > 0.5f) LOG("wall slide: %.1f m/s down over %.1f s (speed setting x%.2f)", (from - height) / seconds, seconds, g_slide_rate.load());
+                            began = 0;
+                        }
+                    }
+                }
                 const bool free_now = swapped && !sliding;
                 if (g_free.exchange(free_now) != free_now) LOG("wall run: every-direction running %s", free_now ? "on" : "off");
                 const bool want = free_now || g_slide, slow = g_slide;
@@ -679,6 +737,45 @@ namespace wallrun {
             return MH_CreateHook(at, detour, original) == MH_OK && MH_EnableHook(at) == MH_OK;
         }
     }
+
+    bool WallInfo(float normal[3], bool& climbing) {
+        float n[3]{}, d[3]{};
+        climbing = false;
+        const uintptr_t state = g_wall_state;
+        if (GetTickCount64() - g_wall_seen < 150 && IsMoveState(state) && memory::SafeRead(state + kWallNormal, n, sizeof(n)) && Normalize(n)) {
+            climbing = memory::SafeRead(state + kDirection, d, sizeof(d)) && d[1] > 0.5f;
+        } else {
+            // crawling, the body's up is the wall's normal; perched on the wall (or standing on it) the body is upright and "forward" points out of it
+            const uintptr_t transform = HeroTransform();
+            if (!transform || !memory::SafeRead(transform + 0x10, n, sizeof(n))) return false;
+            if (std::fabs(n[1]) > 0.5f && (!memory::SafeRead(transform + 0x20, n, sizeof(n)) || std::fabs(n[1]) > 0.5f)) return false;
+            if (!Normalize(n)) return false;
+        }
+        std::memcpy(normal, n, sizeof(n));
+        return true;
+    }
+
+    bool PushTimes(unsigned long long& begins, float& seconds) {
+        begins = g_shove.at;
+        seconds = g_shove.seconds;
+        return begins != 0;
+    }
+
+    void SetSlideRate(float rate) { g_slide_rate = rate; }
+
+    void Push(const float normal[3], float out, float up, float seconds, float delay) {
+        float n[3] = { normal[0], 0, normal[2] };
+        if (!Normalize(n)) return;
+        g_hero_transform = HeroTransform();
+        std::memcpy(g_shove.n, n, sizeof(n));
+        g_shove.out = out;
+        g_shove.up = up;
+        g_shove.seconds = seconds;
+        g_shoved = 0;
+        g_shove.at = GetTickCount64() + ULONGLONG(delay * 1000);
+    }
+
+    float Pushed() { return g_shoved; }
 
     bool Install() {
         const unsigned char update[] = { 0x48, 0x8b, 0xc4, 0x55, 0x53, 0x56, 0x57, 0x41, 0x55 };

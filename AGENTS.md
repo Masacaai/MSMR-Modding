@@ -16,7 +16,7 @@ behind them. Layout and the mods are in the root [README.md](README.md):
 - `ManhattanSkies/`: time of day, sky, sun, fog and image controls. Start at [ManhattanSkies/README.md](ManhattanSkies/README.md).
 - `EchoesOfTime/`, `DisableWebs/`: the time-based abilities (Hyper-Sense, Accelerated Decoy) and the web lock.
 - `FreshPerspectives/`: camera features (map flight, idle camera, surface camera). Start at [FreshPerspectives/README.md](FreshPerspectives/README.md).
-- `WallRunningUnlocked/`: free wall running and the wall slide. Start at [WallRunningUnlocked/README.md](WallRunningUnlocked/README.md).
+- `WallRunningUnlocked/`: free wall running, the wall slide and the charged wall jump. Start at [WallRunningUnlocked/README.md](WallRunningUnlocked/README.md).
 - `common/`: the code the mods share: the engine layer (`log`, `memory`, `scan`, `gamethread`, `watchpoint`), `game/` (natives, entity, spawn, psinput), `modmenu/` (each mod's tab in the Settings screen), `build/` (toolchain, packing).
 
 Each mod finds game functions by signature, hooks the game's per-frame function and acts on the game thread. The reverse-engineered knowledge

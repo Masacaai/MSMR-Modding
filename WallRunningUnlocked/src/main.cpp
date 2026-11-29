@@ -1,6 +1,7 @@
 // Wall-Running Unlocked: wall runs in every direction, steered relative to the camera (wallrun.cpp, with the animations swapped by clips.cpp), and a wall slide on
 // the dodge button (slide.cpp). Each has a switch in Settings > WALL-RUNNING UNLOCKED. Spider-Man.exe 4.0630.0.0 only. Log: scripts\WallRunningUnlocked.log.
 #include "camerahold.h"
+#include "charge.h"
 #include "menu.h"
 #include "settings.h"
 #include "slide.h"
@@ -9,6 +10,7 @@
 #include "actions.h"
 
 #include "entity.h"
+#include "gamethread.h"
 #include "log.h"
 #include "memory.h"
 #include "natives.h"
@@ -54,13 +56,17 @@ namespace {
         for (;;) {
             const settings::S s = settings::Get();
             wallrun::SetFree(s.wall_run);
+            wallrun::SetSlideRate(s.slide_rate);
             slide::SetEnabled(s.wall_slide);
+            charge::Set(s.charge && sliding, s.charge_power, s.charge_seconds);
+            charge::Tick();
             // hooked once Spider-Man is in the world: by then every other script has put its own hooks in, and two never go in at once
             if (!in_world && HeroThere()) {
                 in_world = true;
                 if (sliding) {
                     LOG("input %s", slide::Connect() ? "connected" : "NOT available (unexpected code); no wall slide");
                     connected_at = GetTickCount64();
+                    LOG("game thread %s", gamethread::Install() ? "hooked" : "NOT hooked; no rumble while charging");
                 }
                 LOG("camera hold %s", camerahold::Install() ? "ready" : "NOT available (unexpected code)");
             }
