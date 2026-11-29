@@ -166,3 +166,16 @@ God mode on (`god on`) first.
   (Square / Triangle / Circle / Cross by default), the picks only while no key or mouse button is held. The log says `input: game actions connected` at start.
 - To check: enable Steam Input for the game, walk into a dock circle and press Triangle / Y; pick a reward with the face buttons.
 - Shipped to players as **0.2.1 beta 1**: the v0.2.0-beta.1 code plus only this fix, on branch `hotfix/endless-arena-0.2.1` (main has more since the beta). The next release from main needs a version above 0.2.1.
+
+## No blue circles on the Manhattan docks (open, several reports, cause not confirmed)
+- Reported 2026-11 by a few players: they could not find the dock circles. Not seen by the maintainer, whose save has the story finished.
+- **Lead (from the code, not observed):** `portal.cpp` draws no circles, prompts or panels while `missions::AnyActiveCached()` is true. That is true when the game's
+  mission list has any mission in state 2, or after the events `MissionStarted`, `ObjectiveStarted` or `SetPrimaryMission`, until `MissionComplete`,
+  `CheckpointLoaded` or `LevelLoaded`. A player part-way through the story always has a primary mission set (the game sets the next one, and a load of such a save
+  announces `SetPrimaryMission`), so for that player the circles may never appear in free roam. The rule was added for real story missions (Manhattan is unloaded
+  then, and a run begun mid-mission breaks), not for a mission that is only tracked.
+- Other possibilities: the mod did not load at all (no `EndlessMode.log` in the game's `scripts` folder, or no `portal:` lines in it); a different game build; the
+  player looked in the wrong place (the circles are at x 744.5, z -793 and -869: the east shore facing Ryker's).
+- **What decides it:** an affected player's `EndlessMode.log`. `missions: a story mission is active (event ae97e680)` (or `d358823e`, `6e588f6d`) or
+  `missions: N active ...` with N > 0, and no `portal: marker shown` line, confirms the lead.
+- Quick local check: on a save with an unfinished story mission (or after starting a side mission), go to the dock and look for the circle and those log lines.
