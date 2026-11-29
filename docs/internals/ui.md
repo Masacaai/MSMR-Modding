@@ -65,3 +65,39 @@ Full chronology, with every recording: [ui-recordings.md](ui-recordings.md). Cha
 - The pause menu **closes itself on a lighting change** by sending Flash `CloseMenu` from `exe+7dc06b`; swallowing that call for a few seconds keeps the menu open.
 - Scaleform `GfxValue` / ObjectInterface vtable slots: 2 Release, 5 SetMember, 15 PushBack.
 
+
+## Screen and popup catalog (2026-11-29)
+
+`[RE]`, not run. Every full-screen UI is a `GUI::*UI` class; popups derive from `GUI::PopupBaseUI` (slot 4 = activate, slots 12/13 = open/close: open pushes pause reason 5 on
+`GameAudioStateSystem` and sends `GamePopupPausedEvent`). The classes: `TitleUI`, `LoadUI`, `StreamingUI`, `ErrorUI`, `DebugUI`, `TestUI`, `CommandQueueUI`, `OverlayUI`,
+`SystemOverlayShellUI`; the pause screens `PauseShellUI`, `PauseMapUI`, `PauseMissionsUI`, `PauseSkillsUI`, `PauseGearUI`, `PauseGadgetUI`, `PauseInventoryUI`, `PauseGalleryUI`,
+`PauseBenchmarksUI`, `PauseMovesListUI`, `PauseCTNSUI`; popups `PopupShellUI`, `PopupSystemMenuUI`, `PopupMissionStartUI`, `PopupMissionCompleteUI`, `PopupMissionFailureUI`,
+`PopupMissionAbandonUI`, `PopupMissionSelectUI`, `PopupGameCompleteUI`, `PopupCreditsUI`, `PopupNewspaperUI`, `PopupIntelTowerUI`, `PopupGadgetIntroUI`, `PopupActivitiesManagerUI`,
+`PopupScoreboardUI`, `PopupNormanHelmetUI`, the puzzles (`PopupPuzzleBaseUI`, `PopupCircuitPuzzleUI`, `PopupSpectrographPuzzleUI`); and **cut multiplayer screens still in the exe**:
+`LobbyShellUI` (`setDemoMode`), `LobbyBaseUI`, `LobbyOptionsUI`, `FindGameUI`, `StagingUI` (`SetLocalInfo`).
+
+Two that present a list a mod could reuse for a choice or results screen:
+- **`PopupMissionSelectUI`** (vtable `exe+389ea08`, singleton `exe+6d8b4a0`, activate `exe+7d50a0`): builds an array of objects `{label, desc, hash, state, active, missionType}`
+  (plus `inactiveMission`) from the mission system and calls the movie's `UpdateMissions` with it: a titled list with descriptions and a selected entry.
+- **`PopupScoreboardUI`** (`exe+389ecc8`, activate `exe+7d7060`): the co-op scoreboard, entries `{label, stats {STAT_KILLS, STAT_DEATHS, STAT_OBJECTIVES, STAT_SCORE}, isPlayer, team}`
+  sent with `RefreshScoreboard`.
+**Opening a screen from code** `[RE]`: each screen is a static singleton (registered at start-up by `exe+1d1c0a0`, e.g. `PopupMissionSelectUI` at `exe+6d8b4a0`, `PopupNewspaperUI`
+returned by `exe+7d6670`), and every `GUI::BaseUI` has **slot 7 = open** (`exe+1d1c350`: state `d[ui+0xa0]` -> 2, then slot 1 loads the movie, then slot 4 activates; popups go through
+`PopupBaseUI` slot 7 `exe+7cbdd0` first) and **slot 8 = close** (`exe+1d1ca70`, "Deactivate", float fade time in `xmm1`). `UINewspaperPopupAction` (`exe+7eee20`) is the whole
+recipe: get the singleton, fill its data, call `vtable[7](ui)`. So a mod opens a popup by calling slot 7 on its singleton after setting the fields that popup's activate
+(slot 4) reads `[I]`. The "mission complete" banner is not a popup: `UIMissionCompleteAction` (`exe+7ee7c0`) calls
+`PopupMissionCompleteUI` slot 15, which is `exe+77df70(q[exe+75e670(0)+0x1a0], text, xp)`, a HUD message like the wave banner.
+
+## Button prompts and tutorial boxes (2026-11-29)
+
+`[RE]`, not run. Besides the HUD text slots (`HudShow` / `HudClear` in `common/game/natives.h`):
+- **Controls list** (the "button: action" list in the corner): `HUDControlsMessageAction` (`exe+7e2f90`) builds `{char* button, char* label}` pairs from its
+  `ButtonList[] {Button, Label, DebugButton, DebugLabel}` (each string goes through the localization lookup `exe+1749970` when it is a loc tag) and calls
+  **`exe+77cad0(q[exe+75e670(0)+0x1a0], pairs*, count)`**; **`exe+77a5e0(q[...+0x1a0])`** clears it.
+- **Tutorial / help box**: `UITutorialMessageAction` (`exe+7f1e00`; data `TempText`, `LocTag`, `MessageType` {kHelp = timed, kConfirmation = waits for a button}, `Duration`,
+  `MinimumDuration`, `ConfirmationDelay`, `Buttons` (e.g. kAccept, kY, kB), `Actions`, `TriggerOnHeld`, `TriggerOnHoldTime`, `InputPassThrough`, `SlomoTimeIn` / `SlomoTimeOut` /
+  `SlomoTimescale`, `LockHeroMoves`, `DisableOtherMessages`, `QueuedMessages`; 1,538 vanilla uses). The DLC challenge tutorials are `kConfirmation` + `kAccept` with slow motion:
+  the pattern for a "press X to continue" explanation in a mod. Its HUD calls (`exe+7fb790`, `exe+7f8bb0`, `exe+7fb560`, `exe+779750`, `exe+77aef0`) are not mapped one by one `[?]`.
+- **Medium and flat messages**: `UIMediumMessageAction{MessageType, DisplayText}` (`exe+7f3a50`), `HUDFlatMessageAction{MessageText, LocTag, ScreenPosition}` (`exe+7e5c70`),
+  `OverlayMessageAction{TempText, LocTag, MessageType, MessageDuration, TextFadeIn, FadeToBlack, FadeDuration}` (`exe+7f3fc0`, full-screen text over black), and the phone call
+  overlay `UICommunicatorAction{Type, CallerName, CallerIcon}` (`exe+7e03f0`, inputs `Show`, `Update`, `Hide`, `Disconnect`).

@@ -107,6 +107,7 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 - [Health and damage](combat-and-ai.md#health-and-damage)
 - [Bosses](combat-and-ai.md#bosses)
 - [Boss phases (2026-10-19, disassembly; not yet run in game)](combat-and-ai.md#boss-phases-2026-10-19-disassembly-not-yet-run-in-game)
+- [Team takedowns and synced combos (2026-11-29)](combat-and-ai.md#team-takedowns-and-synced-combos-2026-11-29)
 
 ### [Crash and hang catalogue](crashes.md)
 - [Crash and hang catalogue](crashes.md#crash-and-hang-catalogue)
@@ -124,6 +125,10 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 - [10. The camera, a world raycast and the views table](crime-director-chases-and-script-nodes.md#10-the-camera-a-world-raycast-and-the-views-table)
 - [11. Markers, text and debug drawing](crime-director-chases-and-script-nodes.md#11-markers-text-and-debug-drawing)
 - [12. Photo mode and free cameras: what exists](crime-director-chases-and-script-nodes.md#12-photo-mode-and-free-cameras-what-exists)
+- [The vehicle pursuit crime, end to end (2026-11-29)](crime-director-chases-and-script-nodes.md#the-vehicle-pursuit-crime-end-to-end-2026-11-29)
+- [Crime director knobs a mod can call (2026-11-29)](crime-director-chases-and-script-nodes.md#crime-director-knobs-a-mod-can-call-2026-11-29)
+- [Starting an on-foot chase from code (2026-11-29)](crime-director-chases-and-script-nodes.md#starting-an-on-foot-chase-from-code-2026-11-29)
+- [A "combat bubble": clearing traffic and pedestrians around a fight (2026-11-29)](crime-director-chases-and-script-nodes.md#a-combat-bubble-clearing-traffic-and-pedestrians-around-a-fight-2026-11-29)
 
 ### [Entities, components, spawning](entities-and-spawning.md)
 - [Entities, components and handles](entities-and-spawning.md#entities-components-and-handles)
@@ -143,6 +148,7 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 - [11. Saving: what records a checkpoint, and the game's own autosave switch](hero-abilities-gadgets-and-combat-events.md#11-saving-what-records-a-checkpoint-and-the-games-own-autosave-switch)
 - [12. Input for the dock and exit circles on every device](hero-abilities-gadgets-and-combat-events.md#12-input-for-the-dock-and-exit-circles-on-every-device)
 - [13. Spawning out of view, deleting, engagement: leads from the node catalogue](hero-abilities-gadgets-and-combat-events.md#13-spawning-out-of-view-deleting-engagement-leads-from-the-node-catalogue)
+- [Empty-gadget feedback (2026-11-29)](hero-abilities-gadgets-and-combat-events.md#empty-gadget-feedback-2026-11-29)
 
 ### [HUD and interface assets: changing how the interface looks](hud-assets.md)
 - [Packaging and source files](hud-assets.md#packaging-and-source-files)
@@ -158,9 +164,15 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 
 ### [Inventory, suit powers and mods](inventory-and-perks.md)
 - [Inventory, suit powers and mods](inventory-and-perks.md#inventory-suit-powers-and-mods)
+- [How the vanilla gadget challenges swap Spider-Man's gadgets (2026-11-29)](inventory-and-perks.md#how-the-vanilla-gadget-challenges-swap-spider-mans-gadgets-2026-11-29)
+- [How skills and perks take effect (2026-11-29)](inventory-and-perks.md#how-skills-and-perks-take-effect-2026-11-29)
+- [Giving XP, skill points and currency (2026-11-29)](inventory-and-perks.md#giving-xp-skill-points-and-currency-2026-11-29)
 
 ### [Lighting, atmospheres and time of day](lighting-and-atmosphere.md)
 - [Lighting, atmospheres and the time of day (2026-11-09; found for Manhattan Skies, details in `docs/internals/atmosphere-and-menu-recon-log.md`)](lighting-and-atmosphere.md#lighting-atmospheres-and-the-time-of-day-2026-11-09-found-for-manhattan-skies-details-in-docsinternalsatmosphere-and-menu-recon-logmd)
+- [What follows the time of day (2026-11-29)](lighting-and-atmosphere.md#what-follows-the-time-of-day-2026-11-29)
+- [Photo mode (2026-11-29)](lighting-and-atmosphere.md#photo-mode-2026-11-29)
+- [Reflections and city lights are baked per lighting condition (2026-11-29)](lighting-and-atmosphere.md#reflections-and-city-lights-are-baked-per-lighting-condition-2026-11-29)
 
 ### [Loading code and the game thread](loading-and-game-thread.md)
 - [Loading code into the game](loading-and-game-thread.md#loading-code-into-the-game)
@@ -206,8 +218,18 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 - [Equipped loadout (verified live 2026-10-13)](natives-first-pass.md#equipped-loadout-verified-live-2026-10-13)
 - [Equip path (watchpoint, 2026-10-13)](natives-first-pass.md#equip-path-watchpoint-2026-10-13)
 
+### [Platform layer, raw input and where settings are stored](platform-input-and-settings.md)
+- [The `nx` platform table](platform-input-and-settings.md#the-nx-platform-table)
+- [`NxInputImpl`: devices, players and raw key states](platform-input-and-settings.md#nxinputimpl-devices-players-and-raw-key-states)
+- [Where settings live](platform-input-and-settings.md#where-settings-live)
+
 ### [Reflection tables: types, enums, events, component types](reflection-tables.md)
 - [the game describes itself (reflection tables, events, component types)](reflection-tables.md#the-game-describes-itself-reflection-tables-events-component-types)
+
+### [Save file format, section by section](save-format.md)
+- [Sections and their loaders](save-format.md#sections-and-their-loaders)
+- [`HeroSystem`](save-format.md#herosystem)
+- [The binary DDL encoding (inventory items and other reflected objects)](save-format.md#the-binary-ddl-encoding-inventory-items-and-other-reflected-objects)
 
 ### [E3 2018 start screen recon: "Spidey on his phone, press X, jump off into the city" (2026-11-20)](start-screen.md)
 - [Verdict](start-screen.md#verdict)
@@ -238,6 +260,17 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 - [The crime director's vtable](systems-map.md#the-crime-directors-vtable)
 - [Cutscenes, loading screens, and where the global systems live](systems-map.md#cutscenes-loading-screens-and-where-the-global-systems-live)
 - [The hero system: spawning, spawn points and swapping the hero's actor](systems-map.md#the-hero-system-spawning-spawn-points-and-swapping-the-heros-actor)
+- [HUD pieces the mission scripts use: wave banner, boss health bar, countdown (2026-11-29)](systems-map.md#hud-pieces-the-mission-scripts-use-wave-banner-boss-health-bar-countdown-2026-11-29)
+- [What the vanilla spawners do to a freshly spawned enemy (2026-11-29)](systems-map.md#what-the-vanilla-spawners-do-to-a-freshly-spawned-enemy-2026-11-29)
+- [Making crowds meaner without more health: attack tokens and skirmish aggressors (2026-11-29)](systems-map.md#making-crowds-meaner-without-more-health-attack-tokens-and-skirmish-aggressors-2026-11-29)
+- [Teleporting the hero or an actor the way scripts do it: `PerformWarpEvent` (2026-11-29)](systems-map.md#teleporting-the-hero-or-an-actor-the-way-scripts-do-it-performwarpevent-2026-11-29)
+- [Map and HUD markers: `AddPOIAction` and the synced HUD entity (2026-11-29)](systems-map.md#map-and-hud-markers-addpoiaction-and-the-synced-hud-entity-2026-11-29)
+- [Pausing (partial, 2026-11-29)](systems-map.md#pausing-partial-2026-11-29)
+- [Corpses: the corpse manager and its limits (2026-11-29)](systems-map.md#corpses-the-corpse-manager-and-its-limits-2026-11-29)
+- [Unkillable actors, the hero's health backstop, and showing another actor's health (2026-11-29)](systems-map.md#unkillable-actors-the-heros-health-backstop-and-showing-another-actors-health-2026-11-29)
+- [Marking special enemies: outlines and material overrides (2026-11-29)](systems-map.md#marking-special-enemies-outlines-and-material-overrides-2026-11-29)
+- [Split-screen leftovers: the client count and the viewport table (2026-11-29)](systems-map.md#split-screen-leftovers-the-client-count-and-the-viewport-table-2026-11-29)
+- [The spawner's settings and what vanilla uses (2026-11-29)](systems-map.md#the-spawners-settings-and-what-vanilla-uses-2026-11-29)
 
 ### [UI hunt: the game's UI and how to drive it (started 2026-10-13)](ui-recordings.md)
 - [How the UI is built](ui-recordings.md#how-the-ui-is-built)
@@ -257,6 +290,8 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 ### [UI: Scaleform, the pause menu and mod tabs](ui.md)
 - [UI (Scaleform)](ui.md#ui-scaleform)
 - [The pause menu and mod tabs in Settings (2026-11-08; `common/modmenu/`, `docs/internals/atmosphere-and-menu-recon-log.md` Parts 5-9)](ui.md#the-pause-menu-and-mod-tabs-in-settings-2026-11-08-commonmodmenu-docsinternalsatmosphere-and-menu-recon-logmd-parts-5-9)
+- [Screen and popup catalog (2026-11-29)](ui.md#screen-and-popup-catalog-2026-11-29)
+- [Button prompts and tutorial boxes (2026-11-29)](ui.md#button-prompts-and-tutorial-boxes-2026-11-29)
 
 ### [Things we deliberately don't know yet](unknowns.md)
 - [Things we deliberately don't know yet](unknowns.md#things-we-deliberately-dont-know-yet)
@@ -272,5 +307,23 @@ The block below is generated (`python tools/docs/gen_internals_index.py`); do no
 
 ### [World and arena](world-and-levels.md)
 - [World and arena](world-and-levels.md#world-and-arena)
+
+### [Zones, mission data and where scripts live](zones-and-mission-data.md)
+- [There are no `.nodegraph` assets in MSMR: scripts live inside zones](zones-and-mission-data.md#there-are-no-nodegraph-assets-in-msmr-scripts-live-inside-zones)
+- [Reading a zone's script graph: `tools/assets/zonegraph.py`](zones-and-mission-data.md#reading-a-zones-script-graph-toolsassetszonegraphpy)
+- [The level and its 12,337 zones](zones-and-mission-data.md#the-level-and-its-12337-zones)
+- [The "Danger Room": a shipped prototype of an endless survival mode](zones-and-mission-data.md#the-danger-room-a-shipped-prototype-of-an-endless-survival-mode)
+- [Enemy roster, from every spawner in the game](zones-and-mission-data.md#enemy-roster-from-every-spawner-in-the-game)
+- [Every chase in the game, from the zone scripts](zones-and-mission-data.md#every-chase-in-the-game-from-the-zone-scripts)
+- [Voice lines: who speaks, by tag prefix](zones-and-mission-data.md#voice-lines-who-speaks-by-tag-prefix)
+- [Loading an overlay region by hand: `OverlayAction`](zones-and-mission-data.md#loading-an-overlay-region-by-hand-overlayaction)
+- [What the open-world tiles script](zones-and-mission-data.md#what-the-open-world-tiles-script)
+- [Trigger volumes and text entry](zones-and-mission-data.md#trigger-volumes-and-text-entry)
+- [Black Cat and Silver Sable as actors](zones-and-mission-data.md#black-cat-and-silver-sable-as-actors)
+- [Interactive props: throwables, kickables, yankables, breakables](zones-and-mission-data.md#interactive-props-throwables-kickables-yankables-breakables)
+- [Mission boundaries, replays, and racing leftovers](zones-and-mission-data.md#mission-boundaries-replays-and-racing-leftovers)
+- [Open-world tile grid and world coordinates](zones-and-mission-data.md#open-world-tile-grid-and-world-coordinates)
+- [Cut, test and demo content still named in the level](zones-and-mission-data.md#cut-test-and-demo-content-still-named-in-the-level)
+- [Script cameras and cinematic hand-off](zones-and-mission-data.md#script-cameras-and-cinematic-hand-off)
 
 <!-- END GENERATED INDEX -->

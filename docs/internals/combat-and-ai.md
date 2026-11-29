@@ -68,3 +68,19 @@ Details and per-boss results: [BUGS.md](../../EndlessArena/docs/BUGS.md) and the
 - The mod now logs each boss's health components and phases at spawn and, for Kingpin (or every boss with `[secret] phase_all=1`), calls SetPhase to the next phase
   when he is pinned at his floor. Kingpin's component may not be the `BotHealth`/`+0x88` one the others use; `entity::HealthComponent` now prefers a `BossHealth`-vtable component over a name match.
 
+
+## Team takedowns and synced combos (2026-11-29)
+
+`[RE]`, not run.
+- **Silver Sable's team takedown** is an AI behaviour, `SilverSableBehaviorTakedown` (vtable `exe+3869b88`, created in `exe+52fa30`; on start `exe+52f730` sends
+  `SilverSableTakedownStartedEvent` `0xb1eb068a`), tuned by `AllySilverSableData {LeapAttackComboName "Leap Attack", TakedownCooldown, HostTakedownDriver
+  "Melee_Attack_Grab_Thug", GuestTakedownDriver "React_Attack_Grab_Thug", MaxTakedownDistance}`: the hero plays the host anim driver, the thug the guest one. Her other behaviours:
+  `SilverSableBehaviorEngaged`, `...DodgeAOE`, `...ShootDrones`, `...KnockedDown`. It runs from her behaviour tree, so it comes with `ally_silver_sable.actor`; there is no script node
+  that orders it.
+- **Black Cat's automatic team takedown**: `exe+326a20` (a `BlackCatReturnPerchHunter` routine) sends `BlackCatAutomaticTeamTakedownEvent` (`0x049d051e`); the finale has
+  `BlackCatFinaleTakedownBCOnlyEvent` (`exe+328c90`).
+- **Synced hero + bot sequences** (the scripted multi-stage combos) are the combat choreography system: a `CombatChoreoConfig {AnimCameraOnLastTargetOnly, StateData[], Stages[]}` with
+  conditions (`CombatChoreoConditionButtonPress`, `...AnimDone`, `...ImpactEvent`) and results (`CombatChoreoResultNextStage`, `...NamedStage`, `...Finished`, `...DefaultHitReact`),
+  played by the hero state `HeroStateCombatChoreoBase` and the bot states `BotStateCombatChoreoIntroFromMelee` / `BotStateCombatChoreoSyncedAnim` (bot behaviour
+  `BehaviorCombatChoreography`, partner component `CombatChoreoPartner`). Input windows send `CombatChoreoInputWindowStartEvent` / `StopEvent`; the end sends
+  `CombatChoreoCompleteEvent` (`0x5becde40` `{Hero, Bot}`). How a choreography is started outside its boss fight is `[?]`.

@@ -247,3 +247,68 @@ Developer cameras still have their input sets and classes: `kFPSCam*`, `kMayaCam
 `MarketingCameraBindingsConfig` / `MarketingCamOptionBindingsConfig`, `DebugCameraSplineEditor`. `Camera2::CameraPositionLock` and the `Cinematic2*` camera tracks are the scripted
 side. Entering the photo-mode free camera from a mod (the cheapest "editor camera": it already pauses the world and hides the HUD) means driving `PhotoCameraManager`; its
 methods were not read [?]. Input for an editor: `docs/internals/`, "Input: the game's action layer".
+
+## The vehicle pursuit crime, end to end (2026-11-29)
+
+`[V]` from `RC_ChaseInProgress_Gameplay.zone` (and `RC_CTNS_ChaseInProgress`, `RC_CTNS_FactionVehicleChase`) read with `tools/assets/zonegraph.py`, `[RE]` for the calls; not run.
+1. **Start**: the crime director picks the crime; `RandomSpawner2Action` / `SpawnerScriptAction` spawn the car, driver and thugs; `CrimeObjectiveAction` sets the objective text
+   (`OBJ_CRIME_CHASE_VEHICLE`, then `OBJ_CRIME_STOP_VEHICLE`, then `OBJ_CRIME_DEFEAT_THUGS`); `UICrimeScannerAction {CrimeType, Flags [kSpawnFX, kOnlyShowOnPing]}` puts the
+   crime marker on the car.
+2. **Flee**: `FleeVehicleScriptAction` (`exe+d73ce0`; inputs `Flee`, `Stop`, `FleeAfterIntroCurve`; value `Vehicle`; data `Continuation`, `EnableAttach`, `EnableTakedown`,
+   `LocalizedFlee`) drives the car's **`VehicleManualControl`** component (type `exe+7373a00`): `Flee` -> **`exe+e124a0(control, &node)`**, which routes the car over the traffic road
+   network (`exe+d655f0` / `exe+d66040` road-path calls) and keeps a ledge path on the car for Spider-Man to land on (`LedgePathFromLocators`); `Stop` -> `exe+e14c60(control)`.
+   Speed is not rubber-banded on distance: `VehicleManualControlPrius` gives `MaxSpeed`, `MinSpeed`, `CurveSpeed`, `Accel`, `Decel` and **`FleePhases[] {FleeTimeRatio,
+   MinSpeedMult, MaxSpeedMult, AttachDistMult}`**, speed bands by elapsed fraction of the flee time, plus `FleePreTimeoutEvent`, `DeleteCarsInPath`, `AvoidOtherPriorityVehicles`.
+   `TrafficScriptAction.SetCrimeActors` and `TrafficRemoverAction` clear traffic around it; `ChaserVehicleScriptAction` (`exe+d76860`; values `IdealDistanceOverride`,
+   `MaxSpeedOverride`, `AccelerationOverride`, `DecelerationOverride`, `TargetVehicle`; data `IdealDistance`, `FormationMode`, `StopAtFollowDist`) makes police cars follow it.
+3. **Lose**: `RandomCrimesTimeoutMonitorAction {Time, PauseDistance, CrimePendingMode, UseSystemScaling}` (`exe+c3d1c0`) fires `OnTimeOut` when the chase runs too long; the graph
+   then fails the crime with `RandomCrimesStateChangeAction.Fail`. `RandomCrimesPlayerDistanceAction` handles "too far away".
+4. **Catch**: the car accepts Spider-Man (`VehicleAttachScriptAction` inputs `EnableAttach`, `EnableTakedown`, `EnablePassengerAttacks`; values `NoAttachTime`, `TimeoutOverride`;
+   components `VehicleAttach`, `Ridable`), the flee node reports `OnTakedownDriverStart` / `OnTakedownSuccess`, and `VehicleTakedownCineControlAction` (`exe+d74b30`, values
+   `Vehicle`, `Cine2Actor`) plays the takedown as a cinematic QTE (`CineQTEBeginAction`, `CineQTEShotControllerPlayAction`).
+5. **End**: `RandomCrimesStateChangeAction.Succeed {SuccessScreenDelay 0.5}` -> `RandomCrimesCleanUpAction.CleanUpAndUnload`, with `CrimeSettingsAction` reading cleanup distances.
+
+For a foot or rooftop chase, the reusable pieces are the timeout monitor, the crime objective/scanner UI and the state-change node; the movement side is the on-foot chase
+recipe in [zones-and-mission-data](zones-and-mission-data.md) "Every chase in the game".
+
+## Crime director knobs a mod can call (2026-11-29)
+
+`[RE]`, not run. All of these act on `RandomCrimeSystem2` (static `exe+707a500`), the same calls the script nodes make:
+- **Enable or disable a crime type**: `exe+c235a0(&system, crimeType, bool enable)` (`RandomCrimesEnableByTypeAction`, `exe+c3c500`; with no list it loops over all 67 types).
+  `CrimeType` (enum, 67 values): 0 kInvalid, 1 kMission, 2 kPoliceShootout, 3 kPurseSnatch, 4 kPurseSnatchSequence, 5 kAssault, 6 kBreakIn, 7 kDrugDealWithCar, 8 kDrugDealNoCar,
+  9 kVanEscape, 10 kRobbery, **11 kChaseInProgress**, 12 kCheckpoint, 13 kRooftopObservation, 14 kAPCPatrol, 15 kMugging, 16 kMassArrest, 17 kDemonChase, 18 kArmoredCar,
+  19 kDemonShootout, 20 kHeliAssault, 21 kBombBuilding, 22 kVehicleBomb, 23 kDemonBus, 24 kPoliceKidnap, 25 kPoliceAmbush, 26 kRiot, 27 kPrisonerVsAPC, 28 kFoodRaid,
+  29 kPrisonerBus, 30 kJetPackAmbush, 31 kDronePatrol, 32 kTHGKidnap, 33 kDemonRooftopAmbush, 34 kDemonSblRoofAssault, 35 kDemonChkpntAssault, 36 kTHGCarCrash, 37 kPRSJoyRide,
+  38..43 DLC story crimes (`kCTNSBCSpiderBot`, `kCTNSBCCrime02`, `kCTNSHHWitnessEscort`, `kCTNSHHCrime02`, `kCTNSSBCrime01/02`), 44..66 the DLC variants (`kCTNSPoliceShootout` ...
+  **51 kCTNSChaseInProgress**, ... **65 kCTNSFactionCarChase**, 66 kCTNSFactionRooftopShootout).
+- **Frequency**: `exe+c38860(&system, float multiplier, -1.0f, -1.0f)` sets the crime rate multiplier at `+0x7e7c` (`CrimeAcceleratorAction`, `exe+c42130`; reset = multiplier 1.0).
+- **Delays between crimes**: `exe+c388a0(&system, minPostEngaged, maxPostEngaged, minPostTimeout, maxPostTimeout, autoDeactivateDelay)` (floats; each applied only when > 0; stored from
+  `+0x7b8c`) (`SetCrimeDelaysAction`, `exe+c408d0`); `exe+c38710(&system, ...)` restores the defaults.
+- **No crimes here**: `CrimeBlockerVolumeAction{RemoveAlreadySpawnedCrimes, CrimeTrafficOnly}` (`exe+c41620`, inputs `AddBlockVolumes` / `RemoveBlockVolumes`).
+- **Distances**: `CrimeSettingsAction` (`exe+c3e770`) reads the disengage, pre-engage, abandon and cleanup distances from `configs\system\system_RandomCrimeSystem.config`.
+- **Debug**: `CrimeDebugSettingsAction{CrimeType, VariationId, CooldownTime}` (`exe+c40570`) forces a type and variation.
+So "only chases, often" = disable every type except 11 / 51 / 65 and raise the multiplier `[I]`.
+
+## Starting an on-foot chase from code (2026-11-29)
+
+`[RE]`, not run. `ChaseStartScriptAction` (`exe+60fc10`; inputs `Start`, `Stop`; value `Bot`; data `ChaseConfig` (a `.config` of type `ChaseConfig`), `AllowCombatCamera`) does, on `Start`:
+1. puts the hero in the chase macro state: the hero's `HeroMacroState` component (type `exe+6dabca0`) virtual slot `+0x50` with `0x80000000` (slot `+0x58` on `Stop`);
+2. if the fleeing bot has a `BehaviorHost` (`exe+610120`), **adds a `ChaseController` component** (type `exe+6d086b0`) built from the config's
+   `ChaseControllerPrius { ChaseTether (ChaseTetherBasePrius), ChaseFail (ChaseFailBasePrius) }` (`exe+60ff70`, which loads the config through the config asset manager), then
+   `exe+1d97060(bot, 0, 0)` (adds the bot's chase command component);
+3. otherwise it falls back to `exe+6101c0` / `exe+610170` (bots without a behaviour host).
+`Stop` removes them (`exe+1d96f80` clears the bot's `BotCommandQueue` / `AwarenessDB` side, `exe+610210`). The shipped chase configs are
+`configs/blackcat/enm_blackcat_chaseconfig.config` (Black Cat and Screwball), `configs/other/ShockerChaseConfig.config` and `configs/other/electrochaseconfig.config`.
+So a free-roam chase = spawn a chaser-capable actor (Black Cat's chase actor or a thug), then do steps 1-2 with one of those configs; the route itself still needs the
+`ChasePointLaunchTo` / `ChaseGrappleTo` / `ChaseFollowCurve` nodes or their target points, which live in the chase missions' zones `[I]`.
+
+## A "combat bubble": clearing traffic and pedestrians around a fight (2026-11-29)
+
+`[RE]`, not run. The missions clear streets with `TrafficRemoverAction` (`exe+d78420`, 351 uses; inputs `Remove` / `Restore`; data `ParkedVehicles`, `DrivingVehicles`, `Pedestrians`,
+`ForceImmediateRepopulate`; it works on the volume actors linked to it): **`Remove` calls `exe+d71640(volume entity, u8 parked, u8 driving, u8 pedestrians, ...)`** per volume (it
+despawns what is inside the volume's shape and keeps new spawns out), **`Restore` calls `exe+d722c0(volume entity, parked, driving, pedestrians, u8 forceImmediateRepopulate, ...)`**.
+Related levers: `TrafficNetworkBlockerAction{VehiclesNodes, VehiclesPath, PedestrianNodes, PedestrianPath}` (`exe+d78680`, block road and sidewalk paths through a volume),
+`TrafficScriptAction` (`exe+d734b0`: `SetPanicLocation` / `ResetPanicLocation`, `EnableExtraPedestrians`, `DisableVehicleOnscreenSpawning`, `SetFastSpawnLocation`, `SetCrimeActors`),
+`SetPedestrianHeroReactionAction{Reaction}` (how pedestrians react to Spider-Man), `VehicleCausePanicAction`, `BotPedestrianFleeScriptAction` (make pedestrians flee a point),
+`PedestrianSoundAction` (mute crowd chatter in a volume), and the bird/critter density nodes (`ChangeFlockDensityAction`, `ChangeCritterDensityAction`, `ChangeLandingBirdDensityAction`).
+A mod fight in the open city = a volume actor at the fight + `exe+d71640(volume, 1, 1, 1, ...)`, then `exe+d722c0` afterwards `[I]`; the trailing arguments are not decoded.

@@ -468,3 +468,12 @@ backend the game supports (XInput, DualSense, Steam Input and the Deck, keyboard
 - **Why a unit stands still**: its state flags (section 8: kAwareOfHero 0x80000, kStunned, kWebbed...) and `BotCommandSetAnimFilters`' `AwarenessLevel` {kNone, kPassive,
   kConfirming, kEngaged, kSearching} name the awareness ladder; the job pools of the targeting configs (`AttackJobPool` {kNone, kSmallMelee, kLargeMelee, kStandardRanged,
   kLargeRanged}) are the attack-token classes. The pipeline itself (target query, tokens, the off-camera boss) was not read [?].
+
+## Empty-gadget feedback (2026-11-29)
+
+`[RE]`, not run. The gadget HUD (`GUI::PlayerHudWeapon` slot 2, `exe+798a70`) rebuilds one entry per gadget from the `GameInventoryManager` / `GameWeaponItem` ammo each refresh
+and sends the movie `{percent, selected, icon, position}` with `Refresh`: an empty gadget is simply `percent` 0 (the red `low_ammo` frame of the wheel follows `currentAmmo` 0, see
+[systems-map](systems-map.md) "The gadget wheel's ActionScript"). Firing with nothing left goes through `exe+8a5440` (reads the fire action with `exe+169a690`), which sends
+**`WeaponEmptyFireEvent`** (`0xb683414f` `{TriggerIndex, FromSustain, IsDrawn}`) to the hero: that event is the "click, nothing happens" moment a softer curse can hook or imitate.
+The UI events `UIGadgetAmmoUsed`, `UIGadgetAmmoBeginFill`, `UIGadgetAmmoReady` and `ConsumedAmmoEvent {WeaponHandle, WeaponUserHandle, WeaponConfigHash, AmmoAmount}` exist with no
+code sender (data-driven). The web shooters themselves have no ammo in this game, so an "empty web shooter" look has to come from the gadget display or the controls list.

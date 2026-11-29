@@ -141,6 +141,16 @@ A game update moves code. The mod is built so this fails loudly, not silently:
 4. Everything marked **[RE]** in docs/internals/ is the likeliest to be wrong.
 5. Change the version check (`4.0630.0.0`) only after the above.
 
+**Signature tools (2026-11-29).** `tools/sigtools/makesig.py`:
+- `makesig.py natives common/game/natives.cpp [new exe]` checks a mod's natives table against an exe and prints `ok` / `MOVED <old> -> <new>` / `LOST` per native, using
+  the same rules as `common/scan.cpp` (first hit, or any hit that resolves to the recorded RVA). On 4.0630.0.0 all 59 common natives resolve, but 12 of their patterns
+  match two to 21 places and only work because the recorded RVA picks the right hit; after a patch those would be disabled even if the code did not change.
+- `tools/sigtools/natives_sigs.txt` holds a **unique, at least 16-byte signature for each of the 59 natives** (functions signed at their own bytes; statics signed at a code
+  instruction that references them, with the rel32 offset). `makesig.py check tools/sigtools/natives_sigs.txt "<new exe>"` reports every native's new address in one pass.
+- `tools/sigtools/internals_sigs.txt` does the same for 52 addresses documented in docs/internals (HUD calls, crime director, corpse manager, regions, input, progression...).
+- `makesig.py make Name=<rva>[:code|:call|:data] ... -o file` makes new ones (calls and rip-relative displacements are wildcarded; a function whose own bytes are not unique
+  is signed through a call site).
+
 ## Credit and prior art
 
 - **Overstrike and the MSMR Script SDK** (Tkachov): script loading, and the reference for `GetActor` and `HeroSystem`.

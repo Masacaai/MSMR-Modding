@@ -1,0 +1,361 @@
+# Actor assets used as spawn templates by the game's spawner script nodes (SunsetSpawnerFactoryScriptAction, RandomSpawner2Action and
+# SpawnerScriptAction 'Template(s)' values) in every overlay/ and instance/ zone. Made 2026-11-29 with tools/assets/zonecensus.py.
+# Columns: node count | actor asset path | zone folders (mission or instance) using it, most first, up to 8. Includes props spawned by spawners.
+ 172 | character/civilian/civ_civilianbot_male.actor | OM_FIND_CORRUPTED_02 40, OM_FIND_CORRUPTED_05 25, OM_FIND_CORRUPTED_01 17, GP_A3_NORMANAPT 13, OM_FIND_CORRUPTED_03_PRE 9, OM_FIND_CORRUPTED_05_PRE 7, OM_NYPD_HAR_01 6, TEST_PHOTO_VIGNETTES 6
+ 143 | character/enemy/enm_riflethug/enm_rifle_innerdemon.actor | Ghost_Penthouse_Main 22, GP_A2_PENTHOUSE 19, GP_A2_GCT 19, OM_NYPD_FIN_02 16, GP_A1_CONSTRUCTION 16, GP_A2_BUSINESSES 8, GP_A3_NYPD_UES_COPS 6, GP_A2_ESU 6
+ 141 | character/enemy/enm_meleethug/enm_thug_kingpin_melee.actor | GP_A1_FISK 17, OM_NYPD_HAR_01 15, OM_BASE_FISK_GREENWICH 12, GP_A1_SWING_TUTORIAL 11, OM_NYPD_HEL_02 9, OM_BASE_FISK_FINANCIAL_DIST 7, OM_BASE_FISK_HARLEM 7, OM_BASE_FISK_UPPEREAST 7
+ 131 | character/enemy/enm_meleethug/npc_police_01.actor | CTNS_HH_LOCKUP 38, GP_A1_FISK 33, OM_FIND_CORRUPTED_04 9, OM_NYPD_HAR_01 8, CTNS_BC_02_CHASE_01 7, GP_A2_PRISON 7, OM_NYPD_HEL_02 5, COOP_BC_06_CONSTRUCTION 4
+ 128 | character/civilian/civ_civilianbot_female.actor | OM_FIND_CORRUPTED_02 28, GP_A3_NORMANAPT 14, OM_NYPD_FIN_02 13, OM_FIND_CORRUPTED_05_PRE 8, OM_FIND_CORRUPTED_03_PRE 7, OM_FIND_CORRUPTED_05 6, OM_NYPD_HAR_01 5, OM_BASE_SABLE_CENTRAL_PARK 5
+ 118 | character/enemy/enm_riflethug/enm_thug_hammerhead02_pistol.actor | CTNS_SS_CHASE 45, CTNS_HH_01_INTRO 18, COOP_BC_06_CONSTRUCTION 10, CTNS_HH_LASTSTAND 10, CTNS_HH_LOCKUP 7, OM_BASE_HH_GREENWICH 5, OM_BASE_HH_HARLEM 5, CTNS_BC_04_FINALE 5
+ 117 | character/enemy/enm_meleethug/enm_melee_innerdemon.actor | GP_A1_CONSTRUCTION 17, GP_A2_BUSINESSES 12, GP_A2_PENTHOUSE 12, GP_A1_GALLERY 10, GP_A2_GCT 10, GP_A2_ESU 8, OM_BASE_DEMON_CHINATOWN 7, OM_BASE_DEMON_EASTHARLEM 7
+ 106 | character/enemy/enm_riflethug/enm_rifle_sableagent.actor | I20_GLOBAL_ACT3_SABLE 34, OM_MJ_INVESTIGATES_STEALTH 31, GP_A3_NORMANAPT 20, GP_A2_MILES 5, GP_A3_BIOTECH 3, OM_BASE_SABLE_UPPERWEST_PRE 3, OM_BASE_SABLE_CENTRAL_PARK 2, OM_BASE_SABLE_MIDTOWN 2
+ 103 | character/enemy/enm_meleethug/enm_thug_hammerhead_melee.actor | COOP_BC_01_GALLERY 30, CTNS_HH_BAR 28, CTNS_BC_03_MJSTEALTH 14, CTNS_BC_03_SMBCAT 12, CTNS_BC_04_FINALE 8, CTNS_BC_02_CHASE_01 3, CTNS_BC_02_INVESTIGATE_01 3, CTNS_SS_DISASTER 2
+  95 | character/enemy/enm_meleethug/enm_thug_hammerhead02_melee.actor | COOP_BC_06_CONSTRUCTION 17, OM_BASE_HH_FINANCIAL_DIST 11, CTNS_HH_01_INTRO 11, OM_BASE_HH_HELLSKITCH 10, OM_BASE_HH_GREENWICH 9, OM_BASE_HH_HARLEM 9, CTNS_SS_DISASTER 8, CTNS_HH_LASTSTAND 6
+  93 | character/enemy/enm_meleethug/enm_prison_meleethug.actor | GP_A2_PRISON 21, VN_RHINO_MILES 10, OM_BASE_PRISONER_CHINATOWN 8, OM_BASE_PRISONER_FINANCIAL_DIST 7, OM_BASE_PRISONER_HARLEM 7, OM_BASE_PRISONER_CHINATOWN_PRE 6, OM_BASE_PRISONER_CLINTON 6, SS_COMBAT_01 5
+  91 | character/enemy/enm_meleethug/ozz_enm_thug_hammerhead_03_melee_podtest.actor | CTNS_SS_INFILTRATION_LAB 40, OM_BASE_PO_GREENWICH 24, OM_BASE_PO_MIDTOWN 23, OM_BASE_PO_CHINATOWN 4
+  86 | character/enemy/enm_riflethug/enm_thug_hammerhead02_ranged.actor | CTNS_HH_01_INTRO 18, CTNS_SS_CHASE 14, CTNS_HH_LOCKUP 12, CTNS_HH_LASTSTAND 12, COOP_BC_06_CONSTRUCTION 8, CTNS_HH_FINDLOCATION 6, CTNS_BC_04_FINALE 5, CTNS_SS_INTRO 3
+  82 | character/enemy/enm_meleethug/enm_prison_super_meleethug.actor | GP_A2_PRISON 43, BC_COMBAT_01 6, BC_COMBAT_02 4, CTNS_SS_SB_CHALLENGES 4, HH_CAR_01 3, SS_COMBAT_02 3, CTNS_BC_TM_CHALLENGES 3, CTNS_HH_TM_CHALLENGES 3
+  74 | actors/fixedcamera/fixedcamera.actor | BC_EMP_01 12, BC_EMP_02 12, BC_EMP_03 12, TEST_CTNS_TM_PROTOTYPES 12, GP_A3_NYPD 10, CTNS_SS_DISASTER 8, GP_A3_NYPD_UES_APPROACH 8
+  72 | character/enemy/enm_riflethug/enm_thug_kingpin_pistol.actor | GP_A1_FISK 16, OM_NYPD_HEL_02 14, GP_A1_SWING_TUTORIAL 11, OM_NYPD_HAR_01 5, OM_BASE_FISK_UPPERWEST 4, GP_A1_SHIPYARD 3, OM_BASE_FISK_HARLEM 3, OM_FISK_BASE_INTRO_02 3
+  71 | volume/vol_damage/vol_damage.actor | GP_A3_NYPD 29, Ghost_Penthouse_Main 10, BC_EMP_01 6, BC_EMP_02 6, BC_EMP_03 6, TEST_CTNS_TM_PROTOTYPES 6, CTNS_SS_DISASTER 4, GP_A3_NYPD_UES_APPROACH 4
+  68 | character/enemy/enm_riflethug/enm_pistol_innerdemon.actor | GP_A1_GALLERY 15, GP_A1_SHIPYARD 12, GP_A1_CONSTRUCTION 5, GP_A2_PENTHOUSE 5, OM_BASE_DEMON_HARLEM 4, OM_NYPD_FIN_02 3, OM_BASE_DEMON_EASTHARLEM 3, GP_A2_BUSINESSES 2
+  61 | actors/helicopter/veh_crimes_heli_nypd.actor | I20_GLOBAL_ACT3_HELOS 55, Norman_Apartment 5, CTNS_HH_CRIMEINTRO 1
+  52 | character/enemy/enm_riflethug/enm_pistol_sableagent.actor | I20_GLOBAL_ACT3_SABLE 17, OM_BASE_SABLE_CENTRAL_PARK 9, OM_BASE_SABLE_HARLEM 7, OM_BASE_SABLE_CENTRAL_PARK_PRE 4, OM_BASE_SABLE_MIDTOWN 4, OM_BASE_SABLE_UPPERWEST 4, OM_BASE_SABLE_HARLEM_PRE 3, OM_BASE_SABLE_MIDTOWN_PRE 2
+  47 | character/enemy/enm_riflethug/enm_thug_kingpin_ranged.actor | OM_NYPD_HEL_02 9, OM_NYPD_HAR_01 6, OM_NYPD_FIN_01 6, GP_A1_SHIPYARD 5, OM_BASE_FISK_GREENWICH 3, GP_A1_FISK_Atrium_Top 2, OM_BASE_FISK_HARLEM 2, OM_BASE_FISK_UPPEREAST 2
+  47 | character/enemy/enm_riflethug/enm_sniper_sableagent.actor | I20_GLOBAL_ACT3_SABLE 12, OM_MICHAELS_03_OSCORP 8, OM_BASE_SABLE_HARLEM 5, OM_BASE_SABLE_CENTRAL_PARK 4, OM_BASE_SABLE_HARLEM_PRE 4, OM_BASE_SABLE_UPPERWEST 4, ART_REVIEW_ACT_3 3, OM_BASE_SABLE_CENTRAL_PARK_PRE 3
+  43 | character/civilian/civ_civilianbot_male_injured.actor | GP_A1_CITYHALL 34, GP_A1_FISK 6, OM_FIND_CORRUPTED_02 3
+  41 | character/enemy/enm_riflethug/enm_thug_prison_rifle.actor | VN_RHINO_MILES 13, GP_A2_PRISON 7, GP_A3_NYPD 5, OM_BASE_PRISONER_HARLEM_PRE 3, OM_BASE_PRISONER_CHINATOWN 2, OM_BASE_PRISONER_CHINATOWN_PRE 2, OM_BASE_PRISONER_CLINTON 2, OM_BASE_PRISONER_CLINTON_PRE 2
+  39 | character/enemy/enm_meleethug/enm_baton_sableagent.actor | OM_BASE_SABLE_HARLEM 6, OM_BASE_SABLE_MIDTOWN 6, OM_BASE_SABLE_UPPERWEST 6, OM_BASE_SABLE_CENTRAL_PARK 5, OM_BASE_SABLE_CENTRAL_PARK_PRE 4, OM_BASE_SABLE_HARLEM_PRE 4, OM_BASE_SABLE_MIDTOWN_PRE 4, OM_BASE_SABLE_UPPERWEST_PRE 4
+  37 | actors/design_sphere/design_sphere_nocoll.actor | BC_EMP_01 6, BC_EMP_02 6, BC_EMP_03 6, TEST_CTNS_TM_PROTOTYPES 6, GP_A3_NYPD 5, CTNS_SS_DISASTER 4, GP_A3_NYPD_UES_APPROACH 4
+  37 | character/enemy/enm_meleethug/enm_baton_innerdemon.actor | GP_A2_PENTHOUSE 5, GP_A1_CONSTRUCTION 4, GP_A2_BUSINESSES 3, GP_A3_BIOTECH 3, GP_A2_GCT 3, OM_BASE_DEMON_HELLSKITCH 3, OM_BASE_DEMON_UPPERWEST 3, GP_A3_NYPD_UES_COPS 2
+  36 | character/enemy/enm_meleethug/enm_meleethug.actor | GP_A1_CRIME 8, GP_A2_MILES 8, OM_NYPD_HAR_01 7, GP_A1_EVICTED 6, OM_NYPD_HAR_02 5, Danger_Room_01 1, Danger_Room_02 1
+  36 | character/civilian/civ_civilianbot_female_injured.actor | GP_A1_FISK 26, GP_A1_CITYHALL 7, OM_FIND_CORRUPTED_02 3
+  36 | character/enemy/enm_riflethug/enm_sniper_innerdemon.actor | OM_NYPD_FIN_02 11, OM_BASE_DEMON_CHINATOWN 4, GP_A3_NYPD 3, OM_BASE_DEMON_HARLEM_PRE 3, GP_A3_BIOTECH 2, OM_BASE_DEMON_EASTHARLEM_PRE 2, GP_A2_BUSINESSES 1, OM_BASE_DEMON_CHINATOWN_PRE 1
+  35 | character/enemy/enm_riflethug/enm_thug_hammerhead03_ranged.actor | OM_BASE_PO_CHINATOWN 10, CTNS_SS_INFILTRATION_LAB 7, OM_BASE_PO_GREENWICH 4, CTNS_SS_DISASTER 3, OM_BASE_PO_MIDTOWN 3, SS_COMBAT_02 3, CTNS_SS_INTRO 2, CTNS_SS_FINALE_BOSSFIGHT 1
+  35 | character/enemy/enm_meleethug/enm_thug_hammerhead03_melee.actor | OM_BASE_PO_CHINATOWN 8, OM_BASE_PO_MIDTOWN 7, CTNS_SS_FINALE_BOSSFIGHT 5, CTNS_SS_INFILTRATION_LAB 5, OM_BASE_PO_GREENWICH 5, SS_COMBAT_02 3, CTNS_SS_DISASTER 1, CTNS_SS_INTRO 1
+  34 | character/enemy/enm_riflethug/enm_thug_hammerhead_ranged.actor | COOP_BC_01_GALLERY 15, CTNS_BC_03_MJSTEALTH 7, CTNS_BC_03_SMBCAT 4, CTNS_BC_02_CHASE_01 3, CTNS_BC_04_FINALE 3, CTNS_BC_02_INVESTIGATE_01 2
+  33 | character/enemy/enm_meleethug/enm_prison_super_baton_thug.actor | BC_COMBAT_02 5, BC_COMBAT_01 4, HH_COMBAT_02 4, HH_COMBAT_01 3, SS_COMBAT_01 3, SS_COMBAT_02 3, CTNS_BC_TM_INTRO 3, CTNS_BC_TM_CHALLENGES 2
+  32 | character/enemy/enm_riflethug/enm_taskmaster_rifle.actor | TK_COMBAT_004 4, TK_COMBAT_005 3, TK_COMBAT_006 3, TK_COMBAT_001 2, TK_COMBAT_002 2, TK_COMBAT_003 2, TK_COMBAT_007 2, TK_COMBAT_008 2
+  30 | character/enemy/enm_meleethug/enm_thug_hammerhead02_shieldrush.actor | COOP_BC_06_CONSTRUCTION 6, CTNS_HH_LASTSTAND 5, CTNS_HH_LOCKUP 3, HH_COMBAT_01 3, OM_BASE_HH_GREENWICH 3, CTNS_HH_01_INTRO 3, OM_BASE_HH_FINANCIAL_DIST 2, OM_BASE_HH_HARLEM 2
+  30 | character/enemy/enm_meleethug/enm_thug_kingpin_baton.actor | OM_NYPD_FIN_01 5, OM_FISK_BASE_INTRO_02 4, GP_A1_SHIPYARD 3, OM_BASE_FISK_UPPEREAST 3, OM_BASE_FISK_UPPERWEST_NORTH 3, OM_BASE_FISK_FINANCIAL_DIST 2, OM_BASE_FISK_GREENWICH 2, OM_BASE_FISK_HARLEM 2
+  30 | character/enemy/enm_meleethug/enm_thug_tombstone_melee.actor | VN_TOMBSTONE_MJ 18, OM_FIND_CORRUPTED_03 7, VN_TOMBSTONE_TRACK1 3, VN_TOMBSTONE_FIGHT 1, VN_TOMBSTONE_TRACK3 1
+  30 | actors/shot_spawner/shot_spawner_rifle.actor | GP_A3_NYPD 18, GP_A3_NYPD_UES_COPS 4, CTNS_SS_INTRO 4, GP_A3_NYPD_GLOBAL_CACHE 2, CTNS_SS_QUEST_WRAPUP_PRE 2
+  30 | actors/weaponpistol_item/weaponpistol_item.actor | GP_A3_NYPD 18, GP_A3_NYPD_UES_COPS 4, CTNS_SS_INTRO 4, GP_A3_NYPD_GLOBAL_CACHE 2, CTNS_SS_QUEST_WRAPUP_PRE 2
+  30 | character/enemy/enm_meleethug/enm_melee_corrupted.actor | OM_FIND_CORRUPTED_02 16, OM_FIND_CORRUPTED_01 10, GP_A2_ESU 4
+  29 | vehicle/veh_crimes_car/veh_crimes_car.actor | CTNS_HH_01_INTRO 15, GP_A3_NYPD_UES_COPS 6, CTNS_BC_03_SMBCAT 4, CTNS_BC_03_MJSTEALTH 2, GP_A2_PENTHOUSE 1, GP_A1_CRIME 1
+  28 | vehicle/veh_crimes_car/veh_crimes_truck.actor | CTNS_HH_01_INTRO 22, CTNS_HH_LOCKUP 5, VN_TOMBSTONE_TRACK1 1
+  28 | environment/global/gameplay/gbl_gp_jn_cylinder_hero_coll_01/2m_cylinder_cone.actor | GP_A3_NYPD 18, GP_A3_NYPD_UES_COPS 4, CTNS_SS_INTRO 4, GP_A3_NYPD_GLOBAL_CACHE 2
+  27 | character/enemy/enm_riflethug/enm_thug_hammerhead03_pistol.actor | CTNS_SS_INFILTRATION_LAB 6, OM_BASE_PO_CHINATOWN 5, OM_BASE_PO_GREENWICH 5, OM_BASE_PO_MIDTOWN 5, CTNS_SS_CRIMEINTRO 2, CTNS_SS_INTRO 2, SS_COMBAT_02 1, CTNS_SS_QUEST_INTRO_PRE 1
+  26 | character/enemy/enm_meleethug/enm_thug_hammerhead02_baton.actor | CTNS_HH_FINDLOCATION 6, CTNS_HH_LASTSTAND 5, COOP_BC_06_CONSTRUCTION 4, OM_BASE_HH_FINANCIAL_DIST 2, OM_BASE_HH_GREENWICH 2, OM_BASE_HH_HARLEM 2, OM_BASE_HH_HELLSKITCH 2, CTNS_BC_04_FINALE 2
+  26 | character/enemy/enm_riflethug/enm_thug_super_prison_rifle.actor | HH_CAR_01 3, HH_COMBAT_02 3, SS_COMBAT_01 3, TEST_CTNS_CAR_CHALLENGE 3, CTNS_BC_TM_INTRO 3, CTNS_HH_TM_WRAPUP 3, BC_COMBAT_01 2, HH_COMBAT_01 2
+  25 | character/enemy/enm_meleethug/enm_prison_baton_thug.actor | GP_A2_PRISON 3, OM_BASE_PRISONER_CHINATOWN 3, OM_BASE_PRISONER_CLINTON 3, OM_BASE_PRISONER_FINANCIAL_DIST 3, OM_BASE_PRISONER_HARLEM 3, OM_BASE_PRISONER_HARLEM_PRE 3, GP_A3_NYPD 2, OM_BASE_PRISONER_CHINATOWN_PRE 2
+  24 | character/enemy/enm_riflethug/enm_sniper_prison.actor | OM_BASE_PRISONER_HARLEM 5, OM_BASE_PRISONER_FINANCIAL_DIST 4, OM_BASE_PRISONER_HARLEM_PRE 4, OM_BASE_PRISONER_CHINATOWN 3, OM_BASE_PRISONER_FINANCIAL_DIST_PRE 3, OM_BASE_PRISONER_CHINATOWN_PRE 2, GP_A2_PRISON 1, OM_BASE_PRISONER_CLINTON 1
+  24 | characters/prop/prop_ottotentacle/prop_ottotentacle_claw.actor | VN_SCORPION_02 15, vn_scorpion_02_hallucination_03 9
+  24 | characters/prop/prop_ottotentacle/prop_ottotentacle_segmentbladed.actor | VN_SCORPION_02 15, vn_scorpion_02_hallucination_03 9
+  24 | characters/prop/prop_ottotentacle/prop_ottotentacle_segment.actor | VN_SCORPION_02 15, vn_scorpion_02_hallucination_03 9
+  24 | character/enemy/enm_meleethug/enm_taskmaster_meleethug.actor | TK_COMBAT_006 5, TK_COMBAT_002 4, TK_COMBAT_004 4, TK_COMBAT_007 2, TK_COMBAT_008 2, TK_COMBAT_001 1, TK_COMBAT_003 1, TK_COMBAT_005 1
+  23 | character/enemy/enm_riflethug/enm_prison_super_pistolthug.actor | HH_CAR_01 6, TEST_CTNS_CAR_CHALLENGE 6, HH_COMBAT_01 3, CTNS_BC_TM_INTRO 2, BC_COMBAT_01 1, BC_COMBAT_02 1, HH_COMBAT_02 1, HH_STEALTH_01 1
+  23 | environment/global/test/test_gbl_breakableexperiment_01/gm_tombstone_motorcycle_throwable.actor | VN_TOMBSTONE_TRACK3 12, VN_TOMBSTONE_TRACK1 6, VN_TOMBSTONE_FIGHT 5
+  22 | actors/rv_sedan_police_cine/veh_crimes_policecar.actor | GP_A1_SWING_TUTORIAL_ALT1 16, CTNS_SS_INTRO 6
+  22 | character/enemy/enm_meleethug/npc_taskmaster.actor | TEST_CTNS_TM_PROTOTYPES 1, TK_BOMB_000 1, TK_BOMB_003 1, TK_BOMB_005 1, TK_BOMB_006 1, TK_BOSS_FINALE 1, TK_BOSS_INTRO 1, TK_COMBAT_002 1
+  22 | character/enemy/enm_meleethug/enm_melee_corrupted_student.actor | OM_FIND_CORRUPTED_05 22
+  21 | character/enemy/enm_meleethug/enm_thug_hammerhead03_baton.actor | OM_BASE_PO_CHINATOWN 6, OM_BASE_PO_GREENWICH 4, SS_COMBAT_02 4, OM_BASE_PO_MIDTOWN 3, CTNS_SS_DISASTER 2, CTNS_SS_FINALE_BOSSFIGHT 1, CTNS_SS_INFILTRATION_LAB 1
+  21 | character/enemy/enm_meleethug/enm_shield_innerdemon.actor | GP_A3_NYPD_UES_COPS 4, GP_A1_SHIPYARD 2, GP_A1_CONSTRUCTION 2, GP_A2_PENTHOUSE 2, OM_BASE_DEMON_CHINATOWN 2, OM_BASE_DEMON_EASTHARLEM 2, OM_BASE_DEMON_HARLEM 2, OM_BASE_DEMON_HELLSKITCH 2
+  21 | character/enemy/enm_riflethug/enm_rocket_innerdemon.actor | GP_A2_GCT 4, GP_A1_CONSTRUCTION 3, NEG_CHASE 2, GP_A3_NYPD 2, OM_BASE_DEMON_HELLSKITCH 2, GP_A3_BIOTECH 1, OM_BASE_DEMON_CHINATOWN 1, OM_BASE_DEMON_EASTHARLEM 1
+  20 | character/enemy/enm_meleethug/enm_slayer_innerdemon.actor | GP_A2_GCT 3, GP_A2_PENTHOUSE 3, OM_BASE_DEMON_CHINATOWN 2, OM_BASE_DEMON_EASTHARLEM 2, OM_BASE_DEMON_HARLEM 2, OM_BASE_DEMON_HELLSKITCH 2, OM_BASE_DEMON_UPPERWEST 2, GP_A2_BUSINESSES 1
+  20 | character/enemy/enm_riflethug/enm_swordsman.actor | GP_A3_NYPD_UES_COPS 4, GP_A1_CONSTRUCTION 2, GP_A2_GCT 2, GP_A2_PENTHOUSE 2, OM_BASE_DEMON_EASTHARLEM 2, OM_BASE_DEMON_HARLEM 2, OM_BASE_DEMON_HELLSKITCH 2, OM_BASE_DEMON_UPPERWEST 2
+  20 | character/enemy/enm_meleethug/enm_meleethug_sableagent.actor | I20_GLOBAL_ACT3_SABLE 17, VN_RHINO_MILES 3
+  19 | character/civilian/civ_female_halloween.actor | GP_A2_ESU 19
+  19 | vehicle/veh_crimes_car/veh_crimes_apc_with_turret.actor | I20_GLOBAL_ACT3_SABLE 12, OM_BASE_SABLE_CENTRAL_PARK 3, CTNS_SS_CHASE 2, OM_BASE_SABLE_HARLEM 2
+  19 | characters/enemy/enm_drone/drone_pathfollower_oriented.actor | OM_MICHAELS_03_OSCORP 12, GP_A2_MILES 7
+  19 | character/enemy/enm_meleethug/enm_thug_tombstone_dosed_melee.actor | VN_TOMBSTONE_TRACK3 14, VN_TOMBSTONE_FIGHT 5
+  18 | character/enemy/enm_meleethug/enm_thug_hammerhead02_heavy.actor | COOP_BC_06_CONSTRUCTION 2, CTNS_HH_FINDLOCATION 2, CTNS_SS_DISASTER 2, OM_BASE_HH_FINANCIAL_DIST 2, OM_BASE_HH_GREENWICH 2, OM_BASE_HH_HARLEM 2, OM_BASE_HH_HELLSKITCH 2, CTNS_HH_LOCKUP 1
+  18 | character/enemy/enm_riflethug/enm_jetpack_sableagent.actor | GP_A3_BIOTECH 5, GP_A3_NYPD 4, OM_BASE_SABLE_CENTRAL_PARK 3, OM_BASE_SABLE_MIDTOWN 3, OM_BASE_SABLE_HARLEM 2, OM_BASE_SABLE_UPPERWEST 1
+  18 | character/enemy/enm_riflethug/enm_rocket_kingpin.actor | GP_A1_FISK 5, OM_NYPD_HEL_02 4, OM_NYPD_HAR_01 3, GP_A1_FISK_Atrium_Top 2, OM_BASE_FISK_FINANCIAL_DIST 1, OM_BASE_FISK_GREENWICH 1, OM_BASE_FISK_HARLEM 1, TEMP_COMBAT_CAPTURES 1
+  17 | required/actors/staticvolume.actor | COOP_BC_01_GALLERY 11, CTNS_SS_SB_WRAPUP 4, CTNS_SS_CHASE 2
+  17 | character/enemy/enm_riflethug/enm_thug_kingpin_sniper.actor | GP_A1_SHIPYARD 4, OM_BASE_FISK_FINANCIAL_DIST 4, OM_BASE_FISK_FINANCIAL_DIST_PRE 3, OM_NYPD_FIN_01 2, OM_NYPD_HEL_02 2, OM_BASE_FISK_HARLEM 1, OM_FISK_BASE_INTRO_02 1
+  17 | character/enemy/enm_riflethug/enm_taskmaster_pistol.actor | TK_COMBAT_002 5, TK_COMBAT_008 4, TK_COMBAT_005 3, TK_COMBAT_001 2, TK_COMBAT_003 1, TK_COMBAT_004 1, TK_COMBAT_007 1
+  16 | character/enemy/enm_meleethug/enm_thug_hammerhead02_heavy_minigun.actor | CTNS_HH_LOCKUP 3, COOP_BC_06_CONSTRUCTION 2, OM_BASE_HH_FINANCIAL_DIST 2, OM_BASE_HH_GREENWICH 2, OM_BASE_HH_HARLEM 2, OM_BASE_HH_HELLSKITCH 2, CTNS_HH_01_INTRO 2, HH_COMBAT_01 1
+  16 | character/enemy/enm_meleethug/enm_electricthug.actor | GP_A2_BUSINESSES 4, NEG_CHASE 2, OM_BASE_DEMON_EASTHARLEM 2, OM_BASE_DEMON_HARLEM 2, OM_BASE_DEMON_HELLSKITCH 2, OM_BASE_DEMON_UPPERWEST 2, GP_A3_BIOTECH 1, GP_A2_ESU 1
+  16 | character/civilian/civ_male_halloween.actor | GP_A2_ESU 16
+  16 | character/enemy/enm_grenadier/enm_thug_prison_rpg.actor | GP_A3_NYPD 9, GP_A2_PRISON 3, OM_BASE_PRISONER_CHINATOWN 1, OM_BASE_PRISONER_CLINTON 1, OM_BASE_PRISONER_FINANCIAL_DIST 1, OM_BASE_PRISONER_HARLEM 1
+  16 | volume/test/test_vol_jpb_vn_electro_bread_crumb_path_follower/vn_scorpion_vfx_path_follower_vol.actor | VN_SCORPION_02 16
+  15 | character/enemy/enm_meleethug/enm_thug_hammerhead03_shieldrush.actor | OM_BASE_PO_CHINATOWN 5, CTNS_SS_DISASTER 3, CTNS_SS_INFILTRATION_LAB 2, OM_BASE_PO_GREENWICH 2, OM_BASE_PO_MIDTOWN 2, SS_COMBAT_02 1
+  15 | character/enemy/enm_riflethug/enm_rifle_maggia.actor | CTNS_HH_01_INTRO 12, CTNS_HH_LASTSTAND 3
+  15 | character/enemy/enm_meleethug/enm_thug_kingpin_shield.actor | OM_FISK_BASE_INTRO_02 3, OM_BASE_FISK_FINANCIAL_DIST 2, OM_BASE_FISK_GREENWICH 2, OM_BASE_FISK_HARLEM 2, OM_BASE_FISK_UPPEREAST 2, OM_BASE_FISK_UPPERWEST 2, OM_BASE_FISK_UPPERWEST_NORTH 2
+  14 | character/enemy/enm_riflethug/enm_rocket_hammerhead02.actor | CTNS_BC_04_FINALE 3, CTNS_HH_LOCKUP 2, CTNS_HH_01_INTRO 2, CTNS_HH_LASTSTAND 2, COOP_BC_06_CONSTRUCTION 1, OM_BASE_HH_FINANCIAL_DIST 1, OM_BASE_HH_GREENWICH 1, OM_BASE_HH_HARLEM 1
+  14 | character/enemy/enm_meleethug/enm_melee_maggia.actor | CTNS_HH_01_INTRO 7, CTNS_BC_02_INVESTIGATE_01 4, CTNS_BC_02_CHASE_01 3
+  14 | character/enemy/enm_meleethug/enm_thug_hammerhead03_heavy.actor | CTNS_SS_INTRO 3, CTNS_SS_DISASTER 2, OM_BASE_PO_CHINATOWN 2, OM_BASE_PO_GREENWICH 2, OM_BASE_PO_MIDTOWN 2, CTNS_SS_INFILTRATION_LAB 1, SS_COMBAT_02 1, CTNS_SS_QUEST_INTRO_PRE 1
+  14 | character/enemy/enm_riflethug/enm_rocket_thug.actor | CTNS_SS_CHASE 14
+  14 | character/enemy/enm_meleethug/enm_baton_corrupted.actor | OM_FIND_CORRUPTED_04 10, OM_FIND_CORRUPTED_05 4
+  13 | character/enemy/enm_meleethug/enm_shadow_melee.actor | GP_A2_TRUCK_CORRUPTION 7, GP_A3_BIOTECH 6
+  13 | character/enemy/enm_riflethug/enm_thug_hammerhead_pistol.actor | CTNS_BC_03_SMBCAT 5, COOP_BC_01_GALLERY 4, CTNS_BC_02_INVESTIGATE_01 3, CTNS_BC_02_CHASE_01 1
+  13 | character/enemy/enm_meleethug/enm_whip_hammerhead02.actor | COOP_BC_06_CONSTRUCTION 2, OM_BASE_HH_FINANCIAL_DIST 2, OM_BASE_HH_GREENWICH 2, OM_BASE_HH_HARLEM 2, OM_BASE_HH_HELLSKITCH 2, CTNS_HH_LASTSTAND 2, HH_COMBAT_01 1
+  13 | character/enemy/enm_riflethug/enm_sniper_hammerhead.actor | CTNS_BC_04_FINALE 8, CTNS_HH_FINDLOCATION 5
+  13 | character/enemy/enm_riflethug/enm_rocket_hammerhead03.actor | OM_BASE_PO_CHINATOWN 5, CTNS_SS_DISASTER 3, SS_COMBAT_02 2, OM_BASE_PO_GREENWICH 1, OM_BASE_PO_MIDTOWN 1, CTNS_SS_INTRO 1
+  13 | character/enemy/enm_meleethug/enm_thug_prison_heavy.actor | GP_A2_PRISON 2, OM_BASE_PRISONER_CHINATOWN 2, OM_BASE_PRISONER_CLINTON 2, OM_BASE_PRISONER_FINANCIAL_DIST 2, OM_BASE_PRISONER_HARLEM 2, VN_RHINO_MILES 2, GP_A3_NYPD 1
+  13 | environment/CTNS/props/manmade/mk_ctns_veh_drill/sm_ctns_veh_sable_digger_02.actor | CTNS_HH_LASTSTAND 9, OM_BASE_PO_CHINATOWN 4
+  13 | actors/rv_sedan_police_cine/veh_crimes_policecar_noaudio.actor | GP_A3_NYPD 10, CTNS_SS_INTRO 2, GP_A3_NYPD_GLOBAL_CACHE 1
+  13 | actors/conduitactor/conduitactor.actor | GP_A3_NYPD 10, GP_A2_BUSINESSES 3
+  13 | character/enemy/enm_riflethug/enm_thug_tombstone_rifle.actor | OM_FIND_CORRUPTED_03 6, VN_TOMBSTONE_FIGHT 2, VN_TOMBSTONE_TRACK1 2, VN_TOMBSTONE_TRACK3 2, TEST_PHOTO_VIGNETTES 1
+  12 | character/enemy/enm_meleethug/enm_thug_hammerhead_baton.actor | COOP_BC_01_GALLERY 5, CTNS_BC_03_SMBCAT 5, CTNS_BC_02_CHASE_01 1, CTNS_BC_02_INVESTIGATE_01 1
+  12 | character/enemy/villains/enm_blackcat_chase.actor | CTNS_BC_02_CHASE_02 5, CTNS_BC_04_FINALE 3, CTNS_BC_03_SMBCAT 2, COOP_BC_01_GALLERY 1, CTNS_BC_02_CHASE_01 1
+  12 | character/enemy/enm_riflethug/enm_pistol_maggia.actor | CTNS_HH_01_INTRO 10, CTNS_BC_02_CHASE_01 2
+  12 | character/enemy/enm_meleethug/enm_baton_maggia.actor | CTNS_HH_01_INTRO 7, CTNS_BC_02_CHASE_01 3, CTNS_BC_02_INVESTIGATE_01 2
+  12 | vehicle/veh_trafficvehicle/veh_suv_shooter.actor | NEG_CHASE 6, CTNS_HH_LOCKUP 5, CTNS_SS_CHASE 1
+  12 | character/enemy/enm_riflethug/enm_sniper_hammerhead02.actor | CTNS_HH_LOCKUP 5, OM_BASE_HH_HARLEM 3, HH_COMBAT_01 1, OM_BASE_HH_FINANCIAL_DIST 1, OM_BASE_HH_GREENWICH 1, OM_BASE_HH_HELLSKITCH 1
+  12 | character/enemy/enm_riflethug/enm_jetpack_hammerhead03.actor | CTNS_SS_DISASTER 4, CTNS_SS_INTRO 4, OM_BASE_PO_MIDTOWN 2, SS_COMBAT_02 2
+  12 | character/enemy/enm_meleethug/enm_thug_hammerhead03_heavy_minigun.actor | OM_BASE_PO_CHINATOWN 4, CTNS_SS_DISASTER 2, OM_BASE_PO_GREENWICH 2, OM_BASE_PO_MIDTOWN 2, SS_COMBAT_02 1, CTNS_SS_INTRO 1
+  12 | character/enemy/enm_meleethug/enm_prison_shield_thug.actor | GP_A3_NYPD 3, OM_BASE_PRISONER_CHINATOWN 2, OM_BASE_PRISONER_CLINTON 2, OM_BASE_PRISONER_FINANCIAL_DIST 2, OM_BASE_PRISONER_HARLEM 2, GP_A2_PRISON 1
+  12 | test/lwhitmire/lw_samplechunkthrowable_01/lw_samplechunkthrowable_01/lw_bank_pillar_static_largethrowable.actor | Bank_Shocker_Main 12
+  12 | character/enemy/enm_meleethug/enm_thug_prison_super_heavy.actor | SS_COMBAT_01 3, HH_COMBAT_02 2, CTNS_HH_TM_WRAPUP 2, BC_COMBAT_01 1, BC_COMBAT_02 1, HH_COMBAT_01 1, SS_COMBAT_02 1, CTNS_BC_TM_INTRO 1
+  12 | character/enemy/enm_meleethug/enm_taskmaster_shield.actor | TK_COMBAT_003 3, TK_COMBAT_004 3, TK_COMBAT_005 3, TK_COMBAT_001 1, TK_COMBAT_002 1, TK_COMBAT_007 1
+  11 | required/actors/triggervolume.actor | Ghost_Penthouse_Main 10, GP_A1_SWING_TUTORIAL 1
+  11 | characters/civilian/npc_emt_01.actor | OM_FIND_CORRUPTED_05 4, OM_FIND_CORRUPTED_02 3, OM_NYPD_HAR_01 2, OM_FIND_CORRUPTED_04 1, OM_NYPD_FIN_02 1
+  11 | character/enemy/enm_riflethug/enm_thug_tombstone_pistol.actor | VN_TOMBSTONE_MJ 6, OM_FIND_CORRUPTED_03 2, VN_TOMBSTONE_TRACK1 2, TEST_PHOTO_VIGNETTES 1
+  11 | character/enemy/enm_grenadier/enm_thug_super_prison_rpg.actor | SS_COMBAT_01 4, BC_COMBAT_02 2, HH_COMBAT_02 2, CTNS_HH_TM_WRAPUP 2, SS_BOMB_02 1
+  11 | vehicle/veh_crimes_car/veh_crimes_car_with_shocker_react.actor | CTNS_SS_CHASE 11
+  11 | character/enemy/enm_meleethug/npc_police_unarmed_cheap.actor | OM_NYPD_FIN_01 6, OM_FIND_CORRUPTED_02 3, CTNS_SS_INTRO 2
+  11 | character/civilian/civ_male_halloween_vic.actor | GP_A2_ESU 11
+  10 | vehicle/veh_trafficvehicle/bmath_chase_police.actor | CTNS_HH_LOCKUP 10
+  10 | characters/civilian/npc_EMT_01.actor | GP_A1_CITYHALL 10
+  10 | character/enemy/enm_riflethug/enm_rocket_sableagent.actor | NEG_CHASE 2, OM_BASE_SABLE_HARLEM 2, GP_A3_BIOTECH 1, GP_A2_TRUCK 1, OM_BASE_SABLE_CENTRAL_PARK 1, OM_BASE_SABLE_HARLEM_PRE 1, OM_BASE_SABLE_MIDTOWN 1, OM_BASE_SABLE_UPPERWEST 1
+  10 | characters/npc/npc_questgiver_financialnypd/npc_vulture_fight_intro.actor | VN_ELECTRO_FIGHT 10
+  10 | character/enemy/enm_riflethug/enm_sniper_super_prison.actor | SS_COMBAT_01 3, BC_COMBAT_01 2, HH_COMBAT_01 2, HH_STEALTH_01 1, HH_STEALTH_02 1, TEST_CTNS_STEALTH_CHALLENGE 1
+  10 | character/enemy/enm_meleethug/enm_prison_super_shield_thug.actor | HH_COMBAT_02 3, SS_COMBAT_01 2, CTNS_HH_TM_WRAPUP 2, BC_COMBAT_01 1, BC_COMBAT_02 1, SS_COMBAT_02 1
+  10 | character/enemy/enm_riflethug/enm_taskmaster_rocket.actor | TK_COMBAT_003 3, TK_COMBAT_005 2, TK_COMBAT_007 2, TK_COMBAT_008 2, TK_COMBAT_001 1
+  10 | character/enemy/enm_meleethug/enm_taskmaster_baton.actor | TK_COMBAT_006 3, TK_COMBAT_005 2, TK_COMBAT_001 1, TK_COMBAT_002 1, TK_COMBAT_003 1, TK_COMBAT_004 1, TK_COMBAT_008 1
+  10 | character/enemy/enm_meleethug/npc_police_unarmed.actor | OM_FIND_CORRUPTED_05 6, CTNS_SS_SB_WRAPUP 2, V10_SHOCKER_BANK_EXT 1, OM_NYPD_HEL_02 1
+  10 | character/enemy/enm_meleethug/enm_melee_corrupted_blind.actor | GP_A2_ESU 10
+   9 | character/enemy/enm_meleethug/enm_thug_hammerhead_heavy.actor | COOP_BC_01_GALLERY 5, CTNS_BC_02_INVESTIGATE_01 2, CTNS_BC_03_SMBCAT 1, CTNS_HH_BAR 1
+   9 | character/enemy/enm_riflethug/enm_pistolthug.actor | OM_NYPD_HAR_02 5, GP_A1_CRIME 3, Danger_Room_02 1
+   9 | character/enemy/enm_meleethug/npc_police_rifle_cheap.actor | OM_NYPD_FIN_02_PRE 4, OM_NYPD_FIN_02 4, OM_NYPD_FIN_01 1
+   9 | character/enemy/enm_meleethug/enm_slayer.actor | OM_NYPD_HAR_02 7, GP_A1_CRIME 1, TEMP_COMBAT_CAPTURES 1
+   9 | character/enemy/enm_riflethug/enm_sniper_hammerhead03.actor | OM_BASE_PO_GREENWICH 3, OM_BASE_PO_MIDTOWN 3, CTNS_SS_INFILTRATION_LAB 2, OM_BASE_PO_CHINATOWN 1
+   9 | character/civilian/civ_tk_hostage_bot_male.actor | HH_STEALTH_01 1, HH_STEALTH_02 1, TK_STEALTH_001 1, TK_STEALTH_002 1, TK_STEALTH_003 1, TK_STEALTH_004 1, TK_STEALTH_005 1, TK_STEALTH_006 1
+   9 | character/enemy/enm_meleethug/enm_baton_thug.actor | GP_A1_EVICTED 6, GP_A1_CRIME 2, GP_A2_MILES 1
+   8 | characters/civilian/civ_att_phone_a.actor | CTNS_HH_FINDLOCATION 8
+   8 | character/enemy/enm_meleethug/enm_whip_hammerhead03.actor | OM_BASE_PO_CHINATOWN 2, OM_BASE_PO_GREENWICH 2, OM_BASE_PO_MIDTOWN 2, CTNS_SS_QUEST_WRAPUP 1, CTNS_SS_INFILTRATION_LAB 1
+   8 | characters/npc/npc_auntmay/npc_auntmay.actor | GP_A2_AUNTMAY 4, GP_A1_SHELTER 2, GP_A1_HANDOFF 1, GP_A2_MILES 1
+   8 | character/civilian/civ_civilianbot_male_maintenance.actor | CTNS_SS_FINALE_BOSSFIGHT 8
+   8 | characters/npc/npc_auntmay/npc_homeless_generic_male.actor | GP_A2_AUNTMAY 5, Homeless_Shelter_Main 3
+   8 | character/enemy/enm_meleethug/enm_prison_whip.actor | HH_COMBAT_02 2, SS_COMBAT_01 2, CTNS_HH_TM_WRAPUP 2, BC_COMBAT_01 1, GP_A3_NYPD 1
+   8 | character/enemy/enm_meleethug/enm_taskmaster_heavy.actor | TK_COMBAT_007 3, TK_COMBAT_008 3, TK_COMBAT_001 1, TK_COMBAT_INTRO 1
+   8 | character/enemy/villains/jhill_electro_hover_test.actor | GP_A2_PRISON 6, GP_A3_NYPD_UES_APPROACH 1, VN_ELECTRO_FIGHT 1
+   8 | character/enemy/enm_meleethug/enm_kingpin_construction_melee.actor | GP_A1_CONSTRUCTION 8
+   8 | character/enemy/enm_riflethug/enm_swat_kingpin_rifle.actor | GP_A1_FISK 6, V10_SHOCKER_CHASE1_PRE 1, V10_SHOCKER_BANK 1
+   8 | character/enemy/enm_riflethug/npc_rifle_sableagent.actor | GP_A2_TRUCK 5, GP_A2_MILES 3
+   8 | character/enemy/enm_meleethug/enm_shield_sableagent.actor | OM_BASE_SABLE_CENTRAL_PARK 2, OM_BASE_SABLE_HARLEM 2, OM_BASE_SABLE_MIDTOWN 2, OM_BASE_SABLE_UPPERWEST 2
+   7 | character/enemy/enm_meleethug/enm_thug_hammerhead_heavy_minigun.actor | CTNS_BC_02_CHASE_01 2, CTNS_BC_03_SMBCAT 2, CTNS_BC_04_FINALE 2, BC_COMBAT_02 1
+   7 | actors/helicopter/veh_helicopter_simplespline.actor | GP_A2_TRUCK_MainChase 3, GP_A1_SWING_TUTORIAL 2, V10_SHOCKER_BANK 1, GP_A3_OTTOFIGHT 1
+   7 | volume/test/test_vol_anim_clue_stumble/animclue_spawn_shadow_enemy.actor | GP_A3_BIOTECH 7
+   7 | character/enemy/enm_meleethug/npc_scorpion_dream.actor | VN_SCORPION_02 7
+   7 | character/enemy/enm_riflethug/enm_taskmaster_sniper.actor | TK_COMBAT_002 2, TK_STEALTH_001 1, TK_STEALTH_002 1, TK_STEALTH_005 1, TK_STEALTH_006 1, TK_STEALTH_INTRO 1
+   7 | actors/fizziedamagearea/hammerhead_mecha_rocket_aoe_air.actor.actor | CTNS_SS_SB_WRAPUP 4, CTNS_SS_CHASE 3
+   7 | character/enemy/enm_meleethug/npc_police_cheap.actor | OM_FIND_CORRUPTED_02 4, OM_FIND_CORRUPTED_01 3
+   6 | environment/global/test/bfitzgerald/test_gbl_kickable_barrel_01/lw_generic_negative_chunk_03_throwable.actor | Biotech_ALL 4, GP_A3_BIOTECH 2
+   6 | character/enemy/enm_meleethug/enm_tombstone.actor | VN_TOMBSTONE_FIGHT 4, VN_TOMBSTONE_MJ 2
+   6 | character/enemy/enm_meleethug/enm_swat_kingpin_melee.actor | OM_NYPD_FIN_01 4, GP_A1_FISK_Atrium_Top 1, GP_A1_FISK 1
+   6 | vehicle/veh_policecar_parked_lightson/veh_policecar_parked_sirenlightson.actor | GP_A3_NYPD 5, GP_A3_NYPD_UES_COPS 1
+   6 | character/civilian/civ_male_police_vic.actor | GP_A1_FISK 3, OM_FIND_CORRUPTED_05 3
+   6 | character/enemy/enm_meleethug/npc_police_combat_simple_anim.actor | GP_A1_FISK 6
+   6 | characters/npc/npc_ottooctavius/otto_octavius.actor | GP_A2_NEWDAY 3, GP_A2_HEALTH 2, GP_A1_INSPECTION 1
+   5 | character/enemy/enm_meleethug/npc_mrnegative.actor | GP_A1_SHELTER 2, Biotech_ALL 1, GP_A2_GCT_HOSTAGE_CINE 1, OM_DEMONS_STORY_LI 1
+   5 | character/enemy/enm_riflethug/enm_riflethug.actor | OM_NYPD_HAR_02 3, Danger_Room_02 1, GP_A1_CRIME 1
+   5 | character/civilian/yuri_pilot.actor | GP_A2_PRISON 5
+   5 | character/enemy/enm_riflethug/enm_prison_pistolthug.actor | GP_A3_NYPD 4, GP_A2_PRISON 1
+   5 | environment/global/test/bfitzgerald/test_gbl_kickable_barrel_01/lw_generic_negative_chunk_04_throwable.actor | Biotech_ALL 3, GP_A3_BIOTECH 2
+   5 | actors/rv_sedan_police_cine/veh_crimes_sable_sedan.actor | NEG_CHASE 5
+   5 | character/enemy/enm_meleethug/enm_swat_kingpin_shield_nogrenade.actor | GP_A1_FISK 3, GP_A1_FISK_Atrium_Top 2
+   5 | characters/npc/npc_auntmay/npc_homeless_gloria_interact.actor | Homeless_Shelter_Gloria 5
+   5 | vehicle/veh_rb_subway_train_car/veh_black_cat_subway_train.actor | CTNS_BC_02_CHASE_02 5
+   5 | character/enemy/enm_meleethug/enm_shield_maggia.actor | CTNS_HH_01_INTRO 5
+   5 | vehicle/veh_crimes_car/veh_crimes_oscorp_truck.actor | CTNS_SS_CHASE 5
+   5 | character/enemy/enm_meleethug/enm_kingpin_construction_pistol.actor | GP_A1_CONSTRUCTION 5
+   5 | actors/helicopter/construction_helicopter.actor | GP_A1_CONSTRUCTION 3, OM_NYPD_HEL_02 2
+   5 | character/civilian/civ_CivilianBot_Male.actor | GP_A1_CRIME 5
+   5 | character/enemy/enm_meleethug/npc_securityguard_norman_apt.actor | GP_A3_NORMANAPT 5
+   5 | environment/global/test/tjordan/test_gbl_curvefollowingpigeon_01/pigeon_chaser.actor | OM_FISK_BASE_INTRO_02 5
+   4 | character/civilian/civ_randomcivilian.actor | Homeless_Shelter_Main 4
+   4 | character/enemy/enm_riflethug/enm_mrnegative_truckchase_combat.actor | GP_A2_TRUCK_CORRUPTION 4
+   4 | character/enemy/enm_riflethug/enm_rocket_hammerhead.actor | COOP_BC_01_GALLERY 3, BC_COMBAT_02 1
+   4 | character/enemy/enm_riflethug/enm_hammerhead_boss_rough.actor | COOP_BC_06_CONSTRUCTION 4
+   4 | character/enemy/enm_MeleeThug/npc_police_01.actor | GP_A2_PENTHOUSE 4
+   4 | characters/civilian/npc_maryjane.actor | GP_A1_GALLERY 2, OM_MJ_INVESTIGATES_STEALTH_PRE 1, OM_MJ_INVESTIGATES_STEALTH 1
+   4 | character/enemy/enm_riflethug/enm_swat_kingpin_ranged_nogrenade.actor | GP_A1_FISK_Atrium_Top 2, GP_A1_FISK 2
+   4 | character/enemy/enm_riflethug/enm_jetpack_hammerhead_03_norocket.actor | OM_BASE_PO_CHINATOWN 2, OM_BASE_PO_GREENWICH 2
+   4 | character/civilian/civ_civilianbot_male_worker.actor | TK_COMBAT_002 1, TK_COMBAT_004 1, TK_COMBAT_006 1, TK_COMBAT_008 1
+   4 | character/civilian/civ_civilianbot_female_worker.actor | TK_COMBAT_002 1, TK_COMBAT_004 1, TK_COMBAT_006 1, TK_COMBAT_008 1
+   4 | character/civilian/npc_swat_negotiator.actor | V10_SHOCKER_BANK_EXT 2, VN_RHINO_FIGHT 2
+   4 | environment/global/test/test_gbl_breakableexperiment_01/throwable_white_panel.actor | CRIME_CHINATOWN_TEST 4
+   4 | environment/global/test/test_gbl_bombtruck_pipebomb_pingable_01/me_test_gbl_bombtruck_pipebomb_pingable_01.actor | CTNS_BC_CRIMEINTRO 4
+   4 | environment/global/test/test_gbl_bombtruck_pipebomb_pingable_01/jll_crime_pipebomb.actor | CTNS_BC_CRIMEINTRO 4
+   4 | character/enemy/enm_riflethug/enm_rocket_maggia.actor | CTNS_HH_01_INTRO 4
+   4 | character/enemy/enm_riflethug/enm_temp_rocket_innerdemon.actor | GP_A1_CONSTRUCTION 4
+   4 | volume/vol_parkingspace/vol_vehicleobstacle.actor | GP_A1_CRIME 2, OM_DEMONS_STORY_TAIL 2
+   4 | character/enemy/enm_meleethug/npc_fisk_dead.actor | GP_A1_FISK 4
+   4 | character/enemy/enm_meleethug/docock.actor | GP_A3_OTTOFIGHT 4
+   4 | vehicle/veh_crimes_car/veh_crimes_apc.actor | OM_BASE_SABLE_CENTRAL_PARK 1, OM_BASE_SABLE_CENTRAL_PARK_PRE 1, OM_BASE_SABLE_HARLEM 1, OM_BASE_SABLE_HARLEM_PRE 1
+   4 | characters/civilian/npc_philip_chang.actor | OM_FIND_CORRUPTED_02_PRE 2, OM_FIND_CORRUPTED_04_PRE 2
+   4 | character/enemy/enm_meleethug/enm_swat_kingpin_baton.actor | OM_NYPD_FIN_01 4
+   4 | character/enemy/enm_meleethug/enm_swat_kingpin_shield.actor | OM_NYPD_FIN_01 4
+   3 | character/civilian/civ_simpleanim_male_injured.actor | GP_A1_CITYHALL 3
+   3 | character/civilian/civ_simpleanim_female_injured.actor | GP_A1_CITYHALL 3
+   3 | volume/vol_parkingspace/vol_trafficremover.actor | GP_A2_PENTHOUSE 2, GP_A1_CRIME 1
+   3 | character/civilian/civ_simpleanim_male.actor | GP_A2_TRUCK 2, GP_A2_MILES 1
+   3 | volume/vol_herosetupvolume/perchpoint_HighPriority_ledgepath.actor | NEG_CHASE 3
+   3 | character/enemy/enm_meleethug/npc_imposter_spiderman.actor | OM_NYPD_HAR_01 3
+   3 | character/civilian/npc_screwball.actor | OM_NYPD_HAR_02 3
+   3 | characters/npc/npc_auntmay/npc_feast_shelter_female.actor | Homeless_Shelter_Main 3
+   3 | vehicle/veh_policecar_parked_lightson/veh_policecar_parked_lightson.actor | GP_A3_NYPD 2, GP_A3_NYPD_UES_COPS 1
+   3 | character/enemy/enm_meleethug/enm_thug_civilianbot_waiter.actor | CTNS_HH_BAR 3
+   3 | character/enemy/enm_riflethug/enm_swordsman_construction.actor | GP_A1_CONSTRUCTION 3
+   3 | characters/npc/npc_auntmay/npc_homeless_gloria.actor | GP_A1_CRIME 3
+   3 | required/actors/staticvolume_curvefollower.actor | GP_A2_BUSINESSES 3
+   3 | characters/civilian/npc_halloween_mysterio.actor | GP_A2_ESU 3
+   3 | characters/enemy/enm_drone/enm_drone.actor | GP_A2_GCT 3
+   3 | character/civilian/npc_milesmorales.actor | GP_A2_MILES 3
+   3 | character/civilian/civ_civilianbot_female_norman_apt_02.actor | GP_A3_NORMANAPT 3
+   3 | character/enemy/enm_meleethug/enm_melee_corrupted_steve.actor | OM_FIND_CORRUPTED_03 3
+   3 | character/enemy/enm_meleethug/npc_police_rifle_01.actor | OM_NYPD_HEL_02 2, OM_FIND_CORRUPTED_04 1
+   3 | character/enemy/enm_meleethug/rhino.actor | VN_RHINO_FIGHT 3
+   2 | character/enemy/enm_riflethug/enm_shadow_swordsman.actor | GP_A2_TRUCK_CORRUPTION 1, GP_A3_BIOTECH 1
+   2 | environment/global/gameplay/gbl_gp_design_so_cube_1x1_center_origin_01/gbl_gp_design_so_cube_1x1_center_origin_01.actor | Danger_Room_01 1, Danger_Room_02 1
+   2 | required/actors/lighttoggleable.actor | Danger_Room_01 1, Danger_Room_02 1
+   2 | characters/npc/npc_auntmay/npc_rio_morales.actor | GP_A1_CITYHALL 2
+   2 | vehicle/veh_crimes_car/veh_crimes_truck_noMapIcon.actor | GP_A1_SHIPYARD 2
+   2 | volume/vol_parkingspace/vol_VehicleObstacle.actor | GP_A2_PENTHOUSE 1, CRIME_CHINATOWN_TEST 1
+   2 | character/enemy/enm_riflethug/enm_mrnegative_swordsman.actor | GP_A3_BIOTECH 2
+   2 | environment/global/test/bfitzgerald/test_gbl_kickable_barrel_01/lw_generic_negative_chunk_01_throwable.actor | GP_A3_BIOTECH 2
+   2 | environment/global/test/bfitzgerald/test_gbl_kickable_barrel_01/lw_generic_negative_chunk_02_throwable.actor | GP_A3_BIOTECH 2
+   2 | character/enemy/enm_meleethug/enm_melee_innerdemon_nocloth.actor | NEG_CHASE 2
+   2 | character/enemy/enm_riflethug/enm_rifle_innerdemon_nocloth.actor | NEG_CHASE 2
+   2 | characters/npc/npc_layton/npc_standish.actor | OM_MJ_INVESTIGATES_STEALTH_PRE 1, OM_MJ_INVESTIGATES_STEALTH 1
+   2 | character/enemy/enm_meleethug/street_npc_melee_innerdemon.actor | OM_NYPD_FIN_02_PRE 2
+   2 | character/civilian/npc_reporter.actor | V10_SHOCKER_BANK 1, CTNS_HH_INTRO_Exterior_Post 1
+   2 | volume/vol_PedestrianDanger/vol_PedestrianDanger.actor | gp_a2_gct 2
+   2 | environment/global/test/bfitzgerald/test_gbl_kickable_barrel_01/gm_otto_metal_barrel_01_throwable_ctns_ss_finale.actor | CTNS_SS_FINALE_BOSSFIGHT 2
+   2 | character/enemy/enm_meleethug/enm_kingpin_boss.actor | GP_A1_FISK_Atrium_Top 2
+   2 | characters/npc/npc_auntmay/npc_feast_shelter_male.actor | Homeless_Shelter_Main 2
+   2 | character/civilian/civ_tk_businessman_hostage_bot_male.actor | TK_STEALTH_000 1, TK_STEALTH_INTRO 1
+   2 | characters/enemy/enm_drone/enm_drone_pathfollower.actor | ART_REVIEW_ACT_3 2
+   2 | required/actors/soundemitter_pathfollower.actor | ART_REVIEW_ACT_3 2
+   2 | characters/civilian/civ_ped_police_male_a.actor | CTNS_HH_LOCKUP_ENV_DESTROYED 2
+   2 | character/civilian/civ_civilianbot_male_cine.actor | VN_RHINO_MILES_SHELTER 2
+   2 | character/enemy/enm_meleethug/enm_thug_bc_01_intro_thug_03.actor | CTNS_BC_03_MJSTEALTH 2
+   2 | character/enemy/enm_meleethug/enm_thug_hammerhead_molotov.actor | CTNS_BC_03_SMBCAT 2
+   2 | actors/helicopter/SableHovercraft_Chase.actor | CTNS_SS_DISASTER 2
+   2 | character/enemy/enm_riflethug/enm_silver_sable_ctns.actor | CTNS_SS_INTRO 2
+   2 | models/design/Construction_Heli_Generator.actor | GP_A1_CONSTRUCTION 2
+   2 | actors/helicopter/Construction_Helicopter.actor | GP_A1_CONSTRUCTION 2
+   2 | objects/fx/i20/webs/mis_construction_webconnector_helitogenerator.actor | GP_A1_CONSTRUCTION 2
+   2 | actors/helicopter/construction_helicopter_cine.actor | GP_A1_CONSTRUCTION 2
+   2 | character/enemy/enm_meleethug/cine_kingpin_constructionworker.actor | GP_A1_CONSTRUCTION 2
+   2 | character/civilian/civ_male_vendor.actor | GP_A1_CRIME 2
+   2 | character/enemy/enm_meleethug/enm_baton_thug_breakin.actor | GP_A1_CRIME 2
+   2 | character/enemy/enm_riflethug/enm_thug_kingpin_ranged_nogrenade.actor | GP_A1_FISK 2
+   2 | character/civilian/civ_civilianbot_esu_hostage.actor | GP_A2_ESU 2
+   2 | character/enemy/enm_meleethug/npc_Rhino_Halloween.actor | GP_A2_ESU 2
+   2 | characters/civilian/npc_halloween_vulture.actor | GP_A2_ESU 2
+   2 | character/enemy/enm_meleethug/npc_miles_civ_victim.actor | GP_A2_MILES 2
+   2 | character/civilian/npc_norman_osborn_gameplay.actor | GP_A3_NORMANAPT 2
+   2 | character/civilian/npc_silver_sable_unarmed.actor | GP_A3_NORMANAPT 2
+   2 | character/civilian/civ_civilianbot_male_norman_apt.actor | GP_A3_NORMANAPT 2
+   2 | character/civilian/civ_civilianbot_female_norman_apt.actor | GP_A3_NORMANAPT 2
+   2 | characters/cinematic/cine_wolfspider/cine_wolfspider_normanapt.actor | GP_A3_NORMANAPT 2
+   2 | character/civilian/npc_findcorrupted02_ethan.actor | OM_FIND_CORRUPTED_02 1, TEST_PHOTO_VIGNETTES 1
+   2 | character/enemy/enm_meleethug/enm_slayer_corrupted.actor | OM_FIND_CORRUPTED_05 2
+   2 | character/enemy/villains/shocker_chase.actor | V10_SHOCKER_CHASE1 2
+   2 | character/enemy/enm_meleethug/scorpion.actor | VN_RHINO_FIGHT 2
+   2 | environment/outsourcing/lemon_sky/manmade/os_wood_crates_01/os_wood_crate_03/destruction/lw_wood_crate_03_intact/rhino_throwable_crate.actor | VN_RHINO_MILES 2
+   2 | character/enemy/enm_meleethug/enm_tombstone_chain.actor | VN_TOMBSTONE_FIGHT 2
+   2 | character/enemy/enm_riflethug/bot_police_pistol.actor | VN_TOMBSTONE_TRACK1 2
+   1 | character/enemy/enm_meleethug/enm_shadow_whip.actor | GP_A2_TRUCK_CORRUPTION 1
+   1 | character/enemy/enm_meleethug/enm_heavy_maggia.actor | CTNS_BC_02_CHASE_01 1
+   1 | character/enemy/enm_meleethug/enm_thug_maggia_heavy_minigun.actor | CTNS_BC_02_CHASE_01 1
+   1 | characters/enemy/enm_silver_sable_craft/enm_silver_sable_craft.actor | CTNS_SS_DISASTER 1
+   1 | characters/ambient/amb_rat/rat_curvefollower.actor | GP_A1_CITYHALL 1
+   1 | actors/wpn_gun_pistol_master/prop_gun_pistol_master.actor | GP_A1_SWING_TUTORIAL 1
+   1 | character/civilian/vig_male_livingstatue.actor | GP_A2_ESU 1
+   1 | volume/vol_parkingspace/vol_trafficnetworkblocker.actor | GP_A2_PENTHOUSE 1
+   1 | actors/conduitactor/design_fx_prototype.actor | GP_A3_BIOTECH 1
+   1 | actors/weaponpistol_item/innerdemon_weapon_pistol_item.actor | OM_MJ_INVESTIGATES_STEALTH_PRE 1
+   1 | character/civilian/npc_har01_shopkeepersdaughter.actor | OM_NYPD_HAR_01 1
+   1 | character/enemy/enm_meleethug/npc_imposter_spiderman_fight.actor | OM_NYPD_HAR_01 1
+   1 | character/enemy/enm_meleethug/npc_har01_cuffeddrugthug.actor | OM_NYPD_HAR_01 1
+   1 | character/civilian/npc_har01_autographfan02.actor | OM_NYPD_HAR_01 1
+   1 | character/civilian/npc_har01_autographfan01.actor | OM_NYPD_HAR_01 1
+   1 | character/enemy/enm_meleethug/npc_firefighter_bot.actor | OM_NYPD_HAR_01 1
+   1 | character/civilian/npc_har01_autographfan03.actor | OM_NYPD_HAR_01 1
+   1 | character/civilian/npc_har01_girlatfire.actor | OM_NYPD_HAR_01 1
+   1 | character/enemy/enm_meleethug/npc_doctoroctopus_dream.actor | VN_SCORPION_02 1
+   1 | environment/master_kits/auction_house_displays/tm_auction_house_display_tower_01/lw_auction_display_tower_01_breakable.actor | Art_Gallery_Main 1
+   1 | character/enemy/enm_meleethug/enm_mechahammerhead.actor | CTNS_SS_FINALE_BOSSFIGHT 1
+   1 | characters/enemy/enm_Silver_Sable_Craft/enm_Silver_Sable_Craft.actor | CTNS_SS_FINALE_BOSSFIGHT 1
+   1 | character/enemy/enm_riflethug/ally_silver_sable.actor | CTNS_SS_INFILTRATION_LAB 1
+   1 | characters/civilian/civ_ped_police_female_a.actor | CTNS_HH_LOCKUP_ENV_DESTROYED 1
+   1 | character/enemy/enm_meleethug/enm_thug_hammerhead02_informant.actor | CTNS_SS_DISASTER_FALSECLUE_CINE 1
+   1 | vehicle/veh_ambulance_01_cine/dumptruck_pathfollower.actor | GP_A1_SWING_TUTORIAL_TANKER 1
+   1 | vehicle/test/jleman/test_veh_Sable_Apc_Truck/test_veh_Sable_Apc_Truck.actor | GP_A2_TRUCK_MainChase 1
+   1 | actors/helicopter/veh_crimes_heli_sable.actor | OM_BASE_SABLE_CENTRAL_PARK_AMBIENT_GP 1
+   1 | character/civilian/npc_findcorrupted01_carlos.actor | OM_FIND_CORRUPTED_01_WRAP 1
+   1 | character/civilian/civ_civilianbot_female_cine.actor | VN_RHINO_MILES_SHELTER 1
+   1 | characters/npc/npc_questgiver_silversable_david/npc_questgiver_silversable_david.actor | CTNS_SS_QUEST_INTRO_PRE 1
+   1 | character/enemy/enm_riflethug/enm_David_combatant.actor | CTNS_SS_QUEST_WRAPUP_PRE 1
+   1 | environment/outsourcing/glassegg/manmade/os_sedan_01/os_sedan_01_basic.actor | CTNS_SS_QUEST_WRAPUP_PRE 1
+   1 | environment/master_kits/tb_shocker_chase_craters/tb_shocker_chase_street_crater_01/tb_shocker_chase_street_crater_01.actor | CRIME_CHINATOWN_TEST 1
+   1 | character/civilian/esu_security_01.actor | CTNS_BC_02_INVESTIGATE_01 1
+   1 | character/enemy/enm_meleethug/npc_thug_hammerhead_lieutenant.actor | CTNS_BC_03_MJSTEALTH 1
+   1 | character/enemy/enm_meleethug/enm_thug_civilianbot_waiter_female_02.actor | CTNS_HH_BAR 1
+   1 | character/enemy/enm_meleethug/enm_thug_hammerhead_chef_02.actor | CTNS_HH_BAR 1
+   1 | character/enemy/enm_meleethug/enm_thug_civilianbot_waiter_female.actor | CTNS_HH_BAR 1
+   1 | character/enemy/enm_meleethug/enm_thug_hammerhead_chef.actor | CTNS_HH_BAR 1
+   1 | required/actors/defensive_area_volume.actor | CTNS_HH_CRIMEINTRO 1
+   1 | character/civilian/npc_screwball_chase.actor | CTNS_SS_SB_WRAPUP 1
+   1 | actors/trafficpedestriancamoverride/trafficpedestriancamoverride.actor | GP_A1_CONSTRUCTION 1
+   1 | volume/test/jbenavidez/test_vol_web_tunnel_vol/traversal_web_tunnel_two_way_angled.actor | GP_A1_CONSTRUCTION 1
+   1 | objects/test/erich/cine_crime_backpack_wallWeb_decal.actor | GP_A1_CRIME 1
+   1 | volume/vol_pedestrian_obstacle/vol_pedestrian_obstacle.actor | GP_A1_CRIME 1
+   1 | equipment/pickup/pup_loot_pickup_currency_01/pup_loot_pickup_collectible_01.actor | GP_A1_CRIME 1
+   1 | characters/prop/prop_backpack/webs/prop_backpack_wallWeb_rigged.actor | GP_A1_CRIME 1
+   1 | characters/npc/npc_auntmay/npc_walking_mta_boothworker.actor | GP_A1_EVICTED 1
+   1 | character/enemy/enm_meleethug/npc_arrested_thugs.actor | GP_A1_FISK 1
+   1 | character/enemy/enm_meleethug/npc_gallery_curator.actor | GP_A1_GALLERY 1
+   1 | characters/enemy/enm_thug_innerdemon/enm_thug_innerdemon_cine.actor | GP_A1_GALLERY 1
+   1 | character/civilian/npc_grantdirector_worker_bot.actor | GP_A1_INSPECTION 1
+   1 | character/civilian/npc_grantdirector_worker2_bot.actor | GP_A1_INSPECTION 1
+   1 | character/civilian/npc_grantdirector_bot.actor | GP_A1_INSPECTION 1
+   1 | character/civilian/bmath_civilian_bot_male_noaudio.actor | GP_A1_SWING_TUTORIAL 1
+   1 | volume/vol_pedestriandanger/vol_pedestriandanger.actor | GP_A1_SWING_TUTORIAL 1
+   1 | character/civilian/npc_slattery.actor | GP_A2_ESU 1
+   1 | character/enemy/enm_riflethug/enm_rifle_innerdemon_nogrenade.actor | GP_A2_ESU 1
+   1 | character/enemy/enm_meleethug/npc_rhino_halloween_corrupted.actor | GP_A2_ESU 1
+   1 | character/civilian/civ_civilianbot_Scorpion.actor | GP_A2_ESU 1
+   1 | character/civilian/civ_civilianbot_Electro_Halloween.actor | GP_A2_ESU 1
+   1 | character/civilian/civ_civilianbot_SpiderMan.actor | GP_A2_ESU 1
+   1 | character/civilian/civ_simpleanim_female.actor | GP_A2_MILES 1
+   1 | character/enemy/enm_meleethug/enm_prison_super_shield_thug_nogrenade.actor | GP_A2_PRISON 1
+   1 | character/civilian/female_dialogstandin_civ_03_normanapt.actor | GP_A3_NORMANAPT 1
+   1 | character/civilian/male_dialogstandin_civ_06_normanapt.actor | GP_A3_NORMANAPT 1
+   1 | character/civilian/civ_civilianbot_male_norman_apt_03.actor | GP_A3_NORMANAPT 1
+   1 | characters/civilians/civ_male_doorman/civ_male_doorman.actor | GP_A3_NORMANAPT 1
+   1 | character/civilian/civ_complain_resident_04_norman_apt.actor | GP_A3_NORMANAPT 1
+   1 | character/civilian/civ_complain_resident_03_norman_apt.actor | GP_A3_NORMANAPT 1
+   1 | character/civilian/male_dialogstandin_civ_04_normanapt.actor | GP_A3_NORMANAPT 1
+   1 | character/civilian/civ_civilianbot_male_norman_apt_02.actor | GP_A3_NORMANAPT 1
+   1 | character/civilian/female_dialogstandin_civ_02_normanapt.actor | GP_A3_NORMANAPT 1
+   1 | character/civilian/female_dialogstandin_civ_05_normanapt.actor | GP_A3_NORMANAPT 1
+   1 | character/civilian/civ_civilianbot_female_norman_apt_03.actor | GP_A3_NORMANAPT 1
+   1 | character/civilian/female_dialogstandin_01_normanapt.actor | GP_A3_NORMANAPT 1
+   1 | vehicle/test/ctoczauer/test_veh_turret/test_enm_turret_scripted.actor | GP_A3_NYPD 1
+   1 | actors/helicopter/veh_crimes_helicopter_nypd.actor | GP_A3_NYPD 1
+   1 | environment/props/manmade/jp_cage_cables/jp_cage_cables_anim.actor | GP_A3_NYPD 1
+   1 | environment/props/manmade/jp_generator_cage/jp_generator_cage_anim.actor | GP_A3_NYPD 1
+   1 | character/civilian/npc_demontail_husband.actor | OM_DEMONS_STORY_TAIL 1
+   1 | character/civilian/npc_findcorrupted03_steve.actor | OM_FIND_CORRUPTED_03 1
+   1 | character/civilian/npc_findcorrupted04_harold.actor | OM_FIND_CORRUPTED_04 1
+   1 | character/civilian/npc_findcorrupted05_brad.actor | OM_FIND_CORRUPTED_05 1
+   1 | actors/helicopter/veh_helicopter_sable_simplespline.actor | OM_MICHAELS_03_OSCORP 1
+   1 | character/civilian/npc_norman_osborn_office.actor | OM_MICHAELS_03_OSCORP 1
+   1 | character/enemy/enm_meleethug/npc_nypdhel02_questgiver_fight.actor | OM_NYPD_HEL_02 1
+   1 | characters/npc/npc_vulture/npc_vulture.actor | VN_ELECTRO_FIGHT 1
