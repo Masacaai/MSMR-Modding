@@ -165,3 +165,4 @@ God mode on (`god on`) first.
 - Fix: `input.cpp` also reads the game's own actions through `common/game/actions.*`: Interact = `kInteract`, the picks = `kMelee` / `kInteract` / `kRoll` / `kJump`
   (Square / Triangle / Circle / Cross by default), the picks only while no key or mouse button is held. The log says `input: game actions connected` at start.
 - To check: enable Steam Input for the game, walk into a dock circle and press Triangle / Y; pick a reward with the face buttons.
+- Shipped to players as **0.2.1 beta 1**: the v0.2.0-beta.1 code plus only this fix, on branch `hotfix/endless-arena-0.2.1` (main has more since the beta). The next release from main needs a version above 0.2.1.
