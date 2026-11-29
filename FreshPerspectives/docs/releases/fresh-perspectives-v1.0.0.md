@@ -23,6 +23,21 @@ The wall Spider-Man crawls or runs on becomes the floor.
 
 Every part has its own switch, so the mod can be as much or as little as you like. For wall running in every direction and a wall slide, see the companion mod, Wall-Running Unlocked.
 
+### Known issues
+
+- Only the direct map button flies. Opening the pause menu and switching to the map tab does not.
+- The map flight and idle camera start only while the normal follow camera is live (not mid-fight or in a cutscene).
+- Coming back from the map, the game can sometimes keep a tilted view.
+- The mod's cameras do not collide with buildings: a close or low idle shot can pass through nearby geometry, and high flights may show the city streaming in.
+- The haze of The Switch also covers the HUD.
+- The surface camera leaves corners to the player, so the camera may need turning by hand.
+- A script mod that hooks the same game functions may leave one of the features switched off; the log says which.
+
+### Not tested
+
+- Controllers other than the DualSense, including Xbox controllers, the Steam Deck and a controller under Steam Input.
+- HDR output with the map fade, The Switch or the letterbox.
+
 ### Requirements
 
 - Marvel's Spider-Man Remastered, **`Spider-Man.exe` version exactly 4.0630.0.0**.

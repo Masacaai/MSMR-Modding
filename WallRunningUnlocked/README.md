@@ -45,8 +45,7 @@ game's own dodge binding.
 
 - The body can clip into the wall during some turns, and pulling backward at the start of a run from a downward-facing crawl does not always turn cleanly.
 - The camera may need turning by hand after a corner. [Fresh Perspectives](../FreshPerspectives/README.md) has a camera that treats the wall as the floor.
-- As a downward run starts from a crawl, the camera is held for about a second. The camera stick or the mouse releases it early (the mouse since the
-  Steam Input fix of 2026-11-28, which reads the game's own camera input; not yet checked in game).
+- As a downward run starts from a crawl, the camera is held for about a second. The camera stick or the mouse releases it early.
 - The mod is built around Peter Parker's animations. Story sections played as other characters are untested.
 
 ## Compatibility
