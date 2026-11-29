@@ -80,7 +80,7 @@ namespace {
             case kHeadSky: out->title = "TIME AND SKY"; out->heading = 1; break;
             case kTimeId:
                 out->title = "TIME OF DAY";
-                out->help = "The game's own lighting: sky, sun and the lights in the world. Includes Early Morning and the overcast looks the game's option never offers. The screen fades briefly while it changes.";
+                out->help = "The game's own lighting: sky, sun and the lights in the world. Includes Early Morning and the overcast looks the game's option never offers. It changes without a loading screen.";
                 out->choices = kChoices; out->choice_count = kChoiceCount; break;
             case kVersionId:
                 if (atmpacks::Blocked()) {   // mods are in the folder, but there is no Overstrike archive to borrow
@@ -95,7 +95,7 @@ namespace {
                 out->choices = atmpacks::Labels(VersionSlot()); out->choice_count = atmpacks::LabelCount(VersionSlot()); break;
             case kCycleId:
                 out->title = "DYNAMIC CYCLE";
-                out->help = "Plays a full day: Early Morning, Day, Sunset and Night, over and over. The value is how long one full day takes. The sun travels across the sky, and each phase may use a random sky and a random sun strength, fog and haze (some days are overcast). The day stands still, and no switch happens, during crimes, hideouts, missions and fights. The screen does not fade: the colors shift toward the next sky shortly before it arrives. Picking a time of day sets where the cycle continues from. Takes over SUN DIRECTION and SUN HEIGHT while on, and your own SKY STYLE wins over the random skies. Starts a few seconds after the game is playable, and picks up where it stopped last time.";
+                out->help = "Plays a full day: Early Morning, Day, Sunset and Night, over and over. The value is how long one full day takes. The sun travels across the sky, and each phase may use a random sky and a random sun strength, fog and haze (some days are overcast). Each switch is one clean change, without a loading screen. Picking a time of day sets where the cycle continues from. Takes over SUN DIRECTION and SUN HEIGHT while on, and your own SKY STYLE wins over the random skies. Starts a few seconds after the game is playable, and picks up where it stopped last time.";
                 out->choices = sky::CycleLabels(); out->choice_count = sky::CycleCount(); break;
             case kCycleAtmId:
                 out->title = "CYCLE ATMOSPHERES";

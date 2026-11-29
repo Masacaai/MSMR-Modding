@@ -29,7 +29,7 @@ namespace sky {
     std::string Version(int slot);
     void SetVersion(int slot, const std::string& name);
     void LookReport();   // dev: the active look's slot values, as the game holds them now (`lookreport`)
-    bool Seamless();                   // SWITCH STYLE: lighting changes made by this mod skip the game's load screen (experimental; a preference, not part of a look)
+    bool Seamless();                   // lighting changes made by this mod skip the game's load screen (on by default; dev command `seamless` toggles it)
     void SetSeamless(bool on);
     int AmbientCount(); const char* const* AmbientLabels();   // AMBIENT LIGHT: the atmosphere's fill light (AmbientFillIntensity, slot+0x30c)
     void ResetAll();                   // every sky setting back to AUTO

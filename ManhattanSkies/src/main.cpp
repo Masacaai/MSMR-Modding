@@ -195,7 +195,7 @@ static void RunCommand(const std::string& line) {
         LOG("version: slot %d -> %s", slot, name.empty() ? "DEFAULT" : name.c_str());
     } else if (cmd == "fsinfo") {   // fsinfo: the game's file system object and toc object, compared with the toc found by the heap scan
         toc::FsInfo();
-    } else if (cmd == "seamless") {   // seamless [0|1]: the SWITCH STYLE row; no argument: the hook status
+    } else if (cmd == "seamless") {   // seamless [0|1]: dev switch for the load-screen skip (on by default); no argument: the hook status
         int v = -1;
         if (in >> v) sky::SetSeamless(v != 0);
         seamless::LogStatus();

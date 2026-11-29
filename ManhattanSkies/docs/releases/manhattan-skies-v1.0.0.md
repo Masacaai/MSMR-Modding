@@ -1,40 +1,42 @@
-## Manhattan Skies 1.0.0 (DRAFT: not built for release, not yet played end to end)
+## Manhattan Skies 1.0.0
 
-Adds **atmosphere mods from a folder**: drop `.smpcmod` and `.modular` atmosphere mods into one folder and pick between them in the game, several at once, for each time of day.
+Time of day, sky, sun, fog and atmosphere-mod control for Marvel's Spider-Man Remastered, set entirely from the game's own Settings screen (pause menu > SETTINGS > **MANHATTAN SKIES**).
 
 > Back up your saves before you try any mod.
 
-### What is new
+### Time and sky
 
-- **Atmospheres folder.** Put atmosphere mods (`.smpcmod`, and `.modular` files whose options replace the game's Day, Early Morning, Sunset, Night or Overcast atmosphere) in `Documents\Marvel's Spider-Man Remastered\ManhattanSkies\Atmospheres\`. They are read when the game starts; nothing in the game's files is replaced, so mods that replace the same atmosphere no longer fight each other.
-- **ATMOSPHERE row** under TIME OF DAY: the game's own, or any mod found for that time of day. It switches the sky together with the world lighting (streets, buildings, sun). One choice is kept per time of day.
-- **CYCLE ATMOSPHERES** under DYNAMIC CYCLE: when on, the cycle also picks among the atmosphere mods for each time of day, each as the mod ships it. An ATMOSPHERE you picked yourself still wins over the random pick.
-- **The cycle varies more:** each phase also gets a random SUN BRIGHTNESS, FOG DENSITY, FOG DISTANCE and HAZE (a value you set in that row wins), blended in with the colors before the switch.
-- **SUN COLOR AMOUNT and FOG COLOR AMOUNT:** how much of the color you picked replaces the sky's own (AUTO is all of it, down to 10% for a faint tint).
-- **23 more presets** that ship with the mod (night, overcast, dawn, day and sunset looks built from the game's own skies).
-- **Every cycle phase runs its full length** from when it actually starts: a switch that waits for a calm moment no longer shortens the next phase.
-- **No transition blending.** The cycle picks the next sky a few seconds ahead and switches once, like a menu pick; the fog, haze and color blends are gone.
-- **Atmosphere mods keep their author's values.** The cycle's steered sun, random fog/haze/sun strength and dawn sun apply to the game's own skies only; a mod sky is shown as shipped. Rows you set yourself still apply to every sky.
-- **SUN BRIGHTNESS can be OFF** (last choice of the row): no direct sunlight at all.
-- **Transitions no longer touch the sun.** Only fog, haze, exposure, filter and fog color blend toward the next phase; each phase brings its own sun.
-- **No black fade** when you change TIME OF DAY from the menu, like the cycle.
-- **The cycle remembers where it was** and continues from there on the next launch, and starts a few seconds after the game is playable instead of 30 seconds after a load.
-- **Early Morning after Night** no longer shows a red light overhead: the dawn sun rises from below the horizon, orange and faint, and eases to the sky's own color.
+- **TIME OF DAY**: the game's seven lighting modes, including **Early Morning** (the opening mission's dawn) and the overcast looks the game's own option never offers. Changes happen without a loading screen, are remembered across launches, and story missions use them too.
+- **SKY STYLE / SKY VARIANT**: any of the game's **124** skies on top of the time of day, for example a Sunset sky over Day lighting, or a cutscene sky in the open world.
+
+### Atmosphere mods
+
+- **Atmospheres folder**: atmosphere mods (`.smpcmod`, and `.modular` files whose options replace the Day, Early Morning, Sunset, Night or Overcast atmosphere) placed in `Documents\Marvel's Spider-Man Remastered\ManhattanSkies\Atmospheres\` are read when the game starts. Nothing in the game's files is replaced, so mods that replace the same atmosphere no longer conflict.
+- **ATMOSPHERE**: for each time of day, the game's own atmosphere or any mod found for it (up to 31 per time of day). The sky and the world lighting switch together.
+- Atmosphere mods are shown as their authors made them. Rows set by the player (sun, fog, image) still apply on top.
+
+### Dynamic cycle
+
+- **DYNAMIC CYCLE**: a full day on repeat (2 to 60 minutes per day): Early Morning, Day, Sunset, Night. The sun travels across the sky, one day in four is overcast, and each phase can bring a random sky and a random sun strength, fog density, fog distance and haze. Every phase runs its full length, the cycle pauses with the game, and it continues from where it stopped on the next launch.
+- **CYCLE ATMOSPHERES**: the cycle also picks among the installed atmosphere mods for each phase. An ATMOSPHERE chosen by the player still wins over the random pick.
+
+### Sun, fog and image
+
+- **SUN**: direction, height, color, color amount (a full replacement down to a faint tint) and brightness, including OFF for no direct sunlight.
+- **FOG**: density, distance, color and color amount; **HAZE** for the white distance veil.
+- **AMBIENT LIGHT / AMBIENT COLOR** (experimental): a fill light that lifts shadows independently of the sun.
+- **EXPOSURE**, **COLOR FILTER** and **CLOUDS**.
+
+### Presets
+
+- **PRESET** applies one of the ini files in `Documents\Marvel's Spider-Man Remastered\ManhattanSkies\Presets\`. **26** ship with the mod (Warm Night, Golden Hour, Blue Hour, Noir, Neon Dusk, Fog Bank, Misty Dawn, Ember Sunset and more), built from the game's own skies. Copy a file to make or share a preset. **CUSTOM** keeps the player's own unsaved settings.
+- **Y** on the tab resets every sky row; **X** resets one row.
 
 ### Requirements
 
-As 0.1.0, plus: **at least one mod installed through Overstrike that replaces game files** (a `.smpcmod`, for example). The mod borrows the archive file Overstrike creates for those mods; with none installed there is nothing to borrow and the Atmospheres folder is ignored (the log says so).
-
-### Known Issues
-
-- Everything in 0.1.0's list still applies, except the 30-second wait.
-- A mod's textures are unpacked into a `cache` folder next to the Atmospheres folder the first time you pick it (under a second), and `.modular` options are unpacked once at start-up. The cache can be deleted; it is rebuilt. Plan for roughly the size of your atmosphere mods in free disk space.
-- A row holds 31 mods per time of day.
-- Only the five open-world atmospheres are supported (the ones the time-of-day modes use). Mods that replace only other atmospheres are skipped, and the log says which.
-
-### Untested at release
-
-Pending a play-through: `.modular` options, CYCLE ATMOSPHERES, the cycle resuming, the earlier cycle start, the new dawn.
+- Marvel's Spider-Man Remastered, **`Spider-Man.exe` version exactly 4.0630.0.0**. On any other build the mod refuses to touch the game.
+- Overstrike 1.8.1 with **Enable .script support** and **Add '-scripts' to commandline.txt** on.
+- For the Atmospheres folder only: **at least one mod that replaces game files** (a `.smpcmod`, for example) installed through Overstrike. Without one, the ATMOSPHERE row reads NEEDS AN OVERSTRIKE MOD and everything else works.
 
 ### Files
 
