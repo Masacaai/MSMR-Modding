@@ -11,7 +11,7 @@
 // vector (view 0: records [exe+7a34dd0], active mask [exe+7a34dd8], 0x1f70 bytes each, forward +0x20, position +0x30; internals crime-director section 10),
 // cast with common/game/rays (SpidyVR's method). Such a point takes webs, not the zip (the zip goes to the wall target).
 // 0.2.5 (maintainer, 2026-12-19): one marker, the game's own and untinted, one point for both hands and the zip (0.2.5-0.8.1 hid it while both hands held a web).
-// The zip goes to it wherever it is: a ray or perch point is written into the wall target just before the zip-to-wall transition [not run].
+// The zip goes to it wherever it is: a ray or perch point is written into the wall target just before the zip-to-wall transition [verified].
 // (0.2.3-0.2.4 tried per-hand rings of the HUD's own; dropped as too busy on screen.)
 #include "aimed.h"
 #include "settings.h"
@@ -24,6 +24,7 @@
 
 #include <MinHook.h>
 #include <Windows.h>
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <vector>
@@ -32,6 +33,7 @@ namespace aimed {
     std::atomic<bool> g_airborne{ false };
     std::atomic<bool> g_marker{ false };
     std::atomic<bool> g_marker_zip{ false };
+    std::atomic<unsigned long long> g_marker_at{ 0 };
 
     namespace {
         constexpr uintptr_t kWallTargetCount = 0x12aac, kWallTargetRecord = 0x12864, kRecPos = 0xb4, kRecNormal = 0xcc;
@@ -71,6 +73,20 @@ namespace aimed {
         // The ray past the wall test, one question at a time.
         struct RaySlot { float from[3]{}, to[3]{}, hit[3]{}, normal[3]{}; bool have = false, have_normal = false; ULONGLONG at = 0; };
         RaySlot g_ray;
+        // Two more rays, kHandDegrees to the left and right of the centre: where a two-handed web zip puts each hand's web (2.0.0; both on the marker looked
+        // flat, maintainer 2026-12-22). Guarded by g_point_lock.
+        constexpr float kHandDegrees = 10.0f;
+        struct SideSlot { float from[3]{}, to[3]{}, hit[3]{}; bool have = false; };
+        SideSlot g_side[2];                            // left, right; from / to are the game thread's own
+        ULONGLONG g_side_at = 0;
+
+        // Right of a direction, level: forward x up (the hero's own right row negated, as swing.cpp's SemanticRight).
+        bool RightOf(const float f[3], float right[3]) {
+            const float len = std::sqrt(f[0] * f[0] + f[2] * f[2]);
+            if (!(len > 1e-3f)) return false;
+            right[0] = -f[2] / len; right[1] = 0; right[2] = f[0] / len;
+            return true;
+        }
         float g_ray_normal[3]{};                       // the surface normal of the ray point the marker shows (game thread)
         bool g_ray_normal_ok = false;
         bool g_ray_out = false;
@@ -97,7 +113,17 @@ namespace aimed {
             RaySlot& r = g_ray;
             if (g_ray_out && rays::Answer(share)) {
                 g_ray_out = false;
-                r.have = share < 1;
+                float n[3], side_n[3];
+                r.have = rays::Each(0, share, n);            // the marker's ray; the other two are the hands'
+                AcquireSRWLockExclusive(&g_point_lock);
+                for (int k = 0; k < 2; ++k) {
+                    SideSlot& h = g_side[k];
+                    float at = 1;
+                    h.have = rays::Each(1 + k, at, side_n);
+                    if (h.have) for (int i = 0; i < 3; ++i) h.hit[i] = h.from[i] + (h.to[i] - h.from[i]) * at;
+                }
+                g_side_at = now;
+                ReleaseSRWLockExclusive(&g_point_lock);
                 g_rays_answered.fetch_add(1);
                 if (r.have) g_rays_hit.fetch_add(1);
                 r.have_normal = false;
@@ -105,11 +131,9 @@ namespace aimed {
                     const float d[3] = { r.to[0] - r.from[0], r.to[1] - r.from[1], r.to[2] - r.from[2] };
                     const float len = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
                     const float back = len > 1e-3f ? kRayBack / len : 0;
-                    // The surface's own normal (hit +0x10, rays::Normal; 0.9.3): the zip lands on the wall facing it. 0.2.5-0.9.2 gave the zip a normal
+                    // The surface's own normal (hit +0x10; 0.9.3): the zip lands on the wall facing it. 0.2.5-0.9.2 gave the zip a normal
                     // toward the camera, which matches the wall only when it is faced square on; at an angle Spider-Man reached the wall and dropped
                     // (maintainer, 2026-12-20). The point then sits kOffMeters off the surface along it, like the wall target.
-                    float n[3];
-                    rays::Normal(n);
                     const float nl = std::sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]);
                     if (std::isfinite(nl) && nl > 0.5f && nl < 1.5f) {
                         for (float& v : n) v /= nl;
@@ -130,8 +154,17 @@ namespace aimed {
             if (!Camera(pos, fwd)) { r.have = false; return; }
             constexpr float kSkip = 3.0f;              // start past Spider-Man (the camera sits behind him)
             for (int i = 0; i < 3; ++i) { r.from[i] = pos[i] + fwd[i] * kSkip; r.to[i] = pos[i] + fwd[i] * reach; }
-            const float from[1][3] = { { r.from[0], r.from[1], r.from[2] } }, to[1][3] = { { r.to[0], r.to[1], r.to[2] } };
-            rays::Ask(from, to, 1);
+            float from[3][3], to[3][3], right[3];
+            std::memcpy(from[0], r.from, 12); std::memcpy(to[0], r.to, 12);
+            const bool sides = g_airborne.load() && RightOf(fwd, right);
+            if (sides) {
+                static const float c = std::cos(kHandDegrees / 57.2957795f), k = std::sin(kHandDegrees / 57.2957795f);
+                for (int h = 0; h < 2; ++h) for (int i = 0; i < 3; ++i) {
+                    const float dir = fwd[i] * c + right[i] * (h ? k : -k);
+                    g_side[h].from[i] = from[1 + h][i] = pos[i] + dir * kSkip; g_side[h].to[i] = to[1 + h][i] = pos[i] + dir * reach;
+                }
+            }
+            rays::Ask(from, to, sides ? 3 : 1);
             g_rays_asked.fetch_add(1);
             g_ray_out = true;
             g_ray_asked = now;
@@ -178,7 +211,9 @@ namespace aimed {
         void __fastcall GatherDetour(uintptr_t tt) {
             g_gather(tt);
             if (tt != g_tt.load()) return;
-            g_airborne.store(ReadAirborne());
+            const bool airborne = ReadAirborne();
+            if (g_airborne.exchange(airborne) && !airborne) tilt::End();   // landed
+            struct Stamp { ~Stamp() { g_marker_at.store(GetTickCount64()); } } stamp;
             const settings::S s = settings::Get();
             Ray(s.reach);
             uint32_t native_handle = 0;
@@ -203,15 +238,6 @@ namespace aimed {
             bool have_wall = WallPoint(tt, wall), have_perch = s.perches && PerchPoint(tt, perch);
             if (have_wall && !NearCenter(wall, s.reach)) { have_wall = false; g_off_center.fetch_add(1); }
             if (have_perch && !NearCenter(perch, s.reach)) { have_perch = false; g_off_center.fetch_add(1); }
-            if (have_wall) {                                        // what the game's own wall targets hold in the zip gate's flags (to confirm their meaning)
-                static uint16_t said_flags = 0xffff;
-                uint8_t f[2]{};
-                float ny = 0;
-                if (memory::SafeRead(tt + kWallTargetRecord + kRecWallOk, f, 2) && memory::Read(tt + kWallTargetRecord + kRecNormal + 4, ny) && uint16_t(f[0] | f[1] << 8) != said_flags) {
-                    said_flags = uint16_t(f[0] | f[1] << 8);
-                    LOG("marker: the game's wall target has +0x115 %u, +0x116 %u (normal y %.2f)", f[0], f[1], ny);
-                }
-            }
             int mode = 0;
             if (have_wall) { std::memcpy(pos, wall, sizeof(pos)); zip = true; mode = 1; }
             else if (have_perch) { std::memcpy(pos, perch, sizeof(pos)); mode = 4; }
@@ -223,7 +249,7 @@ namespace aimed {
                 float hero_pos[3];
                 uintptr_t entity = entity::FromHandle(hero), transform_ptr = 0;
                 const bool known = entity && memory::Read(entity, transform_ptr) && transform_ptr && memory::SafeRead(transform_ptr + 0x30, hero_pos, 12);
-                const bool web_ok = g_airborne.load() && (!known || pos[1] >= hero_pos[1] + s.min_height);
+                const bool web_ok = g_airborne.load() && (s.web_zips || !known || pos[1] >= hero_pos[1] + s.min_height);   // a web zip goes at any height
                 if (!web_ok) { g_mode.store(0); g_marker.store(false); g_marker_zip.store(false); SetPoint(nullptr); return; }
             }
             const float transform[16] = { 1, 0, 0, 0,  0, 1, 0, 0,  0, 0, 1, 0,  pos[0], pos[1], pos[2], 1 };
@@ -272,7 +298,7 @@ namespace aimed {
         }
 
         // A ray or perch point is not the wall target: write it there (position, a normal facing the camera, count 1) so the zip-to-wall transition, which
-        // reads that record, goes to it. Which other fields of the record the zip reads is unknown [not run, 0.2.5].
+        // reads that record, goes to it [verified].
         bool AimWallTarget(uintptr_t tt) {
             float p[3], c[3], f[3], n[3];
             if (!MarkerPoint(p) || !Camera(c, f)) return false;
@@ -292,13 +318,15 @@ namespace aimed {
             memory::SafeRead(tt + kWallTargetRecord + kRecWallOk, old_flags, 2);
             // Far zips (0.9.4, maintainer 2026-12-20: "having them match will be nice"): the record kept whatever +0x115/+0x116 the last real wall target
             // left, so a steep camera point zipped only after one (0.9.3 log: 6 started, 8 refused, all on points written with the record empty).
-            const uint8_t flags[2] = { 1, 0 };
+            // +0x116 = 1 (2.0.0, 2026-12-22): on a floor the transition then takes the game's zip-to-ground, which ends in a roll; 0 made every floor a wall
+            // and Spider-Man landed on it crawling. Walls do not look at it (exe+97ea13).
+            const uint8_t flags[2] = { 1, 1 };
             const bool ok = memory::SafeWrite(tt + kWallTargetRecord + kRecPos, p, 12) && memory::SafeWrite(tt + kWallTargetRecord + kRecNormal, n, 12) &&
                             memory::SafeWrite(tt + kWallTargetRecord + kRecWallOk, flags, 2) && memory::Write(tt + kWallTargetCount, uint32_t(1));
             static ULONGLONG said = 0;                                                // asked every frame while the press is held: once a second
             if (GetTickCount64() - said > 1000) {
                 said = GetTickCount64();
-                LOG("zip: %s point (%.1f %.1f %.1f) written into the wall target, facing (%.2f %.2f %.2f) %s (it held %u, flags +0x115 %u +0x116 %u -> 1 0)",
+                LOG("zip: %s point (%.1f %.1f %.1f) written into the wall target, facing (%.2f %.2f %.2f) %s (it held %u, flags +0x115 %u +0x116 %u -> 1 1)",
                     surface ? "camera" : "perch", p[0], p[1], p[2], n[0], n[1], n[2], surface ? "= the surface" : "= toward the camera", count, old_flags[0], old_flags[1]);
             }
             return ok;
@@ -334,6 +362,25 @@ namespace aimed {
         if (have) std::memcpy(pos, g_point, sizeof(g_point));
         ReleaseSRWLockShared(&g_point_lock);
         return have;
+    }
+
+    void HandPoints(const float aim[3], float left[3], float right[3]) {
+        std::memcpy(left, aim, 12); std::memcpy(right, aim, 12);
+        float cam[3], fwd[3], side[3];
+        if (!Camera(cam, fwd) || !RightOf(fwd, side)) return;
+        const float to[3] = { aim[0] - cam[0], aim[1] - cam[1], aim[2] - cam[2] };
+        const float d = std::sqrt(to[0] * to[0] + to[1] * to[1] + to[2] * to[2]);
+        float* const out[2] = { left, right };
+        AcquireSRWLockShared(&g_point_lock);
+        const bool fresh = GetTickCount64() - g_side_at < 400;
+        for (int k = 0; k < 2; ++k) {
+            const SideSlot& h = g_side[k];
+            const float v[3] = { h.hit[0] - cam[0], h.hit[1] - cam[1], h.hit[2] - cam[2] };
+            const float far_off = std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+            if (fresh && h.have && far_off > std::fmax(8.0f, 0.4f * d) && far_off < 2.0f * d) std::memcpy(out[k], h.hit, 12);
+            else for (int i = 0; i < 3; ++i) out[k][i] = aim[i] + side[i] * (k ? 1.0f : -1.0f);   // nothing there (past an edge): a metre beside the marker
+        }
+        ReleaseSRWLockShared(&g_point_lock);
     }
 
     bool WebTarget(float pos[3]) { return g_marker.load() && MarkerPoint(pos); }
@@ -390,14 +437,4 @@ namespace aimed {
             }
         }
     }
-}
-
-namespace aimed {
-    namespace {
-        SRWLOCK g_web_lock = SRWLOCK_INIT;
-        float g_web[3]{};
-        ULONGLONG g_web_at = 0;
-    }
-    void NoteWebPoint(const float p[3]) { AcquireSRWLockExclusive(&g_web_lock); std::memcpy(g_web, p, 12); g_web_at = GetTickCount64(); ReleaseSRWLockExclusive(&g_web_lock); }
-    bool WebPoint(float p[3], ULONGLONG& at) { AcquireSRWLockShared(&g_web_lock); std::memcpy(p, g_web, 12); at = g_web_at; ReleaseSRWLockShared(&g_web_lock); return at != 0; }
 }

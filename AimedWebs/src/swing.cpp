@@ -90,7 +90,6 @@ namespace aimed::swing {
                 return g_submit(hunter_object, origin_out, pivot_out, visible_out);   // the game's own point
             }
             const float side = (point[0] - origin[0]) * rx + (point[2] - origin[2]) * rz;
-            NoteWebPoint(point);
 
             unsigned char record[kStride]{};
             if (g_have_template) std::memcpy(record, g_template, kStride);
