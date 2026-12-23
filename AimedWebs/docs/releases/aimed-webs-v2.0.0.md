@@ -6,15 +6,14 @@ Spider-Man can climb the web, web zips now go where you aim too, and zips to a p
 
 ### New: climb the web
 
-- Hold the jump press in a swing and Spider-Man climbs the web hand over hand while the swing goes on. The animation is one the game ships but never plays.
-- The body turns so that the web is always straight above Spider-Man, whichever way the web leans.
+- Hold the jump press in a swing and Spider-Man climbs the web hand over hand while the swing goes on. 
 - **The jump press no longer jumps off the web:** in a swing it only climbs. Turn WEB CLIMB off to get the game's jump back.
 
 ### New: web zips toward the marker
 
 - The web zip in the air is a burst of speed toward the marker, up and down as well as ahead, with Spider-Man's body along the line. It adds to the speed Spider-Man already has.
 - It does not carry Spider-Man all the way: one web zip climbs 15 m at most. To reach the marker, zip to it (below).
-- **Two hands:** the web strike press in the air, with nothing to strike, zips with both hands, one web to each side of the marker. A web strike always comes first.
+- **Two hands:** the web strike press in the air, with nothing to strike, zips with both hands, one web to each side of the marker.
 - With no marker showing, a web zip does nothing, or is the game's own (ZIP FALLBACK).
 
 ### New: zips to a point
@@ -32,7 +31,7 @@ Spider-Man can climb the web, web zips now go where you aim too, and zips to a p
 ### Fixed
 
 - Zips to a roof or the ground past the game's own range ended in a crawl.
-- The marker could be limited to nearby walls when another script mod that casts rays, such as Wall Slingshot, was installed.
+- The marker could be limited to nearby walls when another script mod that casts rays was installed.
 
 ### Known issues
 
@@ -40,7 +39,6 @@ Spider-Man can climb the web, web zips now go where you aim too, and zips to a p
 - Climbing while the web swings up past level, the web leaves the hands a little. A climb that starts with the web low ahead is done face down until the web is overhead.
 - A run after a zip to the ground may now and then start slower than it should.
 - A script mod that hooks the same game functions may leave a feature switched off. In particular, MatthX28's Slingshot mod must be loaded before Aimed Webs.
-- Not tested yet: the web climb and the new zips without Definitive Swinging, on keyboard and mouse, and with ZIP FALLBACK or ZIP SPEED at GAME, or WEB ZIPS or WEB CLIMB off.
 
 ### Updating
 
