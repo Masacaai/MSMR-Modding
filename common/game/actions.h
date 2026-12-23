@@ -20,7 +20,7 @@ namespace actions {
     constexpr uint32_t kInteract = 0x85920bad, kMelee = 0x2221b6d3, kRoll = 0x5f911068, kJump = 0xd69724b0;
     constexpr uint32_t kEquipGadgetRight = 0xa08798e7;
     constexpr uint32_t kMoveX = 0x04453c00, kMoveY = 0x73420c96, kCameraInputX = 0x5404c1eb, kCameraInputY = 0x2303f17d;
-    constexpr uint32_t kSwing = 0x0cd07a28, kWebZip = 0x8eed688b;
+    constexpr uint32_t kSwing = 0x0cd07a28, kWebZip = 0x8eed688b, kWebStrike = 0x775e96e1;
 
     // Hooks the lookup (idempotent; any thread). false if the code is not this game's. Needs MinHook (MH_Initialize is done here if needed).
     // Scripts take turns through a named mutex. Builds from before 2026-11-28 do not, so a script that can wait calls this once Spider-Man is in

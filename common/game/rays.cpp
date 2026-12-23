@@ -42,9 +42,11 @@ namespace rays {
         std::atomic<bool> g_asked{ false }, g_answered{ false };
         std::atomic<float> g_share{ 1 };
         float g_normal[3]{};                                   // the nearest hit's surface normal (under g_lock)
+        float g_each[kMost]{}, g_each_normal[kMost][3]{};      // every segment's share (1 = nothing) and normal (under g_lock)
+        uint32_t g_body = 0, g_owner = 0;                      // ... its body id and owner handle (under g_lock)
 
         // No C++ objects in these (SEH).
-        float One(void* world, const void* native, const float* from, const float* to, float* normal) {
+        float One(void* world, const void* native, const float* from, const float* to, float* normal, uint32_t* ids) {
             alignas(16) unsigned char query[0x70]{};
             std::memcpy(query, native, 0x30);
             uint32_t info = 0;
@@ -72,7 +74,12 @@ namespace rays {
             for (uint32_t h = 0; h < count && h < room; ++h) {
                 float share = 0;
                 std::memcpy(&share, hits + h * 0x90 + 0x20, 4);
-                if (share >= 0 && share < nearest) { nearest = share; std::memcpy(normal, hits + h * 0x90 + 0x10, 12); }
+                if (share >= 0 && share < nearest) {
+                    nearest = share;
+                    std::memcpy(normal, hits + h * 0x90 + 0x10, 12);
+                    std::memcpy(&ids[0], hits + h * 0x90 + 0x48, 4);
+                    std::memcpy(&ids[1], hits + h * 0x90 + 0x70, 4);
+                }
             }
             return nearest;
         }
@@ -89,40 +96,64 @@ namespace rays {
                 q = g_question;
                 ReleaseSRWLockShared(&g_lock);
                 float nearest = 1, normal[3] = { 0, 0, 0 };
+                uint32_t best_ids[2] = { 0, 0 };
+                float each[kMost] = { 1, 1, 1, 1 }, each_normal[kMost][3]{};
+                static_assert(kMost == 4);
                 for (int i = 0; i < q.count && i < kMost; ++i) {
                     float n[3] = { 0, 0, 0 };
-                    const float share = One(world, native, q.from[i], q.to[i], n);
-                    if (share < nearest) { nearest = share; std::memcpy(normal, n, 12); }
+                    uint32_t ids[2] = { 0, 0 };
+                    const float share = One(world, native, q.from[i], q.to[i], n, ids);
+                    each[i] = share; std::memcpy(each_normal[i], n, 12);
+                    if (share < nearest) { nearest = share; std::memcpy(normal, n, 12); best_ids[0] = ids[0]; best_ids[1] = ids[1]; }
                 }
                 AcquireSRWLockExclusive(&g_lock);
                 std::memcpy(g_normal, normal, 12);
+                std::memcpy(g_each, each, sizeof(g_each)); std::memcpy(g_each_normal, each_normal, sizeof(g_each_normal));
+                g_body = best_ids[0]; g_owner = best_ids[1];
                 ReleaseSRWLockExclusive(&g_lock);
                 g_share = nearest;
                 g_answered = true;
             } __except (EXCEPTION_EXECUTE_HANDLER) {}
         }
 
+        // The game's call site that made this cast. With another script's hook on top of ours, our return address is inside that hook, not the
+        // game, and a check of _ReturnAddress() alone refused every cast: Aimed Webs got no answers at all under Web Tow Probe (2026-12-21 log: 0 of
+        // ~10 asked a second, from the probe's hook going in), and the same under Wall Slingshot (0.9.8, 2026-12-21), which loading order "fixed" by
+        // putting Aimed Webs' hook on top. So the game's return address is looked for in the few stack slots above ours, where each hook below the
+        // game's call leaves one frame.
+        uintptr_t GameCaller() {
+            const uintptr_t* slot = reinterpret_cast<const uintptr_t*>(_AddressOfReturnAddress());
+            const uintptr_t a = scan::FromRva(kReturnRva), b = scan::FromRva(kWorkerReturnRva);
+            for (int i = 0; i < 96; ++i) if (slot[i] == a || slot[i] == b) return scan::Rva(slot[i]);
+            return 0;
+        }
+
         void CastHook(void* world, const void* query, void* collector) {
             g_calls.fetch_add(1, std::memory_order_relaxed);
-            const uintptr_t caller = scan::Rva(reinterpret_cast<uintptr_t>(_ReturnAddress()));
+            const uintptr_t caller = GameCaller();
             g_cast(world, query, collector);
             if (g_asked) Work(world, query, caller);
         }
     }
 
+    // One script at a time, as actions::Install does: Aimed Webs hooked at 13:57:55.258 and Wall Slingshot about 0.27 s later (2026-12-22 log); Aimed
+    // Webs got 3 answers, then none all session, while the scripts that hooked later kept theirs. Both had built on the original bytes, and Heal leaves
+    // a hook that was called once alone. Taking turns makes the later script read the earlier one's jump and chain on top of it.
     bool Install() {
+        wchar_t name[64];
+        wsprintfW(name, L"Local\\MSMR_RaysHook_%lu", GetCurrentProcessId());
+        const HANDLE turn = CreateMutexW(nullptr, FALSE, name);
+        if (turn) WaitForSingleObject(turn, 10000);
         const unsigned char bytes[] = { 0x48, 0x89, 0x5c, 0x24, 0x08, 0x48, 0x89, 0x6c, 0x24, 0x10, 0x48, 0x89, 0x74, 0x24, 0x18 };
         unsigned char actual[sizeof(bytes)]{};
         const uintptr_t address = scan::FromRva(kCastRva);
-        if (!memory::SafeRead(address, actual, sizeof(actual)) || (std::memcmp(actual, bytes, sizeof(bytes)) != 0 && actual[0] != 0xe9)) {
-            LOG("rays: unexpected code at exe+%llx; no rays", (unsigned long long)kCastRva);
-            return false;
-        }
+        bool ok = memory::SafeRead(address, actual, sizeof(actual)) && (std::memcmp(actual, bytes, sizeof(actual)) == 0 || actual[0] == 0xe9);
+        if (!ok) LOG("rays: unexpected code at exe+%llx; no rays", (unsigned long long)kCastRva);
         void* at = reinterpret_cast<void*>(address);
-        if (MH_CreateHook(at, reinterpret_cast<void*>(&CastHook), reinterpret_cast<void**>(&g_cast)) != MH_OK || MH_EnableHook(at) != MH_OK) return false;
-        g_entry = address;
-        memory::SafeRead(address, g_ours, sizeof(g_ours));
-        return true;
+        if (ok) ok = MH_CreateHook(at, reinterpret_cast<void*>(&CastHook), reinterpret_cast<void**>(&g_cast)) == MH_OK && MH_EnableHook(at) == MH_OK;
+        if (ok) { g_entry = address; memory::SafeRead(address, g_ours, sizeof(g_ours)); }
+        if (turn) { ReleaseMutex(turn); CloseHandle(turn); }
+        return ok;
     }
 
     namespace {
@@ -180,9 +211,23 @@ namespace rays {
         return true;
     }
 
+    bool Each(int segment, float& share, float normal[3]) {
+        if (segment < 0 || segment >= kMost) return false;
+        AcquireSRWLockShared(&g_lock);
+        share = g_each[segment];
+        std::memcpy(normal, g_each_normal[segment], 12);
+        ReleaseSRWLockShared(&g_lock);
+        return share < 1;
+    }
+
     void Normal(float normal[3]) {
         AcquireSRWLockShared(&g_lock);
         std::memcpy(normal, g_normal, 12);
+        ReleaseSRWLockShared(&g_lock);
+    }
+    void Owner(uint32_t& body, uint32_t& owner) {
+        AcquireSRWLockShared(&g_lock);
+        body = g_body; owner = g_owner;
         ReleaseSRWLockShared(&g_lock);
     }
 }

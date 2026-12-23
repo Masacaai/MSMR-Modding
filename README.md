@@ -16,7 +16,7 @@ mods for [Overstrike](https://www.nexusmods.com/marvelsspidermanremastered/mods/
 | [**Disable Webs**](DisableWebs/README.md) | F7 turns off swinging, zipping, point launch, the web shooter and the web-assisted wall-run moves | 1.0.0 |
 | [**Fresh Perspectives**](FreshPerspectives/README.md) | A camera flight into the map, a cinematic idle camera and walls as the camera's floor | 1.0.0 |
 | [**Wall-Running Unlocked**](WallRunningUnlocked/README.md) | Wall running in every direction, a wall slide and a charged wall jump | 1.0.1 |
-| [**Aimed Webs**](AimedWebs/README.md) | Webs and web zips that go where you aim: a marker at the camera's aim point, up to 150 m, for webs and zips | 1.0.0 |
+| [**Aimed Webs**](AimedWebs/README.md) | Webs, web zips and zips to a point that go where you aim: a marker at the camera's aim point, up to 150 m away; and climbing the web in a swing | 2.0.0 |
 
 ## Layout
 

@@ -4,8 +4,9 @@
 
 namespace settings {
     // The menu (maintainer 2026-12-20, 0.9.5): AIMING, REACH, FALLBACK, MINIMUM HEIGHT; WALL ZIPS added 2026-12-21 (0.9.7). Perch points and webs to the
-    // marker are always on.
-    enum Row { kMarker, kZip, kReach, kNoMarker, kHeight, kRowCount };
+    // marker are always on. 2.0.0 (2026-12-22): the web zip's rows and headings; WEB CLIMB (2026-12-23). A heading has no labels.
+    enum Row { kHeadMarker, kMarker, kReach, kHeadWebs, kNoMarker, kHeight, kClimb,
+               kHeadZips, kWebZip, kZipNoMarker, kZip, kSpeed, kRowCount };
 
     struct RowDef {
         const char* key;               // ini key
@@ -22,6 +23,7 @@ namespace settings {
 
     struct S {
         bool marker = true, perches = true, zip = true, webs = true, native_without_marker = false;
+        bool web_climb = true, web_zips = true, native_zip_without_marker = false, distance_speed = true;
         float reach = 100.0f;          // web points farther than the wall test (metres); 40 = the wall test only
         float min_height = -1000.0f;   // a web point must be this far above Spider-Man (metres); ANY by default (maintainer 2026-12-19)
     };

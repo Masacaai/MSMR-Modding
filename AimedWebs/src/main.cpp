@@ -1,10 +1,11 @@
-// Aimed Webs 1.0.0. Parts in aimed.h; runs on its own or beside Definitive Swinging.
+// Aimed Webs 2.0.0. Parts in aimed.h; runs on its own or beside Definitive Swinging.
 // History: probes 0.0.1-0.0.3 (2026-12-19) found and verified the wall marker and the zip to it (internals 8.1c).
 // Commands: lines in Documents\Marvel's Spider-Man Remastered\AimedWebs\command.txt (find | mark <text> | state). Log: scripts\AimedWebs.log.
 #include "aimed.h"
 #include "menu.h"
 #include "settings.h"
 
+#include "actions.h"
 #include "entity.h"
 #include "log.h"
 #include "memory.h"
@@ -90,11 +91,13 @@ namespace {
 
     void Main() {
         logging::Init(ModuleDir() + "\\AimedWebs.log");
-        LOG("Aimed Webs 1.0.0 loaded");
+        LOG("Aimed Webs 2.0.0 loaded");
         settings::Load();
         const settings::S s = settings::Get();
         LOG("settings: marker %d, reach %.0f m, perches %d, zip %d, webs %d, without a marker %s, web height %.0f m", int(s.marker), s.reach, int(s.perches),
             int(s.zip), int(s.webs), s.native_without_marker ? "the game's point" : "no web", s.min_height);
+        LOG("settings: web climb %d, web zips %d, without a marker %s, speed %s", int(s.web_climb), int(s.web_zips),
+            s.native_zip_without_marker ? "the game's zip" : "no zip", s.distance_speed ? "from distance" : "the game's");
         const MH_STATUS init = MH_Initialize();
         if (init != MH_OK && init != MH_ERROR_ALREADY_INITIALIZED) { LOG("MinHook would not start; disabled"); return; }
         const int ok = natives::ResolveAll();
@@ -117,6 +120,12 @@ namespace {
         LOG("marker and zip ready");
         if (GetModuleHandleA("TrueSwing.dll")) LOG("Definitive Swinging (TrueSwing.dll) is loaded: it keeps the triggers, the hold and the hands; Aimed Webs aims");
         LOG("webs to marker %s", swing::Install() ? "ready" : "NOT available");
+        if (!actions::Install()) LOG("the game's actions are not readable: no web climb, and a dodge does not end a zip to a point");
+        const bool body = tilt::Install();
+        LOG("body tilt %s", body ? "ready" : "NOT available");
+        LOG("web climb %s", climb::Install(body) ? "ready" : "NOT available");
+        LOG("zip-to-point speed, cancel and running on %s", pointzip::Install() ? "ready" : "NOT all available");
+        LOG("web zips to marker %s", webzip::Install() ? "ready" : "NOT available");
         LOG("ready. commands: %s", commands.c_str());
 
         ULONGLONG checked = 0;
